@@ -51,20 +51,21 @@ TRUE_FALSE = ["ended_elsewhere", "thin", "ended", "schema_hour_off", "schema_eve
 NUMBERS = [c for c in COLUMNS if c not in TRUE_FALSE and c not in TEXT_VALUES and c != "listing_id"]
 
 
-def _missing(value) -> bool:
+def is_missing(value) -> bool:
+    """True for nothing, NaN and a missing date."""
     return value is None or (not isinstance(value, (str, list, dict)) and pd.isna(value))
 
 
-def _day(value) -> str | None:
+def iso_day(value) -> str | None:
     """A day as yyyy-mm-dd, from a date, a pandas timestamp or text; nothing for a missing value."""
-    if _missing(value):
+    if is_missing(value):
         return None
     return value[:10] if isinstance(value, str) else value.strftime("%Y-%m-%d")
 
 
 def _street(address) -> str | None:
     """The street's name in an address, without the house number and what follows it."""
-    if _missing(address):
+    if is_missing(address):
         return None
     name = re.split(r"\s+\d", str(address).split(",")[0], maxsplit=1)[0].strip()
     return name if len(match.norm(name)) >= 4 else None
@@ -75,7 +76,7 @@ def _minutes(hhmm: str) -> int:
 
 
 def _in_text(wanted, page: str) -> bool | None:
-    plain = match.norm(None if _missing(wanted) else wanted)
+    plain = match.norm(None if is_missing(wanted) else wanted)
     return (plain in page) if plain else None
 
 
@@ -92,7 +93,7 @@ def evidence_row(listing: dict, days: list[str], venue: dict | None, record: dic
     (outcome and via) or nothing when the listing has no link, and the number of build listings on that link.
     Gives a dictionary with the table's columns in order. The page is judged only when it was read and kept."""
     outcome = read["outcome"] if read else "none"
-    start, end = _day(listing.get("starts_on")), _day(listing.get("ends_on"))
+    start, end = iso_day(listing.get("starts_on")), iso_day(listing.get("ends_on"))
     listed = sorted(set(days)) or ([start] if start else [])
     row = dict.fromkeys(COLUMNS)
     row.update(listing_id=str(listing["id"]), outcome=outcome, via=read.get("via") if read else None,
@@ -104,9 +105,9 @@ def evidence_row(listing: dict, days: list[str], venue: dict | None, record: dic
     plain, page = match.visible(text), match.norm(match.visible(text))
     events, marks = match.schema_events(record.get("jsonld")), match.time_marks(text)
     meta = record.get("meta") or {}
-    title = None if _missing(listing.get("title")) else listing.get("title")
-    time_of_day = None if _missing(listing.get("start_time")) else listing.get("start_time")
-    price = None if _missing(listing.get("price_min")) else float(listing["price_min"])
+    title = None if is_missing(listing.get("title")) else listing.get("title")
+    time_of_day = None if is_missing(listing.get("start_time")) else listing.get("start_time")
+    price = None if is_missing(listing.get("price_min")) else float(listing["price_min"])
     chars = int(record.get("chars") or len(text))
     row.update(chars=chars, thin=chars < THIN,
                ended_elsewhere=plain_address(record.get("final_url") or record["url"]) != plain_address(record["url"]))
@@ -192,8 +193,8 @@ def build_evidence(listings: pd.DataFrame, occurrences: pd.DataFrame, links: pd.
     on_link = links.groupby("url")["listing_id"].nunique().to_dict()
     days_of: dict[str, list[str]] = {}
     for row in occurrences.to_dict("records"):
-        if _day(row["day"]):
-            days_of.setdefault(str(row["listing_id"]), []).append(_day(row["day"]))
+        if iso_day(row["day"]):
+            days_of.setdefault(str(row["listing_id"]), []).append(iso_day(row["day"]))
     venue_of = {str(v["id"]): v for v in venues.to_dict("records")}
     rows = []
     for listing in listings.to_dict("records"):
@@ -207,8 +208,17 @@ def build_evidence(listings: pd.DataFrame, occurrences: pd.DataFrame, links: pd.
 
 def as_table(rows: list[dict]) -> pd.DataFrame:
     """Rows as a table whose True, False and missing values stay what they are."""
-    return pd.DataFrame({c: pd.Series([None if _missing(r.get(c)) else r.get(c) for r in rows], dtype=object)
+    return pd.DataFrame({c: pd.Series([None if is_missing(r.get(c)) else r.get(c) for r in rows], dtype=object)
                          for c in COLUMNS}, columns=COLUMNS)
+
+
+def write_csv(frame: pd.DataFrame, path: Path) -> str:
+    """Writes a table as CSV with a byte-order mark and plain line ends; returns the file's sha256."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    data = (chr(0xFEFF) + frame.to_csv(index=False, lineterminator="\n")).encode("utf-8")
+    path.write_bytes(data)
+    return hashlib.sha256(data).hexdigest()
 
 
 def write_evidence(frame: pd.DataFrame, out: Path, day: str | None = None, name: str = "evidence") -> dict:
@@ -217,13 +227,11 @@ def write_evidence(frame: pd.DataFrame, out: Path, day: str | None = None, name:
     Takes the table, the folder to write to and the snapshot's day (the latest snapshot's when not given). The
     same table gives the same bytes."""
     out = Path(out)
-    out.mkdir(parents=True, exist_ok=True)
-    data = (chr(0xFEFF) + frame.to_csv(index=False, lineterminator="\n")).encode("utf-8")
-    (out / f"{name}.csv").write_bytes(data)
+    digest = write_csv(frame, out / f"{name}.csv")
     outcomes = frame["outcome"].tolist()
     meta = {"table": name, "snapshot": day or snapshot_meta()["day"], "commit": _commit(), "rows": int(len(frame)),
             "read": int(sum(o == "read" for o in outcomes)), "columns": list(frame.columns),
-            "sha256": hashlib.sha256(data).hexdigest()}
+            "sha256": digest}
     (out / ("meta.json" if name == "evidence" else f"{name}_meta.json")).write_text(
         json.dumps(meta, indent=1) + "\n", encoding="utf-8", newline="\n")
     return meta
