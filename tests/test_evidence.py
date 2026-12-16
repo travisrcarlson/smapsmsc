@@ -160,7 +160,7 @@ def test_days_of_a_run(tmp_path):
     assert (row["days_listed"], row["days_found"], row["days_any"]) == (5, 2, 4)     # 22 lies in the declared run
     assert row["day_text"] is True and row["end_day_text"] is False and row["day_schema"] is True
     ended = row_for(tmp_path / "2", days=("2026-12-14",), starts_on=pd.Timestamp("2026-12-14"))
-    assert ended["ended"] is True and ended["day_text"] is False
+    assert ended["ended"] is True and ended["day_text"] is None and ended["days_coming"] == 0
 
 
 def test_where_the_read_ended(tmp_path):
@@ -267,3 +267,88 @@ def test_the_command_prints_counts_only(tmp_path, monkeypatch, capsys):
     assert '"rows": 5' in printed and '"read": 3' in printed
     assert "Kerstconcert" not in printed and "zaal.nl" not in printed
     assert (out / "evidence.csv").exists() and (out / "meta.json").exists()
+
+
+def test_a_listings_last_day():
+    """The last of its listed days, its start day where none is listed, or its end day when that is later."""
+    one = {"starts_on": pd.Timestamp("2026-12-20"), "ends_on": pd.NaT}
+    assert ev.last_day(one, []) == "2026-12-20"
+    assert ev.last_day(one, ["2026-12-19", "2026-12-27", "2026-12-21"]) == "2026-12-27"
+    run = {"starts_on": pd.Timestamp("2026-11-01"), "ends_on": pd.Timestamp("2027-01-31")}
+    assert ev.last_day(run, ["2026-12-19"]) == "2027-01-31"
+    assert ev.last_day({"starts_on": pd.NaT, "ends_on": pd.NaT}, []) is None
+
+
+def test_only_days_still_to_come_are_looked_for(tmp_path):
+    """A page drops the days that have passed, so a day before the read is not expected on it."""
+    days = ("2026-12-14", "2026-12-18", "2026-12-20")                            # the page was read on the 16th
+    row = row_for(tmp_path, page(when="Vrijdag 18 en zondag 20 december 2026, aanvang 20:00 uur"), days=days,
+                  starts_on=pd.Timestamp("2026-12-14"))
+    assert (row["days_listed"], row["days_coming"], row["days_found"], row["days_any"]) == (3, 2, 2, 2)
+    assert (row["day_text"], row["day_form"], row["day_any"], row["ended"]) == (True, "words", True, False)
+    late = row_for(tmp_path / "2", page(when="Zondag 20 december 2026"), days=days, starts_on=pd.Timestamp("2026-12-14"))
+    assert (late["days_found"], late["day_text"]) == (1, False)                  # the 18th, its next day, is not there
+    moved = row_for(tmp_path / "3", page(when="Zondag 27 december 2026"), days=days, starts_on=pd.Timestamp("2026-12-14"))
+    assert (moved["days_coming"], moved["days_found"], moved["days_any"], moved["day_text"]) == (2, 0, 0, False)
+    today = row_for(tmp_path / "4", page(when="Woensdag 16 december 2026"), days=("2026-12-16",),
+                    starts_on=pd.Timestamp("2026-12-16"))
+    assert (today["days_coming"], today["day_text"], today["ended"]) == (1, True, False)      # the read's own day counts
+    unread = row_for(tmp_path / "5", days=days, read={"outcome": "gone", "via": "direct"})
+    assert (unread["days_listed"], unread["days_coming"]) == (3, None)
+    data = row_for(tmp_path / "6", page(head=EVENT % "2026-12-18T20:00:00", when="Binnenkort"), days=days,
+                   starts_on=pd.Timestamp("2026-12-14"))
+    assert (data["day_text"], data["day_schema"], data["day_any"]) == (False, True, True)     # declared for the 18th
+    mark = row_for(tmp_path / "7", page(when='Aanstaande <time datetime="2026-12-18T20:00">vrijdag</time>'), days=days,
+                   starts_on=pd.Timestamp("2026-12-14"))
+    assert (mark["day_text"], mark["day_mark"], mark["day_any"]) == (False, True, True)       # marked for the 18th
+
+
+def test_the_event_on_the_next_day_decides_the_time(tmp_path):
+    two = (EVENT % "2026-12-18T21:00:00") + (EVENT % "2026-12-14T20:00:00")       # 20:00 was the day that has passed
+    row = row_for(tmp_path, page(head=two, when="Vrijdag 18 december 2026"), days=("2026-12-14", "2026-12-18"),
+                  starts_on=pd.Timestamp("2026-12-14"))
+    assert (row["day_schema"], row["time_schema"], row["schema_hour_off"]) == (True, False, True)
+    marks = ('Vrijdag <time datetime="2026-12-18T21:00">18 december</time>, eerder op '
+             '<time datetime="2026-12-14T20:00">maandag</time>')
+    marked = row_for(tmp_path / "2", page(when=marks), days=("2026-12-14", "2026-12-18"),
+                     starts_on=pd.Timestamp("2026-12-14"))
+    assert (marked["day_mark"], marked["time_mark"]) == (True, False)             # the mark on the 18th says 21:00
+
+
+def test_a_run_that_began_before_the_read_has_no_day_to_look_for(tmp_path):
+    """Its start day has passed and no day is listed, so nothing says which day the page should show."""
+    row = row_for(tmp_path, page(when="Nog te zien t/m 31 januari 2027"), days=(), starts_on=pd.Timestamp("2026-11-01"),
+                  ends_on=pd.Timestamp("2027-01-31"))
+    assert (row["days_listed"], row["days_coming"], row["ended"]) == (1, 0, False)
+    assert (row["days_found"], row["days_any"], row["day_text"], row["day_form"], row["day_any"]) == (None,) * 5
+    assert row["end_day_text"] is True                                           # its end day is still to come
+    over = row_for(tmp_path / "2", days=("2026-12-14",), starts_on=pd.Timestamp("2026-12-14"))
+    assert (over["ended"], over["days_coming"], over["day_text"], over["days_found"]) == (True, 0, None, None)
+    past = row_for(tmp_path / "3", page(when="Was te zien t/m 30 november 2026"), days=(),
+                   starts_on=pd.Timestamp("2026-11-01"), ends_on=pd.Timestamp("2026-11-30"))
+    assert (past["ended"], past["end_day_text"]) == (True, None)                 # an end day that has passed
+
+
+def test_the_day_counts_for_the_report():
+    def row(listing_id, coming=1, found=0, form=None, day_any=False, **more):
+        return {**dict.fromkeys(ev.COLUMNS), "listing_id": listing_id, "outcome": "read", "via": "direct", "shared_by": 1,
+                "ended": False, "ended_elsewhere": False, "thin": False, "days_listed": max(coming, 1),
+                "days_coming": coming, "days_any": found, "day_form": form, "day_any": day_any, **more}
+
+    frame = ev.as_table([
+        row("1", found=1, form="words", day_any=True), row("2", coming=2, found=1, day_any=True),
+        row("3", ended_elsewhere=True), row("4", thin=True, day_any=None),
+        row("5", coming=0, found=None, day_any=None), row("6", coming=0, found=None, day_any=None, ended=True,
+                                                          ended_elsewhere=True),
+        row("7", coming=0, found=None, day_any=None, ended=True),
+        {**dict.fromkeys(ev.COLUMNS), "listing_id": "8", "outcome": "gone", "shared_by": 1, "days_listed": 1},
+        row("9", coming=3, shared_by=4), row("10"), row("11", found=1, form="digits", day_any=True),
+        row("12", coming=0, found=None, day_any=None, ended=None)])              # no day at all: not known to be over
+    assert ev.day_counts(frame) == {
+        "read": 11,
+        "over": {"listings": 2, "ended at another address": 1},
+        "still on": 9, "no day to look for": 2, "a day to look for": 7,
+        "its next day": {"words": 1, "digits": 1, "iso": 0, "in the page's data only": 1, "not found": 3,
+                         "page too short to say": 1},
+        "none of its days to come found": {"listings": 4, "page too short to say": 1, "shared with other listings": 1,
+                                           "ended at another address": 1, "none of these": 1}}

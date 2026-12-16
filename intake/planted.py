@@ -4,6 +4,10 @@ The check has to be taught and tested on listings that are known to be wrong, an
 list. So every build listing whose page was read is copied once for each kind of mistake that applies to it,
 with exactly one thing changed, and the copy is read against the same saved page as its listing.
 
+A listing that was over when its page was read (its last day before the read's day) is not copied: the desk
+checks a listing when it is gathered, and the page of an event that is over is often gone or changed. For the
+same reason a day error is drawn only among the sizes that leave the copy's last day on or after the read's day.
+
 | Kind  | What changes                                          | Sizes                                              |
 | day   | every listed day, and the start and end day with them | 1 or 7 days, earlier or later                      |
 | hour  | the start time, and the end time with it              | 60 or 120 minutes earlier, 30 or 60 minutes later  |
@@ -31,7 +35,8 @@ import pandas as pd
 
 import intake
 from intake import checks
-from intake.evidence import COLUMNS, as_table, chosen_pages, evidence_row, is_missing, iso_day, saved_page, write_csv
+from intake.evidence import (COLUMNS, as_table, chosen_pages, evidence_row, is_missing, iso_day, last_day, saved_page,
+                             write_csv)
 from intake.guard import _head_commit, refuse_final
 from intake.match import norm
 from intake.merge import similar
@@ -55,6 +60,10 @@ def _shift_day(value, days: int):
     return value if is_missing(value) else value + pd.Timedelta(days=days)
 
 
+def _move(day: str, days: int) -> str:
+    return (pd.Timestamp(day) + pd.Timedelta(days=days)).strftime("%Y-%m-%d")
+
+
 def _shift_time(hhmm, minutes: int):
     if is_missing(hhmm):
         return hhmm
@@ -67,14 +76,16 @@ def _pick(rng: np.random.Generator, options: list):
 
 
 def plant(listings: pd.DataFrame, occurrences: pd.DataFrame, venues: pd.DataFrame, links: pd.DataFrame,
-          read_ids, seed: int = SEED) -> tuple[pd.DataFrame, dict]:
+          read_ids, seed: int = SEED, read_day: dict | None = None) -> tuple[pd.DataFrame, dict]:
     """The copies, and a record of how they were drawn.
 
     Takes the cleaned listings, listed days, venues and links of the snapshot, the ids of the listings whose page
-    was read, and a seed. Gives one row a copy (the listing's id, the kind, the size drawn, and the listing's
-    fields with one of them changed; `days` holds its listed days joined by '|'), in the order of the ids and of
-    KINDS, and a record: the seed, the commit, and the counts by kind and size. Only listings in read_ids are
-    copied, and none of the forty final-test listings may be among the rows."""
+    was read, a seed and, for each such listing, the day its page was read (an ISO day). Gives one row a copy (the
+    listing's id, the kind, the size drawn, and the listing's fields with one of them changed; `days` holds its
+    listed days joined by '|'), in the order of the ids and of KINDS, and a record: the seed, the commit, the
+    counts by kind and size, and how many listings were left out as over. Only listings in read_ids are copied,
+    and none of the forty final-test listings may be among the rows. Where a read day is given, a listing whose
+    last day is before it gets no copy, and its day error keeps the copy's last day on or after it."""
     refuse_final(listings["id"], "plant")
     rng = np.random.default_rng(seed)
     rows = {str(r["id"]): r for r in listings.to_dict("records")}
@@ -100,10 +111,14 @@ def plant(listings: pd.DataFrame, occurrences: pd.DataFrame, venues: pd.DataFram
         titles = {str(rows[i]["title"]) for i in pool if i != listing_id and not is_missing(rows[i].get("title"))}
         return sorted(t for t in titles if not similar(t, own))
 
-    copies = []
+    copies, over = [], 0
     for listing_id in _by_number(set(rows) & {str(i) for i in read_ids}):
         row = rows[listing_id]
         days = sorted(set(days_of.get(listing_id, [])))
+        read, last = (read_day or {}).get(listing_id), last_day(row, days)
+        if read and last and last < read:
+            over += 1
+            continue
         same_source = [i for i in of_source.get(source_of.get(listing_id), []) if source_of.get(listing_id)]
 
         def copy(kind: str, size, **changed) -> None:
@@ -112,10 +127,9 @@ def plant(listings: pd.DataFrame, occurrences: pd.DataFrame, venues: pd.DataFram
                            **changed})
 
         if not is_missing(row.get("starts_on")):
-            step = _pick(rng, DAY_SIZES)
-            moved = [(pd.Timestamp(d) + pd.Timedelta(days=step)).strftime("%Y-%m-%d") for d in days]
+            step = _pick(rng, [s for s in DAY_SIZES if not (read and last) or _move(last, s) >= read])
             copy("day", step, starts_on=_shift_day(row["starts_on"], step), ends_on=_shift_day(row.get("ends_on"), step),
-                 days="|".join(moved))
+                 days="|".join(_move(d, step) for d in days))
         if not is_missing(row.get("start_time")):
             at = int(row["start_time"][:2]) * 60 + int(row["start_time"][3:5])
             step = _pick(rng, [s for s in HOUR_SIZES if 0 <= at + s < 1440])
@@ -143,7 +157,7 @@ def plant(listings: pd.DataFrame, occurrences: pd.DataFrame, venues: pd.DataFram
     for r in copies:
         by_kind[r["kind"]][r["size"]] = by_kind[r["kind"]].get(r["size"], 0) + 1
     record = {"seed": int(seed), "commit": _head_commit(), "listings": len({r["listing_id"] for r in copies}),
-              "copies": len(copies), "by_kind": {k: dict(sorted(v.items())) for k, v in by_kind.items()}}
+              "copies": len(copies), "over": over, "by_kind": {k: dict(sorted(v.items())) for k, v in by_kind.items()}}
     return frame, record
 
 
@@ -180,8 +194,9 @@ def main(argv=None) -> int:
     out = a.out or intake.DATA / "evidence" / snapshot_meta()["day"]
     store = PageStore(a.pages or intake.DATA / "pages")
     listings, links, venues = load_listings(), load_links(), load_venues()
-    read_ids = {i for i, (_, read, _) in chosen_pages(links, store).items() if read["outcome"] == "read"}
-    copies, record = plant(listings, load_occurrences(), venues, links, read_ids)
+    reads = {i: read for i, (_, read, _) in chosen_pages(links, store).items() if read["outcome"] == "read"}
+    read_day = {i: str(read["read_at"])[:10] for i, read in reads.items() if not is_missing(read.get("read_at"))}
+    copies, record = plant(listings, load_occurrences(), venues, links, set(reads), read_day=read_day)
     table = planted_evidence(copies, links, venues, store)
     rules = checks.copy_rules(copies, listings, venues, table)
     record["planted_sha256"] = write_csv(table, Path(out) / "planted.csv")
@@ -189,7 +204,8 @@ def main(argv=None) -> int:
     (Path(out) / "planted_record.json").write_text(json.dumps(record, indent=1) + "\n", encoding="utf-8", newline="\n")
     caught = {kind: f"{int(sum(f is True for f, k in zip(rules['failed'], rules['kind']) if k == kind))} of "
                     f"{int(sum(k == kind for k in rules['kind']))}" for kind in KINDS}
-    print(json.dumps({"listings": record["listings"], "copies": record["copies"], "by_kind": record["by_kind"],
+    print(json.dumps({"listings": record["listings"], "over, not copied": record["over"], "copies": record["copies"],
+                      "by_kind": record["by_kind"],
                       "failing a coded rule": caught}, indent=1))
     return 0
 

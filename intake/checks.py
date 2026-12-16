@@ -110,8 +110,8 @@ def _number(value) -> float | None:
 def page_shows_no_listed_day(evidence_row: dict | None) -> bool:
     """The rule day_not_on_page, on a row of the evidence table (or nothing, for a listing without a row)."""
     e = evidence_row or {}
-    listed, found = _number(e.get("days_listed")), _number(e.get("days_any"))
-    return e.get("outcome") == "read" and e.get("thin") is not True and bool(listed) and found == 0
+    coming, found = _number(e.get("days_coming")), _number(e.get("days_any"))
+    return e.get("outcome") == "read" and e.get("thin") is not True and bool(coming) and found == 0
 
 
 def _by_number(ids) -> list[str]:

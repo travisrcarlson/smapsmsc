@@ -3,6 +3,10 @@
 Rows: each build listing whose page was read, as it is (label 0), and each of its planted copies (label 1). The
 features are the evidence table's page columns as numbers; no id, venue or outcome is among them.
 
+A listing that was over when its page was read (its last day before the read's day) is no row, and neither are
+its copies: the desk checks a listing when it is gathered, and the page of an event that is over is often gone
+or changed. Such listings are counted apart.
+
 Two models are compared, as in the capstone's third project: logistic regression on scaled features, and
 gradient-boosted trees, both weighted for the uneven classes and left at scikit-learn's other defaults. Neither
 is tuned: the question here is whether a model adds anything to the coded rules.
@@ -40,7 +44,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 import intake
-from intake.evidence import is_missing, read_evidence, write_csv
+from intake.evidence import day_counts, is_missing, read_evidence, write_csv
 from intake.guard import _head_commit, refuse_final
 from intake.planted import KINDS
 from intake.snapshot import load_listings, snapshot_meta
@@ -51,7 +55,7 @@ INNER_FOLDS = 5                  # parts of the training venues, for the thresho
 SHARE = 0.10                     # of unchanged training listings that the threshold may flag
 WITHIN = 0.02                    # two models this close count as equal, and the logistic one is kept
 DECIDING = ("day", "hour", "venue")
-FEATURES = ["shared_by", "ended_elsewhere", "chars", "thin", "ended", "days_listed", "days_found_share",
+FEATURES = ["shared_by", "ended_elsewhere", "chars", "thin", "days_coming", "days_found_share",
             "days_any_share", "title_whole", "title_words", "title_head", "day_text", "day_schema", "day_mark",
             "day_any", "end_day_text", "time_text", "time_schema", "time_mark", "time_any", "schema_hour_off",
             "venue_name", "venue_street", "venue_town", "price_text", "price_schema", "schema_event", "schema_name",
@@ -68,16 +72,17 @@ def training_rows(evidence: pd.DataFrame, planted: pd.DataFrame, rules: pd.DataF
     """The rows the models are taught and tested on, and the venue each row belongs to.
 
     Takes the evidence table, the copies' table, the two tables of coded rules and the listings. Gives the rows
-    (every listing whose page was read, as `unchanged` with label 0, then every copy with its kind and label 1;
-    `rule_failed` says whether a coded rule failed) and, for each row, its listing's venue. A listing without a
-    venue is a group of its own. None of the forty final-test listings may be among the rows."""
+    (every listing whose page was read and that was not over then, as `unchanged` with label 0, then every copy
+    of such a listing with its kind and label 1; `rule_failed` says whether a coded rule failed) and, for each
+    row, its listing's venue. A listing without a venue is a group of its own. A copy that is itself over is left
+    out. None of the forty final-test listings may be among the rows."""
     refuse_final(evidence["listing_id"], "training_rows")
     refuse_final(planted["listing_id"], "training_rows")
-    read = evidence[evidence["outcome"] == "read"].copy()
+    read = evidence[(evidence["outcome"] == "read") & ~_over(evidence)].copy()
     read["kind"], read["label"] = "unchanged", 0
     failed = {str(r["listing_id"]): _flag(r["failed"]) for r in rules.to_dict("records")}
     read["rule_failed"] = [failed.get(str(i), False) for i in read["listing_id"]]
-    copies = planted[planted["listing_id"].isin(set(read["listing_id"]))].copy()
+    copies = planted[planted["listing_id"].isin(set(read["listing_id"])) & ~_over(planted)].copy()
     copies["label"] = 1
     copy_failed = {(str(r["listing_id"]), r["kind"]): _flag(r["failed"]) for r in planted_rules.to_dict("records")}
     copies["rule_failed"] = [copy_failed.get((str(i), k), False) for i, k in zip(copies["listing_id"], copies["kind"])]
@@ -86,6 +91,10 @@ def training_rows(evidence: pd.DataFrame, planted: pd.DataFrame, rules: pd.DataF
     groups = pd.Series([f"listing {i}" if is_missing(venue.get(str(i))) else str(venue[str(i)]) for i in rows["listing_id"]],
                        dtype=object)
     return rows, groups
+
+
+def _over(frame: pd.DataFrame) -> pd.Series:
+    return pd.Series([_flag(v) for v in frame["ended"]], index=frame.index, dtype=bool)
 
 
 def features(frame: pd.DataFrame) -> pd.DataFrame:
@@ -100,7 +109,7 @@ def features(frame: pd.DataFrame) -> pd.DataFrame:
         return float(value) if not isinstance(value, str) else {"True": 1.0, "False": 0.0}.get(value, float("nan"))
 
     out = {}
-    listed = [number(v) for v in frame["days_listed"]]
+    listed = [number(v) for v in frame["days_coming"]]
     for name in FEATURES:
         if name in ("days_found_share", "days_any_share"):
             found = [number(v) for v in frame[name.replace("_share", "")]]
@@ -253,7 +262,8 @@ def write_report(t1: dict, weights: list[tuple[str, float]], path: Path) -> None
         k, n, share, low, high = count
         return "none" if not n else f"{k} of {n} ({100 * share:.0f}%; {100 * low:.0f} to {100 * high:.0f})"
 
-    kinds = list(t1["rows"]["by kind"])
+    kinds, pages = list(t1["rows"]["by kind"]), t1["pages"]
+    none = pages["none of its days to come found"]
     lines = ["# T1, part 2: the rules alone and the rules with a model", "",
              f"Rows: {t1['rows']['unchanged']} unchanged listings whose page was read, and {t1['rows']['planted']} planted "
              f"copies of them. Every row was scored by models that never saw its venue ({t1['folds']} parts), with a "
@@ -270,6 +280,25 @@ def write_report(t1: dict, weights: list[tuple[str, float]], path: Path) -> None
               "points.", "",
               "An unchanged listing is taken as right. A real mistake among them counts as a false alarm when it is "
               "flagged, so the share of unchanged listings flagged overstates false alarms a little.", "",
+              f"{pages['over']['listings']} listings were over when their page was read (their last day was before the "
+              f"read's day); for {pages['over']['ended at another address']} of them the link then led to another "
+              "address of its site. They are not rows of this test, and no copy was made of them: the desk checks a "
+              "listing when it is gathered, and the page of an event that is over is often gone or changed. A planted "
+              "day error never moves a listing wholly before the day its page was read.", "",
+              "[To confirm: that listings which were over are left out of the test. Claude's call of 2026-12-16, made "
+              "from the counts before any model was run. If the desk also has to judge listings that are over, this "
+              "table understates how many unchanged listings it would send to a person.]", "",
+              "## What the pages show", "",
+              f"Of the {pages['read']} build listings whose page was read, {pages['still on']} were still on. A page "
+              "drops the days that have passed, so only a day still to come when the page was read is looked for. "
+              f"{pages['a day to look for']} of them have a day to look for; the other {pages['no day to look for']} "
+              "are runs that began before the read, with no day listed.", "",
+              "| The listing's next day on its page | Listings |", "|---|---|",
+              *[f"| {form} | {n} |" for form, n in pages["its next day"].items()], "",
+              f"On {none['listings']} pages none of the days still to come was found: {none['page too short to say']} "
+              f"too short to say, {none['shared with other listings']} shared with other listings, "
+              f"{none['ended at another address']} that ended at another address of the site, and "
+              f"{none['none of these']} none of these (a page can be of more than one kind).", "",
               "## The logistic model's weights", "",
               "Taught on every row, on scaled features. A weight above zero pushes a listing towards doubtful.", "",
               "| Feature | Weight |", "|---|---|", *[f"| {name} | {weight:+.2f} |" for name, weight in weights], ""]
@@ -291,11 +320,13 @@ def main(argv=None) -> int:
     day = snapshot_meta()["day"] if a.evidence is None or a.out is None else None
     folder = a.evidence or intake.DATA / "evidence" / day
     out = a.out or intake.DATA / "model" / day
-    rows, groups = training_rows(read_evidence(folder / "evidence.csv"), read_evidence(folder / "planted.csv"),
-                                 _rules(folder / "rules.csv"), _rules(folder / "planted_rules.csv"), load_listings())
+    evidence, rules = read_evidence(folder / "evidence.csv"), _rules(folder / "rules.csv")
+    rows, groups = training_rows(evidence, read_evidence(folder / "planted.csv"), rules,
+                                 _rules(folder / "planted_rules.csv"), load_listings())
     scores = held_out_scores(rows, groups, folds=FOLDS, inner=INNER_FOLDS)
     t1 = t1_rows(scores)
-    t1.update(kept=kept_model(t1), share=SHARE, folds=int(scores["fold"].nunique()), inner_folds=INNER_FOLDS, seed=SEED,
+    t1.update(kept=kept_model(t1), share=SHARE, pages=day_counts(evidence), folds=int(scores["fold"].nunique()),
+              inner_folds=INNER_FOLDS, seed=SEED,
               venues=int(groups.nunique()), commit=_head_commit(), scores_sha256=write_csv(scores, Path(out) / "scores.csv"))
     (Path(out) / "t1_part2.json").write_text(json.dumps(t1, indent=1) + "\n", encoding="utf-8", newline="\n")
     write_report(t1, logistic_weights(rows), a.report or intake.ROOT / "reports" / "t1_part2.md")

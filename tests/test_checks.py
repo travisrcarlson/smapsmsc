@@ -23,8 +23,8 @@ def listing(id, title="Kerstconcert in de Grote Zaal", venue="v1", start="2026-1
 
 
 def evidence(*rows):
-    """Evidence rows as (listing_id, outcome, thin, days_listed, days_any)."""
-    return pd.DataFrame([dict(zip(("listing_id", "outcome", "thin", "days_listed", "days_any"), r)) for r in rows]
+    """Evidence rows as (listing_id, outcome, thin, days_coming, days_any)."""
+    return pd.DataFrame([dict(zip(("listing_id", "outcome", "thin", "days_coming", "days_any"), r)) for r in rows]
                         ).astype(object)
 
 
@@ -144,9 +144,9 @@ def test_the_command_writes_the_rules_and_prints_counts(tmp_path, monkeypatch, c
     rows = [listing("1"), listing("2", title="Zonder dag", start=None), listing("3", title="Niet op de pagina")]
     monkeypatch.setattr(checks, "load_listings", lambda: pd.DataFrame(rows))
     monkeypatch.setattr(checks, "load_venues", venues)
-    page_rows = [{"listing_id": "1", "outcome": "read", "thin": False, "days_listed": 1, "days_any": 1},
-                 {"listing_id": "2", "outcome": "read", "thin": False, "days_listed": 0},
-                 {"listing_id": "3", "outcome": "read", "thin": False, "days_listed": 2, "days_any": 0}]
+    page_rows = [{"listing_id": "1", "outcome": "read", "thin": False, "days_listed": 1, "days_coming": 1, "days_any": 1},
+                 {"listing_id": "2", "outcome": "read", "thin": False, "days_listed": 0, "days_coming": 0},
+                 {"listing_id": "3", "outcome": "read", "thin": False, "days_listed": 2, "days_coming": 2, "days_any": 0}]
     ev.write_evidence(ev.as_table(page_rows), tmp_path / "ev", day="2026-12-16")
     assert checks.main(["--evidence", str(tmp_path / "ev" / "evidence.csv"), "--out", str(tmp_path / "out")]) == 0
     printed = capsys.readouterr().out
@@ -157,3 +157,10 @@ def test_the_command_writes_the_rules_and_prints_counts(tmp_path, monkeypatch, c
     back = pd.read_csv(tmp_path / "out" / "rules.csv", dtype=str, keep_default_na=False, encoding="utf-8-sig")
     assert back["listing_id"].tolist() == ["1", "2", "3"] and back["failed"].tolist() == ["False", "True", "True"]
     assert back["why"].tolist() == ["", "no_start_day", "day_not_on_page"]
+
+
+def test_days_that_have_passed_do_not_fail_the_day_rule():
+    """Only a day still to come when the page was read can be missed on it."""
+    rows = [listing("1"), listing("2"), listing("3")]
+    by = table(rows, [("1", "read", False, 0, None), ("2", "read", False, 2, 0), ("3", "read", False, 2, 1)])
+    assert by["day_not_on_page"].to_dict() == {"1": False, "2": True, "3": False}

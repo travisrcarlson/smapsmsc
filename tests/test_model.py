@@ -18,7 +18,7 @@ def page_row(listing_id, rng, kind=None):
     row = dict.fromkeys(ev.COLUMNS)
     found = lambda p: bool(rng.random() < p)                                     # noqa: E731
     row.update(listing_id=str(listing_id), outcome="read", via="direct", shared_by=1, ended_elsewhere=False,
-               chars=int(rng.integers(900, 9000)), thin=False, ended=False, days_listed=1,
+               chars=int(rng.integers(900, 9000)), thin=False, ended=False, days_listed=1, days_coming=1,
                title_whole=found(0.95), title_words=1.0, title_head=float(rng.uniform(0.5, 1.0)),
                day_text=found(0.97), time_text=found(0.97), venue_name=found(0.7), venue_street=found(0.5),
                venue_town=True, schema_event=False)
@@ -60,6 +60,18 @@ def test_the_rows_are_read_pages_and_their_copies():
     assert int(rows["rule_failed"].sum()) == 3 + 24
 
 
+def test_listings_that_were_over_are_not_rows():
+    """A listing whose last day had passed when its page was read is counted apart, with its copies."""
+    table, copies, rules, copy_rules, frame = some_tables()
+    table.loc[table["listing_id"].isin(["9001", "9002"]), "ended"] = True
+    table.loc[table["listing_id"] == "9005", "ended"] = None                     # not known to be over: stays
+    copies.loc[(copies["listing_id"] == "9007") & (copies["kind"] == "day"), "ended"] = True     # a copy moved back
+    rows, groups = model.training_rows(table, copies, rules, copy_rules, frame)
+    assert not {"9001", "9002"} & set(rows["listing_id"]) and "9005" in set(rows["listing_id"])
+    assert rows["kind"].value_counts().to_dict() == {"unchanged": 46, "hour": 46, "day": 45}
+    assert len(groups) == len(rows) == 137
+
+
 def test_the_rows_refuse_the_forty(monkeypatch):
     monkeypatch.setattr(guard, "FINAL_IDS", frozenset({"8000"}))                 # in the evidence only, and not read
     with pytest.raises(guard.FinalTestLocked):
@@ -74,14 +86,16 @@ def test_features_hold_no_id():
     rows, _ = rows_and_groups()
     X = model.features(rows)
     assert list(X.columns) == model.FEATURES and len(X) == len(rows)
-    for banned in ("listing_id", "venue_id", "outcome", "kind", "size", "label", "rule_failed", "day_form"):
-        assert banned not in X.columns
+    for banned in ("listing_id", "venue_id", "outcome", "kind", "size", "label", "rule_failed", "day_form", "ended"):
+        assert banned not in X.columns                  # "ended": no row is over, so it could only mark a moved copy
     assert all(str(dtype) == "float64" for dtype in X.dtypes)
     first = model.features(pd.DataFrame([{**dict.fromkeys(ev.COLUMNS), "via": "firecrawl", "title_whole": True,
-                                          "day_text": False, "days_listed": 4, "days_found": 1, "days_any": 2,
+                                          "day_text": False, "days_listed": 9, "days_coming": 4, "days_found": 1,
+                                          "days_any": 2,
                                           "chars": 1200}])).iloc[0]
     assert (first["title_whole"], first["day_text"], first["by_calendar"]) == (1.0, 0.0, 1.0)
     assert (first["days_found_share"], first["days_any_share"], first["chars"]) == (0.25, 0.5, 1200.0)
+    assert first["days_coming"] == 4.0 and "days_listed" not in X.columns        # the days the page can show
     assert np.isnan(first["time_text"]) and np.isnan(first["price_text"])       # missing stays missing
 
 
@@ -224,6 +238,13 @@ def test_a_planted_error_is_told_from_an_unchanged_listing():
 
 def test_the_command_writes_the_scores_the_table_and_the_report(tmp_path, monkeypatch, capsys):
     table, copies, rules, copy_rules, frame = some_tables()
+    late = [{**page_row(i, np.random.default_rng(1)), "ended": True, "day_text": None, "days_coming": 0,
+             "ended_elsewhere": i != "9103"} for i in ("9101", "9102", "9103")]
+    table = ev.as_table([*table.to_dict("records"), *late])                      # three listings that were over
+    rules = pd.concat([rules, pd.DataFrame({"listing_id": ["9101", "9102", "9103"], "failed": [True, True, False]})],
+                      ignore_index=True).astype(object)
+    frame = pd.concat([frame, pd.DataFrame({"id": ["9101", "9102", "9103"], "venue_id": ["v1", "v2", "v3"]})],
+                      ignore_index=True)
     folder = tmp_path / "evidence"
     ev.write_evidence(table, folder, day="2026-12-16")
     for name, t in (("planted", copies), ("rules", rules), ("planted_rules", copy_rules)):
@@ -237,7 +258,10 @@ def test_the_command_writes_the_scores_the_table_and_the_report(tmp_path, monkey
     assert '"kept"' in printed and "9001" not in printed
     t1 = json.loads((out / "t1_part2.json").read_text(encoding="utf-8"))
     assert t1["rows"]["unchanged"] == 48 and t1["kept"] in ("logistic", "trees") and t1["share"] == 0.10
+    assert t1["pages"]["over"] == {"listings": 3, "ended at another address": 2} and t1["pages"]["still on"] == 48
     scores = pd.read_csv(out / "scores.csv", dtype=str, encoding="utf-8-sig")
     assert len(scores) == 144 and {"score_logistic", "flag_trees", "fold", "kind"} <= set(scores.columns)
     text = report.read_text(encoding="utf-8")
     assert "rules alone" in text and "Wilson" in text and "| day |" in text and "weights" in text.lower()
+    assert "3 listings were over" in text and "for 2 of them the link then led to another address" in text
+    assert "[To confirm" in text and "a day to look for" in text and "| words |" in text

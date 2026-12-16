@@ -80,9 +80,9 @@ def a_store(root):
     return store
 
 
-def plant(seed=planted.SEED, read=READ, listings=None):
+def plant(seed=planted.SEED, read=READ, listings=None, read_day=None):
     return planted.plant(some_listings() if listings is None else listings, some_days(), some_venues(), some_links(),
-                         read, seed=seed)
+                         read, seed=seed, read_day=read_day)
 
 
 def test_one_copy_for_each_kind_that_applies():
@@ -173,6 +173,38 @@ def test_only_read_pages_are_copied():
     copies, record = plant()
     assert "106" not in set(copies["listing_id"]) and set(copies["listing_id"]) == READ
     assert plant(read=set())[0].empty and record["listings"] == len(READ)
+
+
+def last_day_of(copy):
+    days = [d for d in str(copy["days"]).split("|") if d]
+    ends = [] if ev.is_missing(copy["ends_on"]) else [pd.Timestamp(copy["ends_on"]).strftime("%Y-%m-%d")]
+    return max([*(days or [pd.Timestamp(copy["starts_on"]).strftime("%Y-%m-%d")]), *ends])
+
+
+def test_a_listing_that_was_over_when_its_page_was_read_gets_no_copy():
+    """The desk checks a listing when it is gathered. One whose last day had passed by the read is not a test."""
+    read_day = {i: "2026-12-16" for i in READ}
+    copies, record = plant(read_day={**read_day, "105": "2026-12-22"})            # 105 ran until 21 December
+    assert "105" not in set(copies["listing_id"]) and set(copies["listing_id"]) == READ - {"105"}
+    assert record["over"] == 1 and record["listings"] == 5
+    on_its_last_day, _ = plant(read_day={**read_day, "105": "2026-12-21"})        # read on its last day: still on
+    assert "105" in set(on_its_last_day["listing_id"])
+    assert plant()[1]["over"] == 0 and "105" in set(plant()[0]["listing_id"])     # no read days given: as before
+
+
+def test_a_day_error_never_moves_a_listing_wholly_before_its_read_day():
+    """Moved a week back, a listing read on its own day would be over, and the desk does not check what is over."""
+    read_day = {i: "2026-12-20" for i in READ}                                    # each read on its day (105: mid-run)
+    sizes = set()
+    for seed in range(40):
+        copies, _ = plant(seed=seed, read_day=read_day)
+        for copy in copies[copies["kind"] == "day"].to_dict("records"):
+            assert last_day_of(copy) >= read_day[copy["listing_id"]], (seed, copy["listing_id"], copy["size"])
+            sizes.add((copy["listing_id"] == "105", copy["size"]))
+    assert {size for long_run, size in sizes if not long_run} == {"1", "7"}       # one-day listings: only forward
+    assert {size for long_run, size in sizes if long_run} == {"-1", "1", "7"}     # 105 still ends on the 20th at -1
+    free = {c["size"] for seed in range(40) for c in plant(seed=seed)[0].to_dict("records") if c["kind"] == "day"}
+    assert free == {"-7", "-1", "1", "7"}                                        # no read days given: all four sizes
 
 
 def test_planted_never_holds_final_ids(monkeypatch):
