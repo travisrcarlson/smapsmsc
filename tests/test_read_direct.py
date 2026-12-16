@@ -201,6 +201,8 @@ def test_interrupted_save_is_adopted_not_refetched(tmp_path):
     counts = run(store, web, links(u))
     assert counts["read"] == 1 and web.calls == [] and store.done() == {u: "read"}
     assert [e.get("adopted") for e in store.entries()] == [True]
+    adopted = store.entries()[0]
+    assert adopted["chars"] > 20 and adopted["bytes"] > 20 and adopted["elsewhere"] is False and adopted["truncated"] is False
 
 
 def test_max_seconds_stops_between_requests(tmp_path):

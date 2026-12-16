@@ -59,7 +59,7 @@ def looks_like_html(body: bytes) -> bool:
     return not (head.startswith(NOT_HTML) or b"\x00" in head)
 
 
-def _plain(url: str) -> str:
+def plain_address(url: str) -> str:
     """An address without its scheme, a leading 'www.', a fragment or a trailing slash."""
     p = urlparse(url)
     return site_of(url) + p.path.rstrip("/") + ("?" + p.query if p.query else "")
@@ -78,9 +78,12 @@ def adopt_saved(urls: list[str], store: PageStore, via: str, at: str, counts: Co
             pending.append(url)
             continue
         outcome = "unreadable" if flags.get("script_drawn") else "read"
+        final_url = flags.get("final_url") or url
         store.log({"at": at, "url": url, "key": flags["key"], "host": urlparse(url).netloc.lower(), "via": via,
-                   "outcome": outcome, "status": flags.get("status"), "final_url": flags.get("final_url"),
-                   "req": False, "adopted": True})
+                   "outcome": outcome, "status": flags.get("status"), "final_url": final_url,
+                   "elsewhere": plain_address(final_url) != plain_address(url), "bytes": flags.get("bytes"),
+                   "chars": flags.get("chars"), "masked": flags.get("masked"),
+                   "truncated": bool(flags.get("truncated")), "req": False, "adopted": True})
         counts[outcome] += 1
     return pending
 
@@ -179,7 +182,7 @@ def read_direct(links, store: PageStore, transport=urllib_transport, max_seconds
                 flags = store.save(url, decode(body), final_url, "direct", 200, truncated=truncated,
                                    read_at=utc_stamp(now()))
                 log(url, host_name, "unreadable" if flags["script_drawn"] else "read", status=code, req=True,
-                    key=flags["key"], final_url=final_url, elsewhere=_plain(final_url) != _plain(url),
+                    key=flags["key"], final_url=final_url, elsewhere=plain_address(final_url) != plain_address(url),
                     bytes=len(body), chars=flags["chars"], masked=flags["masked"], truncated=truncated)
         counts["requests"] += len(host.pages)
     return counts

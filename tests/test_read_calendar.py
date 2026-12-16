@@ -401,3 +401,11 @@ def test_a_failed_call_never_carries_the_key(monkeypatch):
     status, body = rc.scrape(A, KEY)
     assert status == "error: OSError" and body == {} and KEY not in str(status)
     assert rc.remaining_credits(KEY) is None
+
+
+def test_a_same_site_redirect_is_noted(tmp_path):
+    fire = Fire({A: (200, "https://www.denhaag.com/nl/agenda/overzicht", page()), B: (200, B, page())})
+    store = PageStore(tmp_path)
+    assert run(store, fire, links(A, B))["read"] == 2
+    noted = {e["url"]: e["elsewhere"] for e in store.entries() if e["outcome"] == "read"}
+    assert noted == {A: True, B: False}

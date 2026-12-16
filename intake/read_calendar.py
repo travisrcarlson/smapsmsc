@@ -31,7 +31,7 @@ from urllib.parse import urlparse
 from urllib.robotparser import RobotFileParser
 
 from intake.fetch import refused, ssl_context
-from intake.read_direct import Counts, adopt_saved, distinct_urls, is_calendar, stores_and_links
+from intake.read_direct import Counts, adopt_saved, distinct_urls, is_calendar, plain_address, stores_and_links
 from intake.store import PageStore, same_site, utc_stamp
 
 SCRAPE = "https://api.firecrawl.dev/v2/scrape"
@@ -258,8 +258,8 @@ def read_calendar(links, store: PageStore, key: str, limit: int | None = None, p
                 in_a_row = 0
                 flags = store.save(url, raw, final_url, "firecrawl", 200, read_at=utc_stamp(now()))
                 log(url, host_name, "unreadable" if flags["script_drawn"] else "read", status=200, req=True,
-                    key=flags["key"], final_url=final_url, bytes=flags["bytes"], chars=flags["chars"],
-                    masked=flags["masked"], truncated=False)
+                    key=flags["key"], final_url=final_url, elsewhere=plain_address(final_url) != plain_address(url),
+                    bytes=flags["bytes"], chars=flags["chars"], masked=flags["masked"], truncated=False)
 
     counts["credits_after"] = remaining_credits(key, get)
     if isinstance(counts["credits_before"], int) and isinstance(counts["credits_after"], int):
