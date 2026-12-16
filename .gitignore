@@ -1,0 +1,14 @@
+# Saved pages and the forms made from them stay on Travis's computer and are never committed.
+data/pages/
+data/pages_final/
+data/forms/
+
+# Keys and local environments
+.env
+.venv/
+
+# Python and Jupyter leftovers
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
