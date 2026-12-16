@@ -15,13 +15,15 @@ Parts 1 and 2 of 6. Part 1 is the ground the desk stands on:
 - a seeded draw of the listings Travis tags by hand (`intake/tagset.py`);
 - two answer forms, one for his tags and one for his check of the forty (`intake/forms.py`).
 
-Part 2 is the check without a key (branch `part-2`, written on 16 December 2026 and not yet reviewed by Travis):
+Part 2 is the check without a key (built on 16 December 2026 on the branch `part-2`, and brought into `main` that evening on Travis's word):
 
 - finders for one of a listing's facts on a page: a day, a start time, a price, a title (`intake/match.py`);
 - the evidence table: for every build listing, what its own saved page shows of it, with no page text in any column (`intake/evidence.py`). A page drops the days that have passed, so only a day still to come when the page was read is looked for;
 - four coded rules, with the SMAPS platform's own rule for the same event from two sources (`intake/checks.py`, `intake/merge.py`, `intake/place.py`);
 - planted errors: copies of listings with one thing changed, drawn from one seed (`intake/planted.py`). A listing that was over when its page was read is not copied;
 - two models compared on venues they never saw, and the first rows of test T1, on the listings that were still on when their page was read (`intake/model.py`).
+
+Its first run on the saved pages is in two reports: `reports/read_summary.md` says how each link's read ended, and `reports/t1_part2.md` gives the first rows of test T1, with the points that are still open for Travis flagged in place.
 
 There is no agent and no language model yet, and nothing here changes the live map.
 
