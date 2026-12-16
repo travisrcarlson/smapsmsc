@@ -2,6 +2,13 @@
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urlparse
 
+import email
+import io
+import urllib.request
+import urllib.response
+
+import intake
+from intake import read_direct as rd
 from intake.fetch import MAX_BYTES, MAX_REQ
 from intake.read_direct import read_direct
 from intake.store import PageStore
@@ -250,7 +257,7 @@ def test_no_robots_request_when_no_page_could_follow(tmp_path):
     assert len(web.calls) == 31 and counts["waiting"] == 10
 
 
-def run_timed(store, web, rows, at):
+def run_timed(store, web, rows, at, **kw):
     """A run whose clock moves only while the reader sleeps, so the waits it keeps can be read off."""
     sleeps, t = [], [0.0]
 
@@ -258,7 +265,7 @@ def run_timed(store, web, rows, at):
         sleeps.append(round(seconds, 3))
         t[0] += seconds
 
-    counts = read_direct(rows, store, transport=web, sleep=sleep, clock=lambda: t[0], now=lambda: at)
+    counts = read_direct(rows, store, transport=web, sleep=sleep, clock=lambda: t[0], now=lambda: at, **kw)
     return counts, sleeps
 
 
@@ -289,3 +296,176 @@ def test_a_site_whose_delay_is_not_over_waits_for_a_later_run(tmp_path):
     assert len(web.calls) == asked and counts["waiting"] == 1 and sleeps == []   # thirteen seconds left: a later run
     counts, sleeps = run_timed(store, web, links(a, b), T0 + timedelta(seconds=16))
     assert counts["read"] == 1 and sleeps == [15.0]
+
+
+
+# ---- found on the first real run, 2026-12-16: links with spaces, a 308 redirect, and the two folders
+
+def test_a_space_in_a_link_is_sent_as_a_browser_sends_it(tmp_path):
+    u = "https://zaal.nl/agenda/een avond met Zoë?dag=za 20"                 # as the gatherer stored it
+    sent = "https://zaal.nl/agenda/een%20avond%20met%20Zo%C3%AB?dag=za%2020"
+    store, web = PageStore(tmp_path), Web({sent: (200, sent, page())})
+    counts = run(store, web, links(u))
+    assert web.calls == ["https://zaal.nl/robots.txt", sent]
+    assert counts["read"] == 1 and store.done() == {u: "read"} and "Kerstconcert" in store.open(u)["text"]
+    line = [e for e in store.entries() if e["outcome"] == "read"][0]
+    assert line["url"] == u and line["asked"] == sent and line["elsewhere"] is False
+
+
+def test_a_coded_link_is_not_coded_twice(tmp_path):
+    u = "https://zaal.nl/agenda/een%20avond?x=1&y=a%2Bb"
+    store, web = PageStore(tmp_path), Web({u: (200, u, page())})
+    assert run(store, web, links(u))["read"] == 1 and web.calls[-1] == u
+    assert "asked" not in [e for e in store.entries() if e["outcome"] == "read"][0]
+    assert rd.request_address(" https://zaal.nl/a b#kaarten ") == "https://zaal.nl/a%20b"       # no fragment is sent
+    assert rd.request_address("https://zaal.nl/100%") == "https://zaal.nl/100%"
+
+
+def test_a_link_with_a_space_at_either_end_is_read(tmp_path):
+    u, sent = " https://zaal.nl/agenda/a ", "https://zaal.nl/agenda/a"
+    store, web = PageStore(tmp_path), Web({sent: (200, sent, page())})
+    assert run(store, web, links(u))["read"] == 1 and web.calls == ["https://zaal.nl/robots.txt", sent]
+    assert store.done() == {u: "read"}
+
+
+def test_a_host_with_an_accented_letter_is_asked_by_its_coded_name(tmp_path):
+    u, sent = "https://bücher.example/agenda/a", "https://xn--bcher-kva.example/agenda/a"
+    store, web = PageStore(tmp_path), Web({sent: (200, sent, page())})
+    assert run(store, web, links(u))["read"] == 1 and store.done() == {u: "read"}
+    assert web.calls == ["https://xn--bcher-kva.example/robots.txt", sent]
+
+
+def test_a_robots_rule_holds_for_a_link_with_a_space(tmp_path):
+    no = "https://zaal.nl/besloten deel/b"
+    web = Web({}, {"zaal.nl": (200, b"User-agent: *\nDisallow: /besloten%20deel/\n")})
+    store = PageStore(tmp_path)
+    assert run(store, web, links(no))["robots"] == 1 and web.calls == ["https://zaal.nl/robots.txt"]
+
+
+def first_run_line(url, minute):
+    """A line as the first run's reader wrote it on 2026-12-16 for a link with a space: Python refused the address
+    before anything was sent, and the reader still logged a request."""
+    return {"at": (T0 - timedelta(minutes=minute)).isoformat().replace("+00:00", "Z"), "url": url, "host": "zaal.nl",
+            "via": "direct", "outcome": "error", "status": None, "req": True, "attempt": 1, "detail": "error: InvalidURL"}
+
+
+def test_an_address_never_sent_uses_up_neither_its_tries_nor_the_hours_budget(tmp_path):
+    u, sent = "https://zaal.nl/agenda/een avond", "https://zaal.nl/agenda/een%20avond"
+    store, web = PageStore(tmp_path), Web({sent: (200, sent, page())})
+    for minute in range(1, MAX_REQ + 3):                                      # more such lines than the hour allows
+        store.log(first_run_line(u, minute))
+    assert store.done() == {}                                                 # not given up: it was never asked
+    counts = run(store, web, links(u))
+    assert counts["read"] == 1 and web.calls == ["https://zaal.nl/robots.txt", sent] and store.done() == {u: "read"}
+
+
+def test_the_first_runs_lines_do_not_number_a_later_try(tmp_path):
+    u, sent = "https://zaal.nl/agenda/een avond", "https://zaal.nl/agenda/een%20avond"
+    store, web = PageStore(tmp_path), Web({sent: (500, sent, b"oops")})
+    store.log(first_run_line(u, 30))
+    store.log(first_run_line(u, 20))
+    run(store, web, links(u))
+    assert [(e["attempt"], e["req"]) for e in store.entries() if e.get("status") == 500] == [(1, True)]
+    assert store.done() == {}                                                 # one real try: two are left
+
+
+def test_a_host_that_cannot_be_coded_does_not_stop_the_run(tmp_path):
+    odd, ok = "https://bü" + "x" * 70 + ".example/agenda/a", "https://zaal.nl/agenda/a"   # a name part over 63 letters
+    store, web = PageStore(tmp_path), Web({ok: (200, ok, page())})
+    assert run(store, web, links(odd, ok))["read"] == 1 and store.done()[ok] == "read"
+
+
+def test_an_address_python_will_not_send_is_no_request_and_ends_after_three_tries(tmp_path):
+    u = "https://zaal.nl/agenda/stuk"
+    store, web = PageStore(tmp_path), Web({u: ("error: InvalidURL", u, None)})    # the transport's words for it
+    for day in range(5):
+        run(store, web, links(u), at=T0 + timedelta(days=day))
+    lines = [e for e in store.entries() if e["url"] == u]
+    assert [(e["outcome"], e["req"], e["attempt"]) for e in lines] == [("error", False, n) for n in (1, 2, 3)]
+    assert store.done() == {u: "error"}
+
+
+def test_a_refusal_in_the_other_folder_closes_the_site_here_too(tmp_path):
+    a, b = "https://zaal.nl/agenda/a", "https://zaal.nl/agenda/b"
+    build, final = PageStore(tmp_path / "pages"), PageStore(tmp_path / "pages_final", sealed=True)
+    web = Web({a: (403, a, b"Forbidden"), b: (200, b, page())})
+    run(build, web, links(a))
+    assert build.done() == {a: "blocked"}
+    asked = len(web.calls)
+    counts = run(final, web, links(b), beside=[build])
+    assert len(web.calls) == asked and counts["blocked"] == 1 and final.done() == {b: "blocked"}
+
+
+def test_the_hours_budget_is_shared_by_the_two_folders(tmp_path):
+    first = [f"https://zaal.nl/agenda/{i}" for i in range(40)]
+    extra = [f"https://zaal.nl/toets/{i}" for i in range(3)]
+    web = Web({u: (200, u, page()) for u in first + extra})
+    build, final = PageStore(tmp_path / "pages"), PageStore(tmp_path / "pages_final", sealed=True)
+    run(build, web, links(*first))                                            # the robots file and 31 pages
+    assert len(web.calls) == MAX_REQ
+    counts = run(final, web, links(*extra), at=T0 + timedelta(minutes=10), beside=[build])
+    assert len(web.calls) == MAX_REQ and counts["waiting"] == 3               # no room this hour, in either folder
+    counts = run(final, web, links(*extra), at=T0 + timedelta(minutes=61), beside=[build])
+    assert counts["read"] == 3 and len(web.calls) == MAX_REQ + 4
+
+
+def test_the_gap_is_kept_across_the_two_folders(tmp_path):
+    a, b = "https://zaal.nl/agenda/a", "https://zaal.nl/agenda/b"
+    web = Web({a: (200, a, page()), b: (200, b, page())}, {"zaal.nl": (200, b"User-agent: *\nCrawl-delay: 4\n")})
+    build, final = PageStore(tmp_path / "pages"), PageStore(tmp_path / "pages_final", sealed=True)
+    run_timed(build, web, links(a), T0)
+    counts, sleeps = run_timed(final, web, links(b), T0 + timedelta(seconds=1), beside=[build])
+    assert counts["read"] == 1 and sleeps == [3.0, 4.0]                       # three seconds of the site's delay first
+
+
+def test_the_latest_request_counts_whichever_log_holds_it(tmp_path):
+    a, b, c = (f"https://zaal.nl/agenda/{x}" for x in "abc")
+    web = Web({u: (200, u, page()) for u in (a, b, c)}, {"zaal.nl": (200, b"User-agent: *\nCrawl-delay: 4\n")})
+    build, final = PageStore(tmp_path / "pages"), PageStore(tmp_path / "pages_final", sealed=True)
+    run_timed(build, web, links(a), T0)
+    run_timed(final, web, links(b), T0 + timedelta(seconds=10), beside=[build])
+    counts, sleeps = run_timed(final, web, links(b, c), T0 + timedelta(seconds=11), beside=[build])
+    assert counts["read"] == 1 and sleeps == [3.0, 4.0]                       # its own log holds the later request
+
+
+def test_each_folder_is_read_with_the_other_beside_it(tmp_path, monkeypatch):
+    for folder, row in (("snapshot/2026-12-16", "9000001,s,https://zaal.nl/agenda/a"),
+                        ("final_test", "9000002,s,https://zaal.nl/agenda/b")):
+        (tmp_path / folder).mkdir(parents=True)
+        (tmp_path / folder / "links.csv").write_text("listing_id,source_id,url\n" + row + "\n", encoding="utf-8")
+    monkeypatch.setattr(intake, "DATA", tmp_path)
+    seen = []
+    monkeypatch.setattr(rd, "read_direct", lambda rows, store, **kw: seen.append((store, kw)) or {})
+    assert rd.main([]) == 0 and rd.main(["--final-test"]) == 0
+    (build, kw_build), (final, kw_final) = seen
+    assert build.root == tmp_path / "pages" and not build.sealed
+    assert [(s.root, s.sealed) for s in kw_build["beside"]] == [(tmp_path / "pages_final", True)]
+    assert final.root == tmp_path / "pages_final" and final.sealed
+    assert [(s.root, s.sealed) for s in kw_final["beside"]] == [(tmp_path / "pages", False)]
+
+
+def test_the_reader_sets_the_308_rule_before_its_first_request(tmp_path, monkeypatch):
+    u, order = "https://zaal.nl/agenda/a", []
+    web = Web({u: (200, u, page())})
+    monkeypatch.setattr(rd, "follow_308", lambda: order.append("rule"))
+    counts = run(PageStore(tmp_path), lambda url, headers: order.append("request") or web(url, headers), links(u))
+    assert counts["read"] == 1 and order == ["rule", "request", "request"]
+
+
+def test_a_308_redirect_is_followed_on_every_python():
+    """Python 3.10 stops at a 308; 3.11 and later follow it. The shell that runs the read has 3.10."""
+    rd.follow_308()
+
+    class Canned(urllib.request.BaseHandler):
+        handler_order = 100                                   # ahead of the handler that would open a connection
+
+        def https_open(self, req):
+            moved = req.full_url == "https://zaal.nl/agenda/a"
+            head = email.message_from_string("Location: /agenda/a/\n\n" if moved else "Content-Type: text/html\n\n")
+            answer = urllib.response.addinfourl(io.BytesIO(b"" if moved else page()), head, req.full_url,
+                                                308 if moved else 200)
+            answer.msg = "Permanent Redirect" if moved else "OK"
+            return answer
+
+    with urllib.request.build_opener(Canned()).open("https://zaal.nl/agenda/a") as r:
+        assert r.status == 200 and r.geturl() == "https://zaal.nl/agenda/a/" and b"Kerstconcert" in r.read()

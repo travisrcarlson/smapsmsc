@@ -23,6 +23,19 @@ FINAL = ("read", "unreadable", "gone", "blocked", "robots", "moved", "not_html")
 MAX_ERRORS = 3        # an address that fails this often is not tried again
 LOG_NAME = "read_log.jsonl"
 TEXT_KEYS = ("text", "meta", "jsonld")
+NEVER_SENT = ("error: InvalidURL", "error: UnicodeEncodeError")     # Python refused the address before sending it
+
+
+def not_sent(status) -> bool:
+    """True when the transport's answer says that Python refused the address, so that nothing went to the site."""
+    return status in NEVER_SENT
+
+
+def miscounted(entry: dict) -> bool:
+    """True for a line of the first run's reader (16 December 2026), which logged a request for an address that
+    Python had refused before sending: a link with a space in it. Nothing went to the site, and the reader now
+    sends such a link, so the line counts neither as one of the address's three tries nor as a request."""
+    return entry.get("outcome") == "error" and not_sent(entry.get("detail")) and bool(entry.get("req"))
 
 
 def utc_stamp(moment: datetime | None = None) -> str:
@@ -143,7 +156,7 @@ class PageStore:
                 continue
             if e.get("outcome") in FINAL:
                 final[e["url"]] = e["outcome"]
-            elif e.get("outcome") == "error":
+            elif e.get("outcome") == "error" and not miscounted(e):
                 errors[e["url"]] = errors.get(e["url"], 0) + 1
         for url, n in errors.items():
             if n >= MAX_ERRORS and url not in final:
