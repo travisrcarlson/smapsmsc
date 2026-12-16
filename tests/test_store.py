@@ -1,5 +1,6 @@
 """The page store: write-once files on Travis's computer, contacts masked, the final test's pages sealed."""
 import gzip
+import hashlib
 import json
 import re
 
@@ -43,6 +44,20 @@ def test_store_masks_contacts_before_writing(tmp_path):
     for p in written:
         data = gzip.decompress(p.read_bytes()) if p.suffix == ".gz" else p.read_bytes()
         assert b"kassa@zaalx.nl" not in data and b"1234567" not in data
+
+
+def test_store_masks_contacts_written_in_entities(tmp_path):
+    html = HTML.replace("kassa@zaalx.nl", "&#107;assa&#64;voorbeeld&#46;example").replace(
+        "070-1234567", '<a href="tel:0701234567">070&nbsp;123&nbsp;4567</a>')
+    s = PageStore(tmp_path)
+    flags = s.save(URL, html, URL, "direct", 200)
+    kept = gzip.decompress((tmp_path / flags["html_file"]).read_bytes()).decode("utf-8")
+    record = s.open(URL)
+    read = json.dumps({k: record[k] for k in ("text", "meta", "jsonld")}, ensure_ascii=False)
+    for where in (kept, read):
+        assert "voorbeeld" not in where and "&#107;" not in where and "0701234567" not in where and "4567" not in where
+    assert "[email]" in record["text"] and "[phone]" in record["text"] and flags["masked"] == 3
+    assert record["sha256"] == hashlib.sha256(kept.encode("utf-8")).hexdigest()      # the checksum is the kept HTML's
 
 
 def test_store_keeps_the_html_beside_the_text(tmp_path):

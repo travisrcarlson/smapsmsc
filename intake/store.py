@@ -16,7 +16,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from intake.guard import FinalTestLocked, final_test_open
-from intake.pagetext import mask_contacts, page_record
+from intake.pagetext import mask_html, page_record
 
 KEEP_HTML = True      # Travis, 2026-12-16: "yes please keep the html". False keeps the text alone
 FINAL = ("read", "unreadable", "gone", "blocked", "robots", "moved", "not_html")   # outcomes that end an address
@@ -98,7 +98,7 @@ class PageStore:
     def save(self, url: str, html: str, final_url: str, via: str, status: int, truncated: bool = False,
              read_at: str | None = None) -> dict:
         """Masks contacts, writes the record with exclusive create, and returns its flags (never its text)."""
-        masked, n = mask_contacts(html)
+        masked, n = mask_html(html)
         record = page_record(masked)
         record["masked"] += n
         record.update(url=url, key=page_key(url), final_url=final_url, via=via, status=status,
