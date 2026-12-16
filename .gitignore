@@ -12,3 +12,5 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .ipynb_checkpoints/
+# Tables made on Travis's computer wait here until they are brought into the repository.
+data/local/

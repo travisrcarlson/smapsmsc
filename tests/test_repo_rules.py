@@ -33,3 +33,9 @@ def test_line_endings_are_the_same_on_every_computer():
                                   ("data/final_test/links.csv", "text", "unset")):
         answer = _git("check-attr", attribute, "--", path).stdout.strip()
         assert answer.endswith(f"{attribute}: {want}"), answer
+
+
+def test_gitignore_covers_local_outputs():
+    """Tables made on Travis's computer wait in data/local/ until they are brought into the repository."""
+    assert _git("check-ignore", "-q", "data/local/evidence/2026-12-16/evidence.csv").returncode == 0
+    assert _git("check-ignore", "-q", "data/evidence/2026-12-16/evidence.csv").returncode != 0
