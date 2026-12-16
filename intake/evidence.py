@@ -186,11 +186,7 @@ def build_evidence(listings: pd.DataFrame, occurrences: pd.DataFrame, links: pd.
     refuse_final(listings["id"], "build_evidence")
     if store.sealed:
         raise FinalTestLocked("build_evidence: the sealed store of the final test is not for the evidence table")
-    reads = reads_table(store, links)
-    links_of: dict[str, list[tuple[str, dict]]] = {}
-    for link, read in zip(links.to_dict("records"), reads.to_dict("records")):
-        links_of.setdefault(str(link["listing_id"]), []).append((str(link["url"]), read))
-    on_link = links.groupby("url")["listing_id"].nunique().to_dict()
+    judged_by = chosen_pages(links, store)
     days_of: dict[str, list[str]] = {}
     for row in occurrences.to_dict("records"):
         if iso_day(row["day"]):
@@ -198,12 +194,31 @@ def build_evidence(listings: pd.DataFrame, occurrences: pd.DataFrame, links: pd.
     venue_of = {str(v["id"]): v for v in venues.to_dict("records")}
     rows = []
     for listing in listings.to_dict("records"):
-        mine = links_of.get(str(listing["id"]), [])
-        url, read = next(((u, r) for u, r in mine if r["outcome"] == "read"), mine[0] if mine else (None, None))
-        record = store.open(url) if read and read["outcome"] == "read" and store.has(url) else None
+        url, read, shared_by = judged_by.get(str(listing["id"]), (None, None, 0))
         rows.append(evidence_row(listing, days_of.get(str(listing["id"]), []), venue_of.get(str(listing.get("venue_id"))),
-                                 record, read, on_link.get(url, 0) if url else 0))
+                                 saved_page(store, url, read), read, shared_by))
     return as_table(rows)
+
+
+def chosen_pages(links: pd.DataFrame, store: PageStore) -> dict[str, tuple[str, dict, int]]:
+    """For each listing that has a link: the link it is judged by, how the read of that page ended, and how many
+    build listings share the link. A listing with several links is judged by the first whose page was read,
+    else by its first link."""
+    reads = reads_table(store, links)
+    links_of: dict[str, list[tuple[str, dict]]] = {}
+    for link, read in zip(links.to_dict("records"), reads.to_dict("records")):
+        links_of.setdefault(str(link["listing_id"]), []).append((str(link["url"]), read))
+    on_link = links.groupby("url")["listing_id"].nunique().to_dict()
+    chosen = {}
+    for listing_id, mine in links_of.items():
+        url, read = next(((u, r) for u, r in mine if r["outcome"] == "read"), mine[0])
+        chosen[listing_id] = (url, read, int(on_link.get(url, 0)))
+    return chosen
+
+
+def saved_page(store: PageStore, url: str | None, read: dict | None) -> dict | None:
+    """The saved record of a page that was read and kept, else nothing."""
+    return store.open(url) if url and read and read["outcome"] == "read" and store.has(url) else None
 
 
 def as_table(rows: list[dict]) -> pd.DataFrame:
