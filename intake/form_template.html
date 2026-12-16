@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>SMAPS answer form</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f4f6f8; --card: #ffffff; --ink: #1b2430; --muted: #566273; --line: #cfd6de;
+  --accent: #1a56b0; --accent-ink: #ffffff; --tint: #e3edfb; --done: #17693b; --warn: #8a5200;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #13171c; --card: #1c2229; --ink: #e9edf2; --muted: #a5afbc; --line: #3a4552;
+    --accent: #8ab6ff; --accent-ink: #0c1420; --tint: #22344f; --done: #72d49c; --warn: #f1ba63;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+#bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem;
+       padding: .55rem 1rem; background: var(--card); border-bottom: 1px solid var(--line); }
+#count { font-weight: 600; }
+#bar progress { width: 9rem; height: .7rem; accent-color: var(--done); }
+#bar .push { margin-left: auto; display: flex; flex-wrap: wrap; gap: .4rem; }
+#status { flex-basis: 100%; margin: 0; color: var(--muted); font-size: .9rem; }
+#status.warn { color: var(--warn); }
+main { max-width: 52rem; margin: 0 auto; padding: 1rem; }
+h1 { font-size: 1.5rem; margin: .4rem 0; }
+#intro p { margin: .3rem 0; }
+button { font: inherit; padding: .4rem .8rem; border: 1px solid var(--line); border-radius: 6px; background: var(--card);
+         color: var(--ink); cursor: pointer; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible, h2:focus-visible {
+  outline: 3px solid var(--accent); outline-offset: 2px; }
+.card { background: var(--card); border: 1px solid var(--line); border-left-width: 5px; border-radius: 10px;
+        padding: 1rem 1.1rem; margin: 1rem 0; scroll-margin-top: 6.5rem; }
+.card.done { border-left-color: var(--done); }
+.card h2 { font-size: 1.15rem; margin: 0 0 .3rem; overflow-wrap: anywhere; }
+.card h2 .n { color: var(--muted); font-weight: 400; margin-right: .4rem; }
+.badge { float: right; margin-left: .6rem; font-size: .85rem; color: var(--warn); }
+.card.done .badge { color: var(--done); font-weight: 600; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: .1rem .9rem; margin: .4rem 0; }
+dt { color: var(--muted); }
+dd { margin: 0; overflow-wrap: anywhere; }
+.links { margin: .3rem 0; display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; }
+a { color: var(--accent); overflow-wrap: anywhere; }
+.muted { color: var(--muted); }
+details { margin: .5rem 0; }
+summary { cursor: pointer; color: var(--muted); }
+pre.text { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 26rem; overflow: auto; margin: .4rem 0 0;
+           padding: .7rem; border-radius: 6px; background: var(--bg); font: inherit; font-size: .93rem; }
+fieldset { border: 0; padding: 0; margin: .75rem 0 0; min-width: 0; }
+legend { padding: 0; font-weight: 600; }
+.options { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .25rem; }
+.options label { display: inline-flex; align-items: center; gap: .4rem; padding: .32rem .75rem; border: 1px solid var(--line);
+                 border-radius: 999px; cursor: pointer; }
+.options label.on { border-color: var(--accent); background: var(--tint); }
+.options input { accent-color: var(--accent); margin: 0; }
+.field { display: block; margin-top: .6rem; }
+.field span { display: block; font-weight: 600; }
+.field.says span { font-weight: 400; color: var(--muted); }
+input[type="text"], textarea { width: 100%; font: inherit; padding: .4rem .5rem; border: 1px solid var(--line); border-radius: 6px;
+                               background: var(--card); color: var(--ink); }
+textarea { min-height: 3.2rem; resize: vertical; }
+.tick { display: flex; align-items: center; gap: .5rem; margin-top: .75rem; }
+#definitions { position: fixed; top: 0; right: 0; bottom: 0; z-index: 10; width: min(36rem, 100%); overflow: auto; padding: 1rem;
+               background: var(--card); border-left: 1px solid var(--line); box-shadow: -6px 0 18px rgba(0, 0, 0, .25); }
+#definitions pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: .95rem; margin: .6rem 0 0; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header id="bar">
+  <span id="count" role="status" aria-live="polite"></span>
+  <progress id="progress" max="1" value="0" aria-label="Listings done"></progress>
+  <span class="push">
+    <button type="button" id="next">Next unanswered</button>
+    <button type="button" id="show-definitions" hidden>Definitions</button>
+    <button type="button" id="load">Load saved answers</button>
+    <button type="button" id="save" class="primary">Save answers</button>
+  </span>
+  <p id="status"></p>
+  <input type="file" id="file" accept="application/json,.json" hidden>
+</header>
+<main>
+  <h1 id="heading"></h1>
+  <div id="intro"></div>
+  <div id="cards"></div>
+</main>
+<aside id="definitions" hidden aria-label="Tag definitions">
+  <button type="button" id="hide-definitions">Close the definitions</button>
+  <pre id="definitions-text"></pre>
+</aside>
+<script id="form-data" type="application/json">__FORM_DATA__</script>
+<script>
+"use strict";
+// --- logic: start
+// These functions touch no page element, so the tests can run them outside a browser.
+function newState() {
+  return {answers: {}, events: []};
+}
+
+// Every click and every text entry is kept as an event with its time; the newest value is the answer.
+function record(state, id, q, value, at) {
+  state.events.push({id: id, q: q, value: value, at: at});
+  const empty = value === "" || value === false || value === null || value === undefined;
+  if (empty) {
+    if (state.answers[id]) {
+      delete state.answers[id][q];
+      if (Object.keys(state.answers[id]).length === 0) delete state.answers[id];
+    }
+  } else {
+    if (!state.answers[id]) state.answers[id] = {};
+    state.answers[id][q] = {value: value, at: at};
+  }
+  return state;
+}
+
+function valueOf(answer, key) {
+  return answer && answer[key] ? answer[key].value : undefined;
+}
+
+// The same rule as is_complete in intake/forms.py.
+function isComplete(kind, questionKeys, answer) {
+  if (kind === "tag_labels") return questionKeys.every(function (k) { return Boolean(valueOf(answer, k)); });
+  if (valueOf(answer, "page_gone") === true) return true;
+  return Boolean(valueOf(answer, "page_used")) && questionKeys.every(function (k) {
+    const v = valueOf(answer, k);
+    return Boolean(v) && (v !== "wrong" || Boolean(valueOf(answer, k + "_says")));
+  });
+}
+
+function leftToAnswer(kind, questionKeys, answer) {
+  if (isComplete(kind, questionKeys, answer)) return 0;
+  let left = 0;
+  questionKeys.forEach(function (k) {
+    const v = valueOf(answer, k);
+    if (!v) left += 1;
+    else if (kind === "forty_check" && v === "wrong" && !valueOf(answer, k + "_says")) left += 1;
+  });
+  if (kind === "forty_check" && !valueOf(answer, "page_used")) left += 1;
+  return left;
+}
+
+// Answers from a saved file are put beside the ones here; for the same question the later one stays.
+function mergeSaved(state, saved) {
+  Object.keys(saved.answers || {}).forEach(function (id) {
+    Object.keys(saved.answers[id]).forEach(function (q) {
+      const theirs = saved.answers[id][q];
+      const ours = state.answers[id] ? state.answers[id][q] : undefined;
+      if (!ours || String(theirs.at) > String(ours.at)) {
+        if (!state.answers[id]) state.answers[id] = {};
+        state.answers[id][q] = {value: theirs.value, at: theirs.at};
+      }
+    });
+  });
+  const seen = {};
+  state.events.forEach(function (e) { seen[[e.id, e.q, e.at, JSON.stringify(e.value)].join("|")] = true; });
+  (saved.events || []).forEach(function (e) {
+    const key = [e.id, e.q, e.at, JSON.stringify(e.value)].join("|");
+    if (!seen[key]) { seen[key] = true; state.events.push(e); }
+  });
+  state.events.sort(function (a, b) { return String(a.at) < String(b.at) ? -1 : String(a.at) > String(b.at) ? 1 : 0; });
+  return state;
+}
+
+function buildSave(data, state, savedAt, tzOffsetMinutes) {
+  return {form: data.form, form_id: data.form_id, made_at: data.made_at, saved_at: savedAt,
+          tz_offset_minutes: tzOffsetMinutes, cards: data.cards.map(function (c) { return c.id; }),
+          answers: state.answers, events: state.events};
+}
+// --- logic: end
+
+if (typeof document !== "undefined") (function () {
+  const data = JSON.parse(document.getElementById("form-data").textContent);
+  const keys = data.questions.map(function (q) { return q.key; });
+  const storeKey = "smaps:" + data.form + ":" + data.form_id;
+  const byId = {};
+  let state = newState();
+  let storageWorks = true;
+  let unsaved = false;
+
+  function el(tag, props, children) {
+    const node = document.createElement(tag);
+    Object.keys(props || {}).forEach(function (name) { node[name] = props[name]; });
+    (children || []).forEach(function (child) {
+      node.appendChild(typeof child === "string" ? document.createTextNode(child) : child);
+    });
+    return node;
+  }
+
+  function restore() {
+    try {
+      const raw = window.localStorage.getItem(storeKey);
+      if (raw) {
+        const kept = JSON.parse(raw);
+        if (kept && kept.answers && Array.isArray(kept.events)) state = kept;
+      }
+    } catch (error) { storageWorks = false; }
+  }
+
+  function keep() {
+    try { window.localStorage.setItem(storeKey, JSON.stringify(state)); }
+    catch (error) { storageWorks = false; }
+  }
+
+  function say(text, warn) {
+    const status = document.getElementById("status");
+    status.textContent = text;
+    status.className = warn ? "warn" : "";
+  }
+
+  function standing() {
+    if (!storageWorks) {
+      say("This browser is not keeping your answers between visits. Press Save answers before you close this page.", true);
+    } else if (unsaved) {
+      say("Your answers are kept in this browser as you go. Press Save answers at the end of each sitting and keep the file.", false);
+    }
+  }
+
+  function answer(id, q, value) {
+    record(state, id, q, value, new Date().toISOString());
+    unsaved = true;
+    keep();
+    refresh(id);
+    count();
+    standing();
+  }
+
+  function count() {
+    const done = data.cards.filter(function (c) { return isComplete(data.form, keys, state.answers[c.id]); }).length;
+    document.getElementById("count").textContent = done + " of " + data.cards.length + " done";
+    const progress = document.getElementById("progress");
+    progress.max = data.cards.length || 1;
+    progress.value = done;
+  }
+
+  function refresh(id) {
+    const card = byId[id];
+    const mine = state.answers[id];
+    const left = leftToAnswer(data.form, keys, mine);
+    card.section.className = left === 0 ? "card done" : "card";
+    card.badge.textContent = left === 0 ? "done" : left + " to answer";
+    data.questions.forEach(function (q) {
+      const chosen = valueOf(mine, q.key);
+      card.radios[q.key].forEach(function (radio) {
+        radio.checked = radio.value === chosen;
+        radio.parentNode.className = radio.checked ? "on" : "";
+      });
+      if (card.says[q.key]) {
+        card.says[q.key].label.hidden = chosen !== q.says_when;
+        card.says[q.key].input.value = valueOf(mine, q.key + "_says") || "";
+      }
+    });
+    if (card.pageUsed) card.pageUsed.value = valueOf(mine, "page_used") || "";
+    card.tick.checked = valueOf(mine, data.tick[0]) === true;
+    card.note.value = valueOf(mine, "note") || "";
+  }
+
+  function textField(id, key, labelText, className, multiline) {
+    const input = el(multiline ? "textarea" : "input", multiline ? {} : {type: "text"});
+    input.autocomplete = "off";
+    input.addEventListener("change", function () { answer(id, key, input.value.trim()); });
+    const label = el("label", {className: className}, [el("span", {textContent: labelText}), input]);
+    return {label: label, input: input};
+  }
+
+  function build(card) {
+    const titleId = "title-" + card.id;
+    const badge = el("span", {className: "badge"});
+    const heading = el("h2", {id: titleId, tabIndex: -1}, [el("span", {className: "n", textContent: String(card.n)}), card.title]);
+    const section = el("section", {className: "card", id: "card-" + card.id}, [badge, heading]);
+    section.setAttribute("aria-labelledby", titleId);
+
+    const list = el("dl");
+    card.rows.forEach(function (row) {
+      list.appendChild(el("dt", {textContent: row[0]}));
+      list.appendChild(el("dd", {textContent: row[1]}));
+    });
+    section.appendChild(list);
+
+    const links = el("p", {className: "links"});
+    card.links.forEach(function (link) {
+      if (!/^https?:\/\//i.test(link[1])) return;
+      const a = el("a", {textContent: link[0], href: link[1], target: "_blank", rel: "noopener noreferrer"});
+      links.appendChild(a);
+    });
+    if (links.childNodes.length) section.appendChild(links);
+    else section.appendChild(el("p", {className: "muted", textContent: "No web address for this listing."}));
+
+    if (card.text !== null && card.text !== undefined) {
+      const shown = el("pre", {className: "text"});
+      const folded = el("details", {}, [el("summary", {textContent: "Saved page text (" + card.text.length + " characters)"}), shown]);
+      folded.addEventListener("toggle", function () { if (folded.open && !shown.textContent) shown.textContent = card.text; });
+      section.appendChild(folded);
+    } else if (data.form === "tag_labels") {
+      section.appendChild(el("p", {className: "muted", textContent: "No saved page text for this listing."}));
+    }
+
+    const mine = {section: section, badge: badge, heading: heading, radios: {}, says: {}, pageUsed: null};
+    if (data.ask_page_used) {
+      const used = textField(card.id, "page_used", "Address of the page you used", "field", false);
+      mine.pageUsed = used.input;
+      section.appendChild(used.label);
+    }
+    data.questions.forEach(function (q) {
+      const options = el("div", {className: "options"});
+      mine.radios[q.key] = q.options.map(function (option) {
+        const radio = el("input", {type: "radio", name: card.id + ":" + q.key, value: option[0]});
+        radio.addEventListener("change", function () { if (radio.checked) answer(card.id, q.key, option[0]); });
+        options.appendChild(el("label", {}, [radio, option[1]]));
+        return radio;
+      });
+      const group = el("fieldset", {}, [el("legend", {textContent: q.label}), options]);
+      if (q.says_when) {
+        mine.says[q.key] = textField(card.id, q.key + "_says", "What the page says", "field says", false);
+        group.appendChild(mine.says[q.key].label);
+      }
+      section.appendChild(group);
+    });
+    mine.tick = el("input", {type: "checkbox"});
+    mine.tick.addEventListener("change", function () { answer(card.id, data.tick[0], mine.tick.checked); });
+    section.appendChild(el("label", {className: "tick"}, [mine.tick, data.tick[1]]));
+    const note = textField(card.id, "note", "Note (optional)", "field", true);
+    mine.note = note.input;
+    section.appendChild(note.label);
+    byId[card.id] = mine;
+    return section;
+  }
+
+  function nextUnanswered() {
+    const open = data.cards.filter(function (c) { return !isComplete(data.form, keys, state.answers[c.id]); });
+    if (!open.length) { say("Every listing is done. Press Save answers.", false); return; }
+    const below = open.filter(function (c) { return byId[c.id].section.getBoundingClientRect().top > 120; });
+    const target = byId[(below[0] || open[0]).id];
+    target.section.scrollIntoView({block: "start"});
+    target.heading.focus({preventScroll: true});
+  }
+
+  function stampForName(now) {
+    const two = function (n) { return String(n).padStart(2, "0"); };
+    return now.getFullYear() + two(now.getMonth() + 1) + two(now.getDate()) + "-" + two(now.getHours()) + two(now.getMinutes()) + two(now.getSeconds());
+  }
+
+  function save() {
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();   // take in a text still being typed
+    const now = new Date();
+    const saved = buildSave(data, state, now.toISOString(), now.getTimezoneOffset());
+    const name = data.form + "_" + data.form_id + "_" + stampForName(now) + ".json";
+    const address = URL.createObjectURL(new Blob([JSON.stringify(saved, null, 1)], {type: "application/json"}));
+    const link = el("a", {href: address, download: name});
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setTimeout(function () { URL.revokeObjectURL(address); }, 10000);
+    unsaved = false;
+    const done = data.cards.filter(function (c) { return isComplete(data.form, keys, state.answers[c.id]); }).length;
+    say("Saved as " + name + " at " + now.toLocaleTimeString() + ": " + done + " of " + data.cards.length + " done. Keep this file; it is the record.", false);
+  }
+
+  function loadFile(file) {
+    const reader = new FileReader();
+    reader.onload = function () {
+      let saved = null;
+      try { saved = JSON.parse(String(reader.result)); } catch (error) { saved = null; }
+      if (!saved || saved.form !== data.form || saved.form_id !== data.form_id || !saved.answers) {
+        say("That file was not saved from this form, so nothing was loaded.", true);
+        return;
+      }
+      mergeSaved(state, saved);
+      keep();
+      data.cards.forEach(function (c) { refresh(c.id); });
+      count();
+      say("Loaded the answers from " + file.name + ".", false);
+    };
+    reader.readAsText(file);
+  }
+
+  document.title = data.heading;
+  document.getElementById("heading").textContent = data.heading;
+  data.intro.forEach(function (line) { document.getElementById("intro").appendChild(el("p", {textContent: line})); });
+  restore();
+  const holder = document.getElementById("cards");
+  data.cards.forEach(function (card) { holder.appendChild(build(card)); });
+  data.cards.forEach(function (card) { refresh(card.id); });
+  count();
+  say(storageWorks ? "Your answers are kept in this browser as you go. Press Save answers at the end of each sitting and keep the file."
+                   : "This browser is not keeping your answers between visits. Press Save answers before you close this page.", !storageWorks);
+
+  const panel = document.getElementById("definitions");
+  if (data.definitions) {
+    document.getElementById("definitions-text").textContent = data.definitions;
+    const opener = document.getElementById("show-definitions");
+    opener.hidden = false;
+    opener.addEventListener("click", function () { panel.hidden = !panel.hidden; if (!panel.hidden) document.getElementById("hide-definitions").focus(); });
+    document.getElementById("hide-definitions").addEventListener("click", function () { panel.hidden = true; opener.focus(); });
+    document.addEventListener("keydown", function (event) { if (event.key === "Escape" && !panel.hidden) { panel.hidden = true; opener.focus(); } });
+  }
+  document.getElementById("next").addEventListener("click", nextUnanswered);
+  document.getElementById("save").addEventListener("click", save);
+  const picker = document.getElementById("file");
+  document.getElementById("load").addEventListener("click", function () { picker.click(); });
+  picker.addEventListener("change", function () { if (picker.files && picker.files[0]) loadFile(picker.files[0]); picker.value = ""; });
+})();
+</script>
+</body>
+</html>
