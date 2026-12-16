@@ -23,3 +23,13 @@ def test_gitignore_covers_pages_and_forms():
 
 def test_no_tracked_file_in_ignored_folders():
     assert _git("ls-files", "data/pages", "data/pages_final", "data/forms").stdout.strip() == ""
+
+
+def test_line_endings_are_the_same_on_every_computer():
+    """Checksums of fetch.py and of the snapshot's files are recorded, so git may not rewrite their line ends."""
+    for path, attribute, want in (("intake/fetch.py", "eol", "lf"), ("intake/form_template.html", "eol", "lf"),
+                                  ("docs/tag-definitions.md", "eol", "lf"),
+                                  ("data/snapshot/2026-12-16/listings.csv", "text", "unset"),
+                                  ("data/final_test/links.csv", "text", "unset")):
+        answer = _git("check-attr", attribute, "--", path).stdout.strip()
+        assert answer.endswith(f"{attribute}: {want}"), answer

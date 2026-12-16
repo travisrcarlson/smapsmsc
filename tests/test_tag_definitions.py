@@ -2,8 +2,12 @@
 import json
 import re
 
-from intake import DATA, ROOT, guard
-from intake.snapshot import load_listings
+import pytest
+
+pytest.importorskip("pandas", reason="needs the pinned packages (Python 3.12 or later)")
+
+from intake import DATA, ROOT, guard  # noqa: E402
+from intake.snapshot import load_listings  # noqa: E402
 
 GUIDE = ROOT / "docs" / "tag-definitions.md"
 EXAMPLES = DATA / "tag_set" / "guide_examples.json"

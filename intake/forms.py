@@ -137,7 +137,8 @@ def make_label_form(tag_set: pd.DataFrame, listings: pd.DataFrame, venues: pd.Da
         ["Read each listing's page, then answer the seven questions from what the page says. "
          "Can't tell is always allowed.",
          "The map's own guesses are not shown, so the answers are yours alone."],
-        [{"key": key, "label": label, "options": options, "says_when": None} for key, label, options in LABEL_QUESTIONS],
+        [{"key": key, "label": label, "options": options, "says_when": None}
+         for key, label, options in LABEL_QUESTIONS],
         ["page_gone", "The page is gone: I answered from the saved text"], False, definitions, cards, out)
 
 
@@ -151,7 +152,8 @@ def make_check_form(out: Path, data: Path | None = None) -> Path:
     ids = {str(i) for i in recorded["ids"]}
     in_order_once, rows_are_the_ids = len(order) == len(set(order)) and set(order) == ids, set(listings) == ids
     if not (in_order_once and rows_are_the_ids):
-        raise ValueError(f"the final-test rows do not match the recorded ids ({len(listings)} rows, {len(order)} in order)")
+        raise ValueError("the final-test rows do not match the recorded ids "
+                         f"({len(listings)} rows, {len(order)} in order)")
     days: dict[str, list[str]] = {}
     for row in csv_rows(final / "occurrences.csv"):
         days.setdefault(row["listing_id"], []).append(row["day"])

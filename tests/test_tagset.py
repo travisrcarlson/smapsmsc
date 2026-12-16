@@ -5,13 +5,14 @@ import subprocess
 import sys
 from pathlib import Path
 
-import numpy as np
-import pandas as pd
 import pytest
 
-from intake import guard
-from intake import tagset as ts
-from intake.tagset import TAGS, draw_tag_set, in_order, rule_flags
+np = pytest.importorskip("numpy", reason="needs the pinned packages (Python 3.12 or later)")
+pd = pytest.importorskip("pandas", reason="needs the pinned packages (Python 3.12 or later)")
+
+from intake import guard  # noqa: E402
+from intake import tagset as ts  # noqa: E402
+from intake.tagset import TAGS, draw_tag_set, in_order, rule_flags  # noqa: E402
 
 SHARE = {"kid": 0.02, "learn": 0.10, "both": 0.13, "teens": 0.18, "groups": 0.22, "solo": 0.28, "date": 0.30}
 

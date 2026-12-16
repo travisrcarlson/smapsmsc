@@ -1,10 +1,11 @@
 """The read summary: one row a link and counts for the report, never a page's text, title or address."""
-import pandas as pd
 import pytest
 
-from intake import guard
-from intake.read_summary import COLUMNS, final_totals, reads_table, summarise, write_summary
-from intake.store import PageStore, page_key
+pd = pytest.importorskip("pandas", reason="needs the pinned packages (Python 3.12 or later)")
+
+from intake import guard  # noqa: E402
+from intake.read_summary import COLUMNS, final_totals, reads_table, summarise, write_summary  # noqa: E402
+from intake.store import PageStore, page_key  # noqa: E402
 
 U = [f"https://zaal.nl/agenda/{n}" for n in range(8)]
 CAL = "https://denhaag.com/nl/agenda/kerstmarkt"

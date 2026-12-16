@@ -31,7 +31,8 @@ from urllib.parse import urlparse
 from urllib.robotparser import RobotFileParser
 
 from intake.fetch import refused, ssl_context
-from intake.read_direct import Counts, adopt_saved, distinct_urls, is_calendar, plain_address, stores_and_links
+from intake.read_direct import (Counts, adopt_saved, distinct_urls, gap_left, is_calendar, plain_address,
+                                stores_and_links)
 from intake.store import PageStore, same_site, utc_stamp
 
 SCRAPE = "https://api.firecrawl.dev/v2/scrape"
@@ -172,6 +173,9 @@ def read_calendar(links, store: PageStore, key: str, limit: int | None = None, p
     counts["credits_before"] = remaining_credits(key, get)
     last = [None]
     in_a_row = 0
+    left = gap_left(entries, lambda e: is_calendar(e.get("url", "")), now())      # the gap since the last run
+    if left > 0:
+        sleep(left)
 
     def wait(gap: float) -> None:
         if last[0] is not None and gap - (clock() - last[0]) > 0:

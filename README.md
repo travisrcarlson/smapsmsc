@@ -6,19 +6,20 @@ SMAPS is his map of social events. Every listing SMAPS gathers is meant to pass 
 
 ## Status
 
-Part 1 of 6, in progress. This part is the ground the desk stands on:
+Part 1 of 6: the code is written and tested; nothing has been read from any site yet. This part is the ground the desk stands on:
 
-- a dated snapshot of the Hague region's listings (`data/snapshot/`), with loaders;
-- a guard that shuts the forty final-test listings out of every build step;
-- two readers that save each listing's page once, politely;
-- a seeded draw of the listings Travis tags by hand;
-- two answer forms, one for his tags and one for his check of the forty.
+- a dated snapshot of the Hague region's listings (`data/snapshot/`), with loaders (`intake/snapshot.py`);
+- a guard that shuts the forty final-test listings out of every build step (`intake/guard.py`);
+- two readers that save each listing's page once, politely (`intake/read_direct.py`, `intake/read_calendar.py`), and a summary of what they got (`intake/read_summary.py`);
+- a draft of the tag definitions (`docs/tag-definitions.md`), not yet approved;
+- a seeded draw of the listings Travis tags by hand (`intake/tagset.py`);
+- two answer forms, one for his tags and one for his check of the forty (`intake/forms.py`).
 
 There is no model and no agent yet, and nothing here changes the live map.
 
 ## Who did what
 
-- **Travis Carlson** had the idea, chose the approach and approved the design. He makes the domain calls (the tag definitions, the labels, the bars, the check of the forty), runs the reads and the final runs on his own computer, and reviews before each push.
+- **Travis Carlson** had the idea, chose the approach and approved the design. He makes the domain calls: the tag definitions, the labels, the bars and the check of the forty. He runs the final version on his own computer and reviews before each push.
 - **Claude, an AI model made by Anthropic,** wrote the code, the tests and the first drafts of the documents in this repository, at his direction.
 - `intake/fetch.py` is copied from the SMAPS platform's gatherer and says so in its header.
 
@@ -28,12 +29,29 @@ There is no model and no agent yet, and nothing here changes the live map.
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-python -m pytest -q
+python -m pytest
 ```
 
-The tests use made-up pages and never go online.
+The pinned packages need Python 3.12 or later. The readers and the page store use only the standard library and run on Python 3.10 or later; there, the tests that need pandas are skipped. The tests use made-up pages, and a test that opens a connection fails.
+
+## The order of a run
+
+Each step prints counts only.
+
+```powershell
+python -m intake.read_direct                 # each venue page once; run it again until nothing waits
+python -m intake.read_calendar --limit 3     # a trial of three city-calendar pages through Firecrawl
+python -m intake.read_calendar               # the rest of the calendar
+python -m intake.read_summary                # data/reads.csv and reports/read_summary.md
+python -m intake.tagset                      # the one draw, after the tag definitions are approved
+python -m intake.forms labels                # the form for the tag labels
+python -m intake.forms check                 # the form for the check of the forty
+```
+
+`--final-test` on the two readers saves the forty's pages into a sealed folder that no build step can open.
 
 ## What is not in this repository
 
-- **Saved pages.** The readers keep each page on Travis's computer, in `data/pages/` and `data/pages_final/`, until the degree is graded. They are other people's pages and are never committed or republished. Email addresses and phone numbers are masked before a page is written.
+- **Saved pages.** The readers keep each page's text on Travis's computer, in `data/pages/` and `data/pages_final/`, until the degree is graded. They are other people's pages and are never committed or republished. Email addresses and phone numbers are masked before a page is written.
+- **The answer forms.** They hold saved page text, so they stay in `data/forms/` on his computer.
 - **Keys.** The calendar reader takes its key from the environment variable `FIRECRAWL_API_KEY`, set in his own terminal.

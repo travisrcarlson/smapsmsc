@@ -5,13 +5,14 @@ import re
 import shutil
 import subprocess
 
-import pandas as pd
 import pytest
 
-from intake import ROOT, forms, guard
-from intake.forms import (CHECK_QUESTIONS, LABEL_QUESTIONS, answers_shape, make_check_form, make_label_form,
-                          read_answers)
-from intake.store import PageStore
+pd = pytest.importorskip("pandas", reason="needs the pinned packages (Python 3.12 or later)")
+
+from intake import ROOT, forms, guard  # noqa: E402
+from intake.forms import (CHECK_QUESTIONS, LABEL_QUESTIONS, answers_shape, make_check_form,  # noqa: E402
+                          make_label_form, read_answers)
+from intake.store import PageStore  # noqa: E402
 
 DEFINITIONS = "# Tag definitions\n\n### Kid friendly\n\n- **Counts:** the page says so <b>plainly</b>.\n"
 NASTY = '</script><script>alert("x")</script><!-- <img src=x onerror=alert(1)> \u2028 einde'

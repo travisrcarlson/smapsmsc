@@ -4,8 +4,15 @@ import json
 
 import pytest
 
-from intake import DATA, guard, snapshot
-from tests.test_snapshot import _tables, ex
+from intake import DATA, guard
+
+
+def _with_pandas():
+    """The loaders and their made-up tables; the two tests that use them are skipped where pandas is missing."""
+    pytest.importorskip("pandas", reason="needs the pinned packages (Python 3.12 or later)")
+    from intake import snapshot
+    from tests.test_snapshot import _tables, ex
+    return snapshot, _tables, ex
 
 
 def test_ids_file_has_forty_and_matches_its_hash():
@@ -25,6 +32,7 @@ def test_refuse_final_raises_and_names_the_step(monkeypatch):
 
 
 def test_guard_refuses_final_id_from_every_loader(tmp_path, monkeypatch):
+    snapshot, _tables, ex = _with_pandas()
     ex.write_snapshot(_tables(), frozenset(), tmp_path, "2026-12-16")    # nothing split off: a leak
     monkeypatch.setattr(guard, "FINAL_IDS", frozenset({"3"}))
     for loader in (snapshot.load_listings, snapshot.load_occurrences, snapshot.load_links):
@@ -35,6 +43,7 @@ def test_guard_refuses_final_id_from_every_loader(tmp_path, monkeypatch):
 
 
 def test_final_files_are_not_read_by_build_loaders(tmp_path, monkeypatch):
+    snapshot, _tables, ex = _with_pandas()
     ex.write_snapshot(_tables(), frozenset({"3", "7"}), tmp_path, "2026-12-16")
     monkeypatch.setattr(guard, "FINAL_IDS", frozenset({"3", "7"}))
     for name in ("listings.csv", "occurrences.csv", "links.csv"):

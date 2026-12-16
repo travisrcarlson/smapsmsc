@@ -1,0 +1,6 @@
+# The same bytes on every computer. Checksums of intake/fetch.py and of the snapshot's files are recorded and tested,
+# so git must not rewrite line ends on Windows.
+* text=auto eol=lf
+*.csv -text
+*.gz binary
+*.png binary

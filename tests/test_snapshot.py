@@ -3,10 +3,12 @@ import csv
 import json
 import sys
 
-import pandas as pd
+import pytest
 
-from intake import DATA, ROOT
-from intake import snapshot
+pd = pytest.importorskip("pandas", reason="needs the pinned packages (Python 3.12 or later)")
+
+from intake import DATA, ROOT  # noqa: E402
+from intake import snapshot  # noqa: E402
 
 sys.path.insert(0, str(ROOT / "tools"))
 import export_snapshot as ex  # noqa: E402

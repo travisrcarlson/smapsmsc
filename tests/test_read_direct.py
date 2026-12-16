@@ -248,3 +248,44 @@ def test_no_robots_request_when_no_page_could_follow(tmp_path):
     assert len(web.calls) == 31
     counts = run(store, web, links(*urls), at=T0 + timedelta(minutes=20))
     assert len(web.calls) == 31 and counts["waiting"] == 10
+
+
+def run_timed(store, web, rows, at):
+    """A run whose clock moves only while the reader sleeps, so the waits it keeps can be read off."""
+    sleeps, t = [], [0.0]
+
+    def sleep(seconds):
+        sleeps.append(round(seconds, 3))
+        t[0] += seconds
+
+    counts = read_direct(rows, store, transport=web, sleep=sleep, clock=lambda: t[0], now=lambda: at)
+    return counts, sleeps
+
+
+def test_the_gap_is_kept_from_one_run_to_the_next(tmp_path):
+    a, b = "https://zaal.nl/agenda/a", "https://zaal.nl/agenda/b"
+    store, web = PageStore(tmp_path), Web({a: (200, a, page()), b: (200, b, page())})
+    assert run_timed(store, web, links(a), T0)[1] == [1.5]                       # the robots file, a wait, the page
+    counts, sleeps = run_timed(store, web, links(a, b), T0 + timedelta(seconds=0.5))
+    assert counts["read"] == 1 and sleeps == [1.0, 1.5]                         # one more second first, then as usual
+
+
+def test_a_crawl_delay_is_kept_from_one_run_to_the_next(tmp_path):
+    a, b = "https://zaal.nl/agenda/a", "https://zaal.nl/agenda/b"
+    web = Web({a: (200, a, page()), b: (200, b, page())}, {"zaal.nl": (200, b"User-agent: *\nCrawl-delay: 4\n")})
+    store = PageStore(tmp_path)
+    assert run_timed(store, web, links(a), T0)[1] == [4.0]
+    counts, sleeps = run_timed(store, web, links(a, b), T0 + timedelta(seconds=1))
+    assert counts["read"] == 1 and sleeps == [3.0, 4.0]
+
+
+def test_a_site_whose_delay_is_not_over_waits_for_a_later_run(tmp_path):
+    a, b = "https://zaal.nl/agenda/a", "https://zaal.nl/agenda/b"
+    web = Web({a: (200, a, page()), b: (200, b, page())}, {"zaal.nl": (200, b"User-agent: *\nCrawl-delay: 15\n")})
+    store = PageStore(tmp_path)
+    run_timed(store, web, links(a), T0)
+    asked = len(web.calls)
+    counts, sleeps = run_timed(store, web, links(a, b), T0 + timedelta(seconds=2))
+    assert len(web.calls) == asked and counts["waiting"] == 1 and sleeps == []   # thirteen seconds left: a later run
+    counts, sleeps = run_timed(store, web, links(a, b), T0 + timedelta(seconds=16))
+    assert counts["read"] == 1 and sleeps == [15.0]

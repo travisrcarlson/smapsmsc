@@ -409,3 +409,16 @@ def test_a_same_site_redirect_is_noted(tmp_path):
     assert run(store, fire, links(A, B))["read"] == 2
     noted = {e["url"]: e["elsewhere"] for e in store.entries() if e["outcome"] == "read"}
     assert noted == {A: True, B: False}
+
+
+def test_the_gap_is_kept_from_one_run_to_the_next(tmp_path):
+    from datetime import datetime, timedelta, timezone
+    t0 = datetime(2026, 12, 17, 9, 0, tzinfo=timezone.utc)
+    fire = Fire({A: (200, A, page()), B: (200, B, page())})
+    store = PageStore(tmp_path)
+    first = Clock()
+    run(store, fire, links(A), clock=first, now=lambda: t0)
+    assert first.sleeps == [5.0]
+    second = Clock()
+    assert run(store, fire, links(A, B), clock=second, now=lambda: t0 + timedelta(seconds=2))["read"] == 1
+    assert second.sleeps == [3.0, 5.0]                                           # three more seconds before anything

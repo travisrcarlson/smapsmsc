@@ -5,7 +5,9 @@ a gap between requests, a budget of requests for each site, and a refusal that i
 Three rules here are stricter than the platform's: a robots file that cannot be read closes the site for the run;
 after one refusal a site is not asked again; and a page that ends on another site is not kept, since that site's
 robots file was not read. The budget of 32 requests a site holds for any one hour, counted from the read log, so a
-run made in slices shares it. The city calendar is not read here (see intake/read_calendar.py).
+run made in slices shares it; a site's gap between requests is kept from one run to the next in the same way, and a
+site with more than five seconds of it left waits for a later run. The city calendar is not read here (see
+intake/read_calendar.py).
 
     python -m intake.read_direct [--final-test] [--max-seconds N]
 
@@ -20,13 +22,14 @@ from datetime import datetime, timedelta, timezone
 from urllib.parse import urlparse
 
 import intake
-from intake.fetch import MAX_BYTES, MAX_REQ, Host, decode, refused, urllib_transport
+from intake.fetch import GAP, MAX_BYTES, MAX_REQ, Host, decode, refused, urllib_transport
 from intake.guard import refuse_final
 from intake.store import PageStore, same_site, site_of, utc_stamp
 
 CALENDAR_SITES = ("denhaag.com",)        # read through Firecrawl, never directly
 NOT_HTML = (b"%PDF-", b"\x89PNG", b"\xff\xd8", b"GIF8", b"PK\x03\x04")
 HOUR = timedelta(hours=1)
+LONGEST_WAIT = 5.0                       # seconds of a site's gap left over from the last run that a run sits out
 
 
 class Counts(dict):
@@ -67,6 +70,18 @@ def plain_address(url: str) -> str:
 
 def _moment(stamp: str) -> datetime:
     return datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+
+
+def gap_left(entries: list[dict], is_site, moment: datetime) -> float:
+    """Seconds still to wait before the next request to a site: the gap its last robots file set (1.5 seconds
+    where none did), less the time since the last request on record."""
+    last, gap = None, GAP
+    for e in entries:
+        if e.get("req") and is_site(e):
+            last = _moment(e["at"])
+            if e.get("outcome") == "robots_file" and e.get("gap"):
+                gap = float(e["gap"])
+    return 0.0 if last is None else max(0.0, gap - (moment - last).total_seconds())
 
 
 def adopt_saved(urls: list[str], store: PageStore, via: str, at: str, counts: Counts) -> list[str]:
@@ -131,12 +146,18 @@ def read_direct(links, store: PageStore, transport=urllib_transport, max_seconds
         if MAX_REQ - used < 2:                        # no room for the robots file and one page this hour
             counts["waiting"] += len(host_urls)
             continue
+        left = gap_left(entries, lambda e: e.get("host") == host_name, now())
+        if left > LONGEST_WAIT:                       # the site's own delay from the last run is not over
+            counts["waiting"] += len(host_urls)
+            continue
+        if left > 0:
+            sleep(left)
         scheme = urlparse(host_urls[0]).scheme or "https"
         host = Host(f"{scheme}://{host_name}/", transport, max_requests=MAX_REQ - used, sleep=sleep, clock=clock)
         host.robots()
         status = host.robots_status
         log(f"{scheme}://{host_name}/robots.txt", host_name, "robots_file",
-            status=status if isinstance(status, int) else None, req=True, page=False)
+            status=status if isinstance(status, int) else None, req=True, page=False, gap=host.gap)
         if host.refused:
             for url in host_urls:
                 log(url, host_name, "blocked", req=False)
