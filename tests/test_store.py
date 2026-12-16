@@ -45,22 +45,41 @@ def test_store_masks_contacts_before_writing(tmp_path):
         assert b"kassa@zaalx.nl" not in data and b"1234567" not in data
 
 
-def test_store_keeps_html_only_when_told(tmp_path):
-    assert store.KEEP_HTML is False                          # Travis approved text; his word on the HTML is open
-    PageStore(tmp_path / "a").save(URL, HTML, URL, "direct", 200)
-    assert [p.name for p in (tmp_path / "a").iterdir()] == [page_key(URL) + ".json"]
-    PageStore(tmp_path / "b", keep_html=True).save(URL, HTML, URL, "direct", 200)
-    gz = tmp_path / "b" / (page_key(URL) + ".html.gz")
-    assert "[email]" in gzip.decompress(gz.read_bytes()).decode("utf-8")
+def test_store_keeps_the_html_beside_the_text(tmp_path):
+    assert store.KEEP_HTML is True                           # Travis, 2026-12-16: "yes please keep the html"
+    key = page_key(URL)
+    flags = PageStore(tmp_path / "a").save(URL, HTML, URL, "direct", 200)
+    assert sorted(p.name for p in (tmp_path / "a").iterdir()) == [key + ".html.gz", key + ".json"]
+    assert flags["html_file"] == key + ".html.gz"
+    kept = gzip.decompress((tmp_path / "a" / flags["html_file"]).read_bytes()).decode("utf-8")
+    assert "<h1>Kerstconcert</h1>" in kept and "[email]" in kept and "[phone]" in kept
+    PageStore(tmp_path / "b", keep_html=False).save(URL, HTML, URL, "direct", 200)
+    assert [p.name for p in (tmp_path / "b").iterdir()] == [key + ".json"]
+
+
+def test_a_cut_off_html_file_does_not_hide_the_next_record(tmp_path):
+    """A run stopped between the two files leaves HTML with no record; the next read of the address must count."""
+    key = page_key(URL)
+    s = PageStore(tmp_path)
+    tmp_path.mkdir(exist_ok=True)
+    (tmp_path / (key + ".html.gz")).write_bytes(gzip.compress(b"<html><body>cut off"))
+    assert not s.has(URL)
+    flags = s.save(URL, HTML, URL, "direct", 200)
+    assert flags["html_file"] == key + ".r2.html.gz" and (tmp_path / (key + ".r2.json")).exists()
+    assert gzip.decompress((tmp_path / (key + ".html.gz")).read_bytes()) == b"<html><body>cut off"   # left as it was
+    assert s.has(URL) and s.open(URL)["meta"]["title"] == "Kerstconcert"
+    assert s.flags(URL)["html_file"] == key + ".r2.html.gz"
 
 
 def test_store_never_overwrites(tmp_path):
     s = PageStore(tmp_path)
     s.save(URL, HTML, URL, "direct", 200)
     first = (tmp_path / (page_key(URL) + ".json")).read_bytes()
+    first_html = (tmp_path / (page_key(URL) + ".html.gz")).read_bytes()
     s.save(URL, HTML.replace("Kerstconcert", "Nieuwjaarsconcert"), URL, "direct", 200)
     assert (tmp_path / (page_key(URL) + ".json")).read_bytes() == first
-    assert (tmp_path / (page_key(URL) + ".r2.json")).exists()
+    assert (tmp_path / (page_key(URL) + ".html.gz")).read_bytes() == first_html
+    assert (tmp_path / (page_key(URL) + ".r2.json")).exists() and (tmp_path / (page_key(URL) + ".r2.html.gz")).exists()
     assert s.open(URL)["meta"]["title"] == "Nieuwjaarsconcert"       # the latest read is the one opened
 
 
@@ -102,4 +121,5 @@ def test_records_are_plain_json(tmp_path):
     PageStore(tmp_path).save(URL, HTML, URL + "?utm=1", "firecrawl", 200, truncated=True)
     record = json.loads((tmp_path / (page_key(URL) + ".json")).read_text(encoding="utf-8"))
     assert record["final_url"] == URL + "?utm=1" and record["truncated"] is True and record["via"] == "firecrawl"
-    assert record["read_at"].endswith("Z") and record["key"] == page_key(URL) and record["html_file"] is None
+    assert record["read_at"].endswith("Z") and record["key"] == page_key(URL)
+    assert record["html_file"] == page_key(URL) + ".html.gz"

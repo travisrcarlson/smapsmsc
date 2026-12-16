@@ -1,8 +1,9 @@
 """The page store: one saved page a link, on Travis's computer, never committed.
 
-A page is written once, as a JSON record of its text, head fields and schema.org blocks, with email addresses and
-phone numbers masked first. Nothing is ever overwritten or deleted: a second read of an address writes a new file
-beside the first. Every attempt goes into an append-only log, and reading resumes from that log.
+A page is written once, as a JSON record of its text, head fields and schema.org blocks, with its HTML gzipped in
+a file beside the record. Email addresses and phone numbers are masked first, in both. Nothing is ever overwritten
+or deleted: a second read of an address writes new files beside the first. Every attempt goes into an append-only
+log, and reading resumes from that log.
 
 The store of the forty final-test listings is sealed: pages can be written to it, but none can be opened before
 the freeze (see intake/guard.py).
@@ -17,7 +18,7 @@ from urllib.parse import urlparse
 from intake.guard import FinalTestLocked, final_test_open
 from intake.pagetext import mask_contacts, page_record
 
-KEEP_HTML = False     # Travis approved keeping each page's text; his word on keeping its HTML too is open
+KEEP_HTML = True      # Travis, 2026-12-16: "yes please keep the html". False keeps the text alone
 FINAL = ("read", "unreadable", "gone", "blocked", "robots", "moved", "not_html")   # outcomes that end an address
 MAX_ERRORS = 3        # an address that fails this often is not tried again
 LOG_NAME = "read_log.jsonl"
@@ -66,6 +67,8 @@ class PageStore:
         for name in self._names(url):
             path = self.root / f"{name}.json"
             if not path.exists():
+                if (self.root / f"{name}.html.gz").exists():
+                    continue                    # a run was cut off between the two files; a later read may follow
                 break
             try:
                 record = json.loads(path.read_text(encoding="utf-8"))
