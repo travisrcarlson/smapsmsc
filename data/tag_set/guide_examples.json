@@ -1,0 +1,24 @@
+{
+ "listing_ids": [
+  "57",
+  "99",
+  "115",
+  "131",
+  "173",
+  "394",
+  "424",
+  "447",
+  "480",
+  "493",
+  "530",
+  "539",
+  "628",
+  "634",
+  "692",
+  "793",
+  "826"
+ ],
+ "from": "docs/tag-definitions.md",
+ "rule": "These build listings are the examples in the tag definitions. They are kept out of the tag-set draw, so that the guide gives away none of the answers.",
+ "picked": "by Claude from titles alone on 2026-12-16, before any page was read"
+}
