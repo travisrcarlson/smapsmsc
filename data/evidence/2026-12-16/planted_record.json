@@ -1,0 +1,37 @@
+{
+ "seed": 20261217,
+ "commit": "7074b969136a57bf9269ef873c98b2ba8e8e1e81",
+ "listings": 555,
+ "copies": 2434,
+ "over": 204,
+ "by_kind": {
+  "day": {
+   "-1": 143,
+   "-7": 81,
+   "1": 159,
+   "7": 171
+  },
+  "hour": {
+   "-120": 121,
+   "-60": 138,
+   "30": 126,
+   "60": 148
+  },
+  "venue": {
+   "random": 231,
+   "same_source": 324
+  },
+  "title": {
+   "random": 18,
+   "same_source": 537
+  },
+  "price": {
+   "+5": 45,
+   "free_to_10": 76,
+   "to_free": 62,
+   "x2": 54
+  }
+ },
+ "planted_sha256": "a04ceaa65f55d29c9279c3a78266777ab4de850f12d2753321d7e7eb496ba14d",
+ "rules_sha256": "f4200951558a3f2c326958ed22b288098e91f8f841b92e39bb5833c6185c097f"
+}

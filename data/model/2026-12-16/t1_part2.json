@@ -1,0 +1,235 @@
+{
+ "rows": {
+  "unchanged": 555,
+  "planted": 2434,
+  "by kind": {
+   "day": 554,
+   "hour": 533,
+   "venue": 555,
+   "title": 555,
+   "price": 237
+  }
+ },
+ "checks": {
+  "rules alone": {
+   "caught": {
+    "all": [
+     418,
+     2434,
+     0.1717,
+     0.1573,
+     0.1872
+    ],
+    "day": [
+     323,
+     554,
+     0.583,
+     0.5415,
+     0.6234
+    ],
+    "hour": [
+     23,
+     533,
+     0.0432,
+     0.0289,
+     0.0639
+    ],
+    "venue": [
+     13,
+     555,
+     0.0234,
+     0.0137,
+     0.0397
+    ],
+    "title": [
+     50,
+     555,
+     0.0901,
+     0.069,
+     0.1168
+    ],
+    "price": [
+     9,
+     237,
+     0.038,
+     0.0201,
+     0.0706
+    ],
+    "day, hour and venue": [
+     359,
+     1642,
+     0.2186,
+     0.1993,
+     0.2393
+    ]
+   },
+   "unchanged flagged": [
+    23,
+    555,
+    0.0414,
+    0.0278,
+    0.0614
+   ],
+   "sent on in every hundred": 4.1
+  },
+  "rules with the logistic model": {
+   "caught": {
+    "all": [
+     1806,
+     2434,
+     0.742,
+     0.7242,
+     0.759
+    ],
+    "day": [
+     407,
+     554,
+     0.7347,
+     0.6964,
+     0.7697
+    ],
+    "hour": [
+     374,
+     533,
+     0.7017,
+     0.6615,
+     0.739
+    ],
+    "venue": [
+     359,
+     555,
+     0.6468,
+     0.6062,
+     0.6855
+    ],
+    "title": [
+     505,
+     555,
+     0.9099,
+     0.8832,
+     0.931
+    ],
+    "price": [
+     161,
+     237,
+     0.6793,
+     0.6174,
+     0.7355
+    ],
+    "day, hour and venue": [
+     1140,
+     1642,
+     0.6943,
+     0.6716,
+     0.7161
+    ]
+   },
+   "unchanged flagged": [
+    70,
+    555,
+    0.1261,
+    0.1011,
+    0.1563
+   ],
+   "sent on in every hundred": 12.6
+  },
+  "rules with the trees": {
+   "caught": {
+    "all": [
+     1951,
+     2434,
+     0.8016,
+     0.7852,
+     0.8169
+    ],
+    "day": [
+     453,
+     554,
+     0.8177,
+     0.7834,
+     0.8476
+    ],
+    "hour": [
+     432,
+     533,
+     0.8105,
+     0.7751,
+     0.8415
+    ],
+    "venue": [
+     362,
+     555,
+     0.6523,
+     0.6117,
+     0.6907
+    ],
+    "title": [
+     519,
+     555,
+     0.9351,
+     0.9115,
+     0.9528
+    ],
+    "price": [
+     185,
+     237,
+     0.7806,
+     0.7237,
+     0.8286
+    ],
+    "day, hour and venue": [
+     1247,
+     1642,
+     0.7594,
+     0.7382,
+     0.7795
+    ]
+   },
+   "unchanged flagged": [
+    54,
+    555,
+    0.0973,
+    0.0753,
+    0.1248
+   ],
+   "sent on in every hundred": 9.7
+  }
+ },
+ "copies a listing": [
+  3,
+  5
+ ],
+ "kept": "trees",
+ "share": 0.1,
+ "pages": {
+  "read": 759,
+  "over": {
+   "listings": 204,
+   "ended at another address": 110
+  },
+  "still on": 555,
+  "no day to look for": 27,
+  "a day to look for": 528,
+  "its next day": {
+   "words": 508,
+   "digits": 2,
+   "iso": 0,
+   "in the page's data only": 1,
+   "not found": 14,
+   "page too short to say": 3
+  },
+  "none of its days to come found": {
+   "listings": 14,
+   "page too short to say": 3,
+   "shared with other listings": 4,
+   "ended at another address": 5,
+   "none of these": 6
+  }
+ },
+ "folds": 10,
+ "inner_folds": 5,
+ "seed": 20261217,
+ "venues": 198,
+ "commit": "2b0de966fa72fd13f4d1f37910af16be5d3c3b4f",
+ "scores_sha256": "d424d2f04da94070d72df42e8a29ec1531114774ac7eb8f99539d018c15e6b19"
+}
