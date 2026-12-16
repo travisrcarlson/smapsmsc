@@ -142,7 +142,7 @@ Sources: the hubs of P1 to P6 and [[P6 Design]].
 - **Environment.** Python 3.13, as in P6.
 - **Model.** `gpt-6-luna` at medium reasoning effort, the model P6 ran ([[P6 Design of Autonomous and Semi-Autonomous Agentic Workflows#Decisions]]).
 
-> [!question] The repository's name, for example `event-listing-intake-project`, and whether it stays private until submission. The answer will come from Travis when he creates it.
+> [!question] Whether the repository stays public until submission. Travis created it on 2026-12-16 as `smapsmsc`, public and empty (`drafts/project-7s/P7s interview.md`, question 10), which settles its name. The answer will come from Travis before the first push.
 
 > [!question] Whether OpenAI still offers `gpt-6-luna`. The answer will come from OpenAI's model list when part 3 is built.
 
