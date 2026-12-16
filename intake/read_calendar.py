@@ -4,8 +4,10 @@ The calendar (denhaag.com) refuses the direct reader, and Travis chose on 12 Dec
 Firecrawl. The calendar's robots file is read first, through the same call, and obeyed for three names: the pilot
 reader's, Firecrawl's reader's and '*'. At least 5 seconds pass between two requests, and more if the robots file
 asks for more. A page or a robots file that the site refuses stops the run, and the next run needs a person's word
-(--after-refusal); the refused page is not asked for again. Five errors in a row stop the run too. No other site
-is ever read here: a venue's site that refused the direct reader is left alone.
+(--after-refusal); the refused page is not asked for again. Five errors in a row stop the run too. The gap and a
+refusal are the calendar's, whichever of the two folders the request was made for: each run reads the other
+folder's log beside its own. No other site is ever read here: a venue's site that refused the direct reader is
+left alone.
 
 Each page is asked for once, fresh (maxAge 0), through Firecrawl's basic proxy. Firecrawl's default ("auto") tries
 again through a second kind of proxy when the first is refused, which would hide a refusal from this reader.
@@ -30,6 +32,7 @@ from datetime import datetime, timezone
 from urllib.parse import urlparse
 from urllib.robotparser import RobotFileParser
 
+import intake
 from intake.fetch import refused, ssl_context
 from intake.read_direct import (Counts, adopt_saved, distinct_urls, gap_left, is_calendar, plain_address,
                                 stores_and_links)
@@ -136,7 +139,8 @@ def gap_for(rules: RobotFileParser) -> float:
 
 
 def refused_last(entries: list[dict]) -> bool:
-    """True when the newest request to the calendar on record was refused by the site."""
+    """True when the newest request to the calendar on record was refused by the site. The lines are in the order
+    they were written, oldest first."""
     for e in reversed(entries):
         if e.get("req") and is_calendar(e.get("url", "")):
             return e.get("outcome") == "blocked"
@@ -144,12 +148,16 @@ def refused_last(entries: list[dict]) -> bool:
 
 
 def read_calendar(links, store: PageStore, key: str, limit: int | None = None, post=None, get=None, sleep=None,
-                  clock=time.monotonic, now=None, after_refusal: bool = False) -> dict:
-    """Reads the calendar addresses in the link rows that are not yet done; returns counts by outcome."""
+                  clock=time.monotonic, now=None, after_refusal: bool = False, beside=()) -> dict:
+    """Reads the calendar addresses in the link rows that are not yet done; returns counts by outcome.
+
+    `beside` holds the other page stores whose logs count for manners: the gap and a refusal are the calendar's,
+    whichever folder the request was made for."""
     sleep = sleep or time.sleep
     now = now or (lambda: datetime.now(timezone.utc))
     counts = Counts()
     done, entries = store.done(), store.entries()
+    seen = sorted(entries + [e for other in beside for e in other.entries()], key=lambda e: e.get("at", ""))
     urls = distinct_urls(links, calendar=True)
     counts["already done"] = sum(u in done for u in urls)
     pending = adopt_saved([u for u in urls if u not in done], store, "firecrawl", utc_stamp(now()), counts)
@@ -158,7 +166,7 @@ def read_calendar(links, store: PageStore, key: str, limit: int | None = None, p
     if not pending:
         return counts
 
-    if refused_last(entries) and not after_refusal:
+    if refused_last(seen) and not after_refusal:
         counts["waiting"] = len(pending)
         counts["stopped"] = NEEDS_WORD
         return counts
@@ -173,7 +181,7 @@ def read_calendar(links, store: PageStore, key: str, limit: int | None = None, p
     counts["credits_before"] = remaining_credits(key, get)
     last = [None]
     in_a_row = 0
-    left = gap_left(entries, lambda e: is_calendar(e.get("url", "")), now())      # the gap since the last run
+    left = gap_left(seen, lambda e: is_calendar(e.get("url", "")), now())         # the gap since the last run
     if left > 0:
         sleep(left)
 
@@ -282,7 +290,8 @@ def main(argv=None) -> int:
         print(NO_KEY)
         return 2
     store, rows = stores_and_links(a.final_test)
-    counts = read_calendar(rows, store, key, limit=a.limit, after_refusal=a.after_refusal)
+    other = PageStore(intake.DATA / ("pages" if a.final_test else "pages_final"), sealed=not a.final_test)
+    counts = read_calendar(rows, store, key, limit=a.limit, after_refusal=a.after_refusal, beside=[other])
     print(json.dumps(dict(sorted(counts.items())), indent=1))
     used, asked = counts.get("credits_used"), counts.get("requests", 0)
     if isinstance(used, int) and used > asked:

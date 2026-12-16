@@ -422,3 +422,55 @@ def test_the_gap_is_kept_from_one_run_to_the_next(tmp_path):
     second = Clock()
     assert run(store, fire, links(A, B), clock=second, now=lambda: t0 + timedelta(seconds=2))["read"] == 1
     assert second.sleeps == [3.0, 5.0]                                           # three more seconds before anything
+
+
+def _at(seconds):
+    from datetime import datetime, timedelta, timezone
+    start = datetime(2026, 12, 17, 9, 0, tzinfo=timezone.utc)
+    return lambda: start + timedelta(seconds=seconds)
+
+
+def test_a_refusal_in_the_other_folder_needs_a_word_here_too(tmp_path):
+    fire = Fire({A: (403, A, "<html>Forbidden</html>"), B: (200, B, page()), C: (200, C, page())})
+    other, store = PageStore(tmp_path / "pages_final"), PageStore(tmp_path / "pages")
+    assert "refused" in run(other, fire, links(A), now=_at(0))["stopped"]         # refused for the other folder
+    asked = len(fire.calls)
+    counts = run(store, fire, links(B), now=_at(60), beside=[other])
+    assert len(fire.calls) == asked and "--after-refusal" in counts["stopped"] and counts["waiting"] == 1
+    assert run(store, fire, links(B), now=_at(120), beside=[other], after_refusal=True)["read"] == 1
+    assert run(store, fire, links(B, C), now=_at(180), beside=[other])["read"] == 1   # the newest request was not refused
+
+
+def test_the_newest_request_decides_whichever_log_holds_it(tmp_path):
+    fire = Fire({A: (200, A, page()), B: (403, B, "<html>Forbidden</html>"), C: (200, C, page())})
+    other, store = PageStore(tmp_path / "pages_final"), PageStore(tmp_path / "pages")
+    assert run(store, fire, links(A), now=_at(0))["read"] == 1                    # read here first
+    assert "refused" in run(other, fire, links(B), now=_at(60), beside=[store])["stopped"]    # refused there later
+    asked = len(fire.calls)
+    counts = run(store, fire, links(A, C), now=_at(120), beside=[other])
+    assert len(fire.calls) == asked and "--after-refusal" in counts["stopped"] and C not in fire.asked()
+
+
+def test_the_gap_is_kept_across_the_two_folders(tmp_path):
+    fire = Fire({A: (200, A, page()), B: (200, B, page())})
+    other, store = PageStore(tmp_path / "pages_final"), PageStore(tmp_path / "pages")
+    run(other, fire, links(A), now=_at(0))
+    clock = Clock()
+    assert run(store, fire, links(B), clock=clock, now=_at(2), beside=[other])["read"] == 1
+    assert clock.sleeps == [3.0, 5.0]                            # three more seconds before anything, as in one folder
+
+
+def test_each_folder_is_read_with_the_other_beside_it(tmp_path, monkeypatch):
+    for folder, row in (("snapshot/2026-12-16", "9000001,denhaag.com," + A), ("final_test", "9000002,denhaag.com," + B)):
+        (tmp_path / folder).mkdir(parents=True)
+        (tmp_path / folder / "links.csv").write_text("listing_id,source_id,url\n" + row + "\n", encoding="utf-8")
+    monkeypatch.setattr(intake, "DATA", tmp_path)
+    monkeypatch.setenv("FIRECRAWL_API_KEY", KEY)
+    seen = []
+    monkeypatch.setattr(rc, "read_calendar", lambda rows, store, key, **kw: seen.append((store, kw)) or {})
+    assert rc.main([]) == 0 and rc.main(["--final-test"]) == 0
+    (build, kw_build), (final, kw_final) = seen
+    assert build.root == tmp_path / "pages" and not build.sealed
+    assert [(s.root, s.sealed) for s in kw_build["beside"]] == [(tmp_path / "pages_final", True)]
+    assert final.root == tmp_path / "pages_final" and final.sealed
+    assert [(s.root, s.sealed) for s in kw_final["beside"]] == [(tmp_path / "pages", False)]
