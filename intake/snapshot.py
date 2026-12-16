@@ -11,6 +11,7 @@ from pathlib import Path
 import pandas as pd
 
 from intake import DATA
+from intake.guard import build_only
 
 TIME = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
 DAY_COLUMNS = {"listings": ["starts_on", "ends_on", "last_listed_day"], "occurrences": ["day"]}
@@ -106,20 +107,23 @@ def _clean(frame: pd.DataFrame, days=(), times=(), flags=(), numbers=(), lists=(
 
 def load_listings(day: str | None = None, root: Path | None = None) -> pd.DataFrame:
     """The build set's listings, one row a listing, cleaned."""
-    return _clean(_read("listings.csv", day, root), days=DAY_COLUMNS["listings"], times=TIME_COLUMNS,
-                  flags=["learn", "kids"], numbers=["price_min", "price_max", "days_total"], lists=["suits"],
-                  ids=["id", "venue_id"])
+    frame = _clean(_read("listings.csv", day, root), days=DAY_COLUMNS["listings"], times=TIME_COLUMNS,
+                   flags=["learn", "kids"], numbers=["price_min", "price_max", "days_total"], lists=["suits"],
+                   ids=["id", "venue_id"])
+    return build_only(frame, "id", "load_listings")
 
 
 def load_occurrences(day: str | None = None, root: Path | None = None) -> pd.DataFrame:
     """The build set's listed days, one row a listing and day."""
-    return _clean(_read("occurrences.csv", day, root), days=DAY_COLUMNS["occurrences"], times=TIME_COLUMNS,
-                  ids=["listing_id"])
+    frame = _clean(_read("occurrences.csv", day, root), days=DAY_COLUMNS["occurrences"], times=TIME_COLUMNS,
+                   ids=["listing_id"])
+    return build_only(frame, "listing_id", "load_occurrences")
 
 
 def load_links(day: str | None = None, root: Path | None = None) -> pd.DataFrame:
     """The build set's links: which page each listing was gathered from."""
-    return _clean(_read("links.csv", day, root), ids=["listing_id", "source_id", "url"])
+    frame = _clean(_read("links.csv", day, root), ids=["listing_id", "source_id", "url"])
+    return build_only(frame, "listing_id", "load_links")
 
 
 def load_venues(day: str | None = None, root: Path | None = None) -> pd.DataFrame:
