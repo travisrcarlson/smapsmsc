@@ -16,13 +16,15 @@ tags:
 # P7s Design
 
 > [!note] Project 7s
-> This is the design of Project 7s, an option for P7, defended by Project 8s ([[P7 Industry-Integrated AI Systems Synthesis#Options]]). Travis approved it on 2026-12-16 (`P7s interview.md`, question 9). Its drafts are in `03-outputs/p7-ai-systems-synthesis/drafts/project-7s/`, with his answers in `P7s interview.md`; the text he read and approved is `P7s design draft.md` there, left as it was (sha256 `f2df36a48c558675bb6a2ccc1b4c43d90d1412eadff51d2748582cba4771d5cb`). The build order is on [[P7s Implementation Plan]]. Nothing is built.
+> This is the design of Project 7s, an option for P7, defended by Project 8s ([[P7 Industry-Integrated AI Systems Synthesis#Options]]). Travis approved it on 2026-12-16 (`P7s interview.md`, question 9). Its drafts are in `03-outputs/p7-ai-systems-synthesis/drafts/project-7s/`, with his answers in `P7s interview.md`; the text he read and approved is `P7s design draft.md` there, left as it was (sha256 `f2df36a48c558675bb6a2ccc1b4c43d90d1412eadff51d2748582cba4771d5cb`). The build order and the state of the build are on [[P7s Implementation Plan]].
 
 ## Question or decision
 
 How is Project 7s built? On 2026-12-16 Travis chose way A with option D: "A with D is a great Idea" (`P7s interview.md`, question 8). Way A is the second check built as rules and a model first, with an agent for the doubtful listings; option D is tags for the map's filters (questions 5 and 7).
 
 Travis approved the design on 2026-12-16: "looks good" (`P7s interview.md`, question 9). Claude's question had named two things, and his answer covers both: the desk keeps each page's text on his computer for the study, and the city calendar's 428 pages are read once through Firecrawl on his plan. A short yes approves the design as he read it; the values he has not answered are flagged below, each where it applies.
+
+On 2026-12-16 at 16:12 CET Travis settled four open points in one message (`P7s interview.md`, question 11). The reader keeps each page's HTML beside its text: "yes please keep the html". Part 1 is pushed and the repository stays public: "yes push to public". Claude runs the reads: "you run the reads". The form of the two answer sheets is Claude's to pick: "you pick". His fifth answer, "yes", is taken as agreeing to settle the tag definitions one tag at a time, and not as approving Claude's draft of them.
 
 ## Answer
 
@@ -76,7 +78,7 @@ The industry is the creative industries: live events and the venues that host th
 ### Data
 
 - **Snapshot.** A dated export of the region from the SMAPS database: listings, venues, sources and links. On 16 December: 863 listings; 428 link to the city calendar, denhaag.com; 435 link elsewhere (406 to 71 venue sites, 20 through Eventbrite, 9 others gathered by hand). 587 were still on from 17 December; 276 had ended.
-- **Pages.** One per link, 844 distinct links in all, read once and kept as text with a read log, on Travis's computer until the MSc is graded or he says otherwise, and never in the repository (approved on 2026-12-16). The gatherer itself keeps no pages (SMAPS gathering design, section 7.4, Claude's call of 12 December 2026).
+- **Pages.** One per link, 844 distinct links in all, read once and kept as text, with the page's HTML beside it and a read log, on Travis's computer until the MSc is graded or he says otherwise, and never in the repository (the text approved on 2026-12-16, question 9; the HTML on his word the same day, question 11). Email addresses and phone numbers are masked in both before a page is written. The gatherer itself keeps no pages (SMAPS gathering design, section 7.4, Claude's call of 12 December 2026).
 - **Three sets.**
   - *Build set:* every listing but the forty, 823.
   - *Tag set:* about 150 listings from the build set, drawn by a script with a recorded seed: 100 at random, and about 50 more so that each rule-made tag has at least 25 flagged listings. A random 150 alone would hold about 7 listings the rules mark for kids and about 15 marked "learn".
@@ -86,7 +88,7 @@ The industry is the creative industries: live events and the venues that host th
 ### How it works
 
 1. **Snapshot.** The export above. The forty's ids sit in one file, and every build step refuses them.
-2. **Reader (P1).** Reads each listing's page once and keeps its text. Venue sites and Eventbrite are read directly, with the gatherer's manners: robots files, a gap between requests, a request budget for each site, the reader's name. The city calendar is read through Firecrawl, once (approved on 2026-12-16): 428 of the 863 listings link to denhaag.com, which refuses the direct reader, and Travis chose Firecrawl for it on 12 December 2026 (gathering design, section 4.1). From the text and the listing it builds the evidence table with pandas, one row per listing: whether the title, each listed day, the start time, the venue's name and the price are found on the page, and how close the title match is. Each cleaning step is a documented function, as in P1.
+2. **Reader (P1).** Reads each listing's page once and keeps its text and its HTML. Venue sites and Eventbrite are read directly, with the gatherer's manners: robots files, a gap between requests, a request budget for each site, the reader's name. The city calendar is read through Firecrawl, once (approved on 2026-12-16): 428 of the 863 listings link to denhaag.com, which refuses the direct reader, and Travis chose Firecrawl for it on 12 December 2026 (gathering design, section 4.1). From the text and the listing it builds the evidence table with pandas, one row per listing: whether the title, each listed day, the start time, the venue's name and the price are found on the page, and how close the title match is. Each cleaning step is a documented function, as in P1.
 3. **Rules.** Coded checks that need no model: no start day; an end before the start; a listed day that is not on the page; a double whose two listings disagree on day, time or price. A failed rule makes the listing doubtful and records why.
 4. **Model (P3).** A scikit-learn classifier scores how likely a listing is wrong from its row of the evidence table. It learns from the build listings as they are, taken as right, and from copies with one planted error: the day moved, the hour moved, the venue swapped, the title swapped or the price changed. Logistic regression and gradient-boosted trees are compared, as in P3, and tested on venues held out of training, as P3 held out municipalities. A threshold decides which listings are doubtful.
 5. **Agent (P6).** Only doubtful listings go to one agent on the OpenAI API. Its tools: find text on the saved page, read around a match, see the venue's other listings, see the double. It answers pass, fix (the field, the new value, and the words on the page that show it) or hold (with a reason). Every claim goes into an evidence register. A coded rule check has the last word: a fix counts only if its quoted words are on the saved page and the new value is a valid day, time or price; a pass on a listing that failed a rule needs a quote as well; anything else becomes a hold. A step limit ends in hold. Page text is data: nothing written on a page can instruct the agent, and the rule check is code.
@@ -136,13 +138,11 @@ Sources: the hubs of P1 to P6 and [[P6 Design]].
 
 ### Artifact, repository and environment
 
-- **Repository.** Its own, created empty by Travis, since this session may not create repositories ([[P7 Industry-Integrated AI Systems Synthesis]], Project 7x's decisions). A local folder outside OneDrive, connected to the chat, under the vault rule.
+- **Repository.** Its own, [travisrcarlson/smapsmsc](https://github.com/travisrcarlson/smapsmsc), created empty by Travis on 2026-12-16 (question 10), since this session may not create repositories ([[P7 Industry-Integrated AI Systems Synthesis]], Project 7x's decisions). It is public, on his word: "yes push to public" (question 11). Its commits hold the snapshot, so the facts of the 863 listings, which the pilot map already shows, can be downloaded by anyone. A local folder outside OneDrive, connected to the chat, under the vault rule.
 - **Contents.** A small Python package, one notebook that runs from the saved evidence table and shows every test, the tests, a README with "Who did what", `requirements.txt` from `pip freeze`, the architecture diagram, and `module_summary.pdf`.
 - **Taken from the SMAPS platform, and named as such:** the polite fetcher (`fetch.py`), the tag rules that are under test (`rules.py`), and the rule for the same event from two sources (`merge.py`).
 - **Environment.** Python 3.13, as in P6.
 - **Model.** `gpt-6-luna` at medium reasoning effort, the model P6 ran ([[P6 Design of Autonomous and Semi-Autonomous Agentic Workflows#Decisions]]).
-
-> [!question] Whether the repository stays public until submission. Travis created it on 2026-12-16 as `smapsmsc`, public and empty (`drafts/project-7s/P7s interview.md`, question 10), which settles its name. The answer will come from Travis before the first push.
 
 > [!question] Whether OpenAI still offers `gpt-6-luna`. The answer will come from OpenAI's model list when part 3 is built.
 
@@ -150,7 +150,7 @@ Sources: the hubs of P1 to P6 and [[P6 Design]].
 
 ### Work split and integrity
 
-Claude writes the code and the drafts and tests them without a key. Travis writes the tag definitions with Claude and approves them, tags the tag set, sets the bars, judges the flagged listings, checks the forty, runs the final version with his key, and reviews before each push. The README says who did what and the paper carries an AI-use line, as Project 7x's do. The paper is written from an interview with him, in his words, and cites only sources he has read. The open question on one project serving two programmes stays on the hub.
+Claude writes the code and the drafts and tests them without a key. Claude also runs the direct read, from the shell on Travis's computer, on his word (question 11); the calendar read needs his Firecrawl key and runs in his own terminal. Travis writes the tag definitions with Claude and approves them, tags the tag set, sets the bars, judges the flagged listings, checks the forty, runs the final version with his key, and reviews before each push. The README says who did what and the paper carries an AI-use line, as Project 7x's do. The paper is written from an interview with him, in his words, and cites only sources he has read. The open question on one project serving two programmes stays on the hub.
 
 > [!question] Travis's time, which he has not agreed: about two hours to tag about 150 listings (150 at 45 seconds each is 112 minutes; Claude's "about an hour" under question 7 was too low), 20 to 30 minutes to check the forty again on the venues' own pages, and about 20 minutes to judge up to 30 flagged listings. All three are Claude's estimates, and the plan corrects the second to 30 to 50 minutes ([[P7s Implementation Plan]], Task 9). The answer will come from Travis.
 
@@ -159,7 +159,7 @@ Claude writes the code and the drafts and tests them without a key. Travis write
 - **A wrong "kid friendly" tag** can send a family to an adults' night. It gets the highest bar, needs quoted words from the page, and falls back to "can't tell".
 - **"Who it suits" describes events, and carries assumptions about people.** One person's labels set the truth. The paper says so, and hosts' own tags replace the guesses later, as he intends.
 - **Small venues with thin pages** may be held or left untagged more often, and so be seen less. T6 measures it. Whether a held listing is hidden or shown is a product call.
-- **Other people's pages.** Read politely, kept on his computer only until the MSc is graded or he says otherwise, and never republished.
+- **Other people's pages.** Read politely, kept on his computer as text and HTML, with email addresses and phone numbers masked, only until the MSc is graded or he says otherwise, and never republished.
 - **Accountability.** Every fix and tag carries its evidence; a person decides the holds; nothing reaches the map without the operator's yes.
 - **A page can try to steer the model.** Page text is treated as data, and the rule check is code.
 
@@ -173,7 +173,7 @@ A hold list for the operator. Tags that have been measured, in the platform's ow
 
 ### Order of work
 
-1. Snapshot; the pages saved (soon, because the pages of past events go); the tag definitions; the label sheet and the sheet for the forty. Travis tags and checks.
+1. Snapshot; the pages saved (soon, because the pages of past events go); the tag definitions; the label form and the form for the forty, each a file he opens in his browser (see Calls made by Claude, 11). Travis tags and checks.
 2. Evidence table, rules, planted errors, model. No key needed.
 3. Agent and tagger, tested with a stand-in model. Travis runs them with his key.
 4. Tests, notebook, decisions file. Travis judges the flagged listings.
@@ -195,6 +195,8 @@ Each with its reason and the cost if it is wrong.
 7. **Pages drawn by script are not read.** Why: that needs a browser, which is outside the MSc's libraries. Cost if wrong: those listings are held as "page not readable" and counted.
 8. **Nothing is loaded into the live map in the capstone.** Why: his rule that the live database changes only on his yes, and the nightly run is not yet repaired. Cost if wrong: the app's gain waits one step.
 9. **Who pays first stays open.** Why: the build is the same whichever he answers (question 5). Cost if wrong: none to the build.
+10. **The kept HTML is masked like the text.** Why: SMAPS collects no email addresses or phone numbers, and that holds for a page's markup as for its text. Cost if wrong: an address or a number that a later step needed is gone from the saved copy, and the page may no longer be there to read again.
+11. **The answer forms are files opened in a browser, not sheets.** Travis left the pick to Claude: "you pick" (question 11). Why: the form stamps each answer with its time, which the final test needs (call 3), and shows the saved page text beside the listing. Cost if wrong: he finds the form awkward, and the answers given so far are moved to a sheet.
 
 ### Left to the plan
 
@@ -203,7 +205,7 @@ The evidence table's exact columns. The kinds and sizes of planted errors. The t
 ## Evidence
 
 - The brief, rubric and deliverables: [[P7 Industry-Integrated AI Systems Synthesis]], [[Source - P7 Project Brief]], [[Source - P7 Rubric]], [[Source - P7 Environment Setup]].
-- His words: `P7s interview.md`, questions 1 to 9; the MBA Project's SMAPS interview records of 10 and 11 December 2026.
+- His words: `P7s interview.md`, questions 1 to 11; the MBA Project's SMAPS interview records of 10 and 11 December 2026.
 - The platform: the SMAPS repository at `7340e7e` (`rules.py`, `merge.py`, `fetch.py`, `listings.py`, the gathering design of 12 December 2026).
 - The counts: the SMAPS database for the Hague region, read on 2026-12-16 at about 12:15 CET.
 - The intervals, times and costs: computed in code on 2026-12-16 from those counts and from P6's recorded costs ([[P6 Design of Autonomous and Semi-Autonomous Agentic Workflows#Decisions]]).
@@ -231,6 +233,6 @@ The evidence table's exact columns. The kinds and sizes of planted errors. The t
 
 ## Implications
 
-- Approved on 2026-12-16. The build order is on [[P7s Implementation Plan]], and nothing is built until Travis has confirmed it.
+- Approved on 2026-12-16. The build order is on [[P7s Implementation Plan]]. Part 1 was built that day and pushed on his word (question 11).
 - First step after the plan: the snapshot and the saved pages, because 276 of the 863 listings had already ended on 16 December.
 - If 7x passes first: the desk goes on as a feature of the app, and step 6, the paper, falls away.

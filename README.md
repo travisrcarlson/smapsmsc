@@ -52,6 +52,6 @@ python -m intake.forms check                 # the form for the check of the for
 
 ## What is not in this repository
 
-- **Saved pages.** The readers keep each page's text, and its HTML beside it, on Travis's computer, in `data/pages/` and `data/pages_final/`, until the degree is graded. They are other people's pages and are never committed or republished. Email addresses and phone numbers are masked before a page is written.
+- **Saved pages.** The readers keep each page's text, and its HTML beside it, on Travis's computer, in `data/pages/` and `data/pages_final/`, until the degree is graded. They are other people's pages and are never committed or republished. Email addresses and phone numbers are masked before a page is written, in the text and in the HTML. The mask is narrow on purpose, so that a date or a time is never taken for a number: a number without its area code, or an address spelled out in words, stays.
 - **The answer forms.** They hold saved page text, so they stay in `data/forms/` on his computer.
 - **Keys.** The calendar reader takes its key from the environment variable `FIRECRAWL_API_KEY`, set in his own terminal.
