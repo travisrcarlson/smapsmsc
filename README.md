@@ -6,7 +6,7 @@ SMAPS is his map of social events. Every listing SMAPS gathers is meant to pass 
 
 ## Status
 
-Part 1 of 6: the code is written and tested; nothing has been read from any site yet. This part is the ground the desk stands on:
+Parts 1 and 2 of 6. Part 1 is the ground the desk stands on:
 
 - a dated snapshot of the Hague region's listings (`data/snapshot/`), with loaders (`intake/snapshot.py`);
 - a guard that shuts the forty final-test listings out of every build step (`intake/guard.py`);
@@ -15,13 +15,21 @@ Part 1 of 6: the code is written and tested; nothing has been read from any site
 - a seeded draw of the listings Travis tags by hand (`intake/tagset.py`);
 - two answer forms, one for his tags and one for his check of the forty (`intake/forms.py`).
 
-There is no model and no agent yet, and nothing here changes the live map.
+Part 2 is the check without a key (branch `part-2`, written on 16 December 2026 and not yet reviewed by Travis):
+
+- finders for one of a listing's facts on a page: a day, a start time, a price, a title (`intake/match.py`);
+- the evidence table: for every build listing, what its own saved page shows of it, with no page text in any column (`intake/evidence.py`);
+- four coded rules, with the SMAPS platform's own rule for the same event from two sources (`intake/checks.py`, `intake/merge.py`, `intake/place.py`);
+- planted errors: copies of listings with one thing changed, drawn from one seed (`intake/planted.py`);
+- two models compared on venues they never saw, and the first rows of test T1 (`intake/model.py`).
+
+There is no agent and no language model yet, and nothing here changes the live map.
 
 ## Who did what
 
 - **Travis Carlson** had the idea, chose the approach and approved the design. He makes the domain calls: the tag definitions, the labels, the bars and the check of the forty. He runs the final version on his own computer and reviews before each push.
 - **Claude, an AI model made by Anthropic,** wrote the code, the tests and the first drafts of the documents in this repository, at his direction.
-- `intake/fetch.py` is copied from the SMAPS platform's gatherer and says so in its header.
+- `intake/fetch.py`, `intake/merge.py` and the one function in `intake/place.py` are copied from the SMAPS platform's gatherer and say so in their headers.
 
 ## Run the tests
 
@@ -49,6 +57,15 @@ python -m intake.forms check                 # the form for the check of the for
 ```
 
 `--final-test` on the two readers saves the forty's pages into a sealed folder that no build step can open.
+
+Part 2, after the reads. The first and the third step need the saved pages; the other two run from the tables alone.
+
+```powershell
+python -m intake.evidence                    # data/evidence/<day>/evidence.csv: one row a listing, no page text
+python -m intake.checks                      # rules.csv: each listing against the four coded rules
+python -m intake.planted                     # planted.csv and planted_rules.csv: the copies with one error each
+python -m intake.model                       # data/model/<day>/ and reports/t1_part2.md: T1's first rows
+```
 
 ## What is not in this repository
 
