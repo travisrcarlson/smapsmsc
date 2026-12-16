@@ -1,0 +1,141 @@
+{
+  "day": "2026-12-16",
+  "taken_at": [
+    "2026-12-16T13:03:30Z",
+    "2026-12-16T13:03:33Z"
+  ],
+  "database": "smaps-hague (Cloudflare D1), read-only SELECT queries",
+  "region": {
+    "region": "hague",
+    "name": "Greater Hague area",
+    "tz": "Europe/Amsterdam",
+    "currency": "EUR",
+    "data_version": "20261212T1322Z",
+    "study_until": "2027-01-11"
+  },
+  "counts": {
+    "listing": {
+      "build": 823,
+      "final": 40
+    },
+    "occurrence": {
+      "build": 3790,
+      "final": 299
+    },
+    "listing_source": {
+      "build": 823,
+      "final": 40
+    },
+    "venue": {
+      "build": 797,
+      "final": 0
+    },
+    "source": {
+      "build": 571,
+      "final": 0
+    }
+  },
+  "control": {
+    "listing": {
+      "rows": 863,
+      "id_len_sum": 2479
+    },
+    "occurrence": {
+      "rows": 4089,
+      "id_len_sum": 10538
+    },
+    "listing_source": {
+      "rows": 863,
+      "id_len_sum": 2479
+    },
+    "venue": {
+      "rows": 797,
+      "id_len_sum": 2283
+    },
+    "source": {
+      "rows": 571,
+      "id_len_sum": 8941
+    }
+  },
+  "removal_requests": 0,
+  "final_ids": {
+    "n": 40,
+    "found": 40,
+    "sha256_of_sorted_ids": "338f4d98a789b32a5bcd5beaab8c040ec4410ae39f931a536f4a3d33144ba6e1",
+    "from": "accuracy draw of 2026-12-15T15:54:25+01:00, seed 20261215"
+  },
+  "columns": {
+    "listing": [
+      "id",
+      "title",
+      "venue_id",
+      "source_category",
+      "type",
+      "type_from",
+      "part",
+      "learn",
+      "kids",
+      "suits",
+      "price_min",
+      "price_max",
+      "price_text",
+      "price_note",
+      "ticket_url",
+      "starts_on",
+      "ends_on",
+      "start_time",
+      "end_time",
+      "rule",
+      "last_listed_day",
+      "days_total",
+      "schedule_text",
+      "first_seen",
+      "last_checked",
+      "status",
+      "size_rule",
+      "hidden_at"
+    ],
+    "occurrence": [
+      "listing_id",
+      "day",
+      "start_time",
+      "end_time"
+    ],
+    "listing_source": [
+      "listing_id",
+      "source_id",
+      "url"
+    ],
+    "venue": [
+      "id",
+      "name",
+      "place_name",
+      "address",
+      "lat",
+      "lon",
+      "capacity",
+      "size_class",
+      "kind",
+      "placed_how",
+      "osm_ref",
+      "town"
+    ],
+    "source": [
+      "id",
+      "name",
+      "base_url",
+      "kind",
+      "reader"
+    ]
+  },
+  "files": {
+    "snapshot/2026-12-16/listings.csv": "21ad33db1cebb603486f52d9015b8e6dda54504a8aec20d1a62b1e7dfde9b386",
+    "snapshot/2026-12-16/occurrences.csv": "147a5dc00e41354ba6b4e4a7c65f846f33391d121fd488a0a589916c02a5a7b4",
+    "snapshot/2026-12-16/links.csv": "9f9f42cdd954b897377630474f7255e99a009f076f0be09c4e28bcd5a3dc0ad1",
+    "snapshot/2026-12-16/venues.csv": "12f064f47e61e1585299de4f5b59af29492d3c0d296dd1cc6d0f6f95346abee5",
+    "snapshot/2026-12-16/sources.csv": "ebf99c24d50c7e5baaf45deb02f5ed8e33818e16f0487b1b886d500036e39a22",
+    "final_test/listings.csv": "e2c0c30a66550389f2f371050687d410b08a176979aedd26dce0f650553c1efd",
+    "final_test/occurrences.csv": "ee88af722be529e54d9b767b06b3336187c4afe1c905b04a64ae824979f48cc6",
+    "final_test/links.csv": "2df3e9a68f928c690ccf791e38ef0f0fb3c02c1a0ed9868d0d4452df12db8dd4"
+  }
+}
