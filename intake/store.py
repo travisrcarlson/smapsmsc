@@ -1,0 +1,148 @@
+"""The page store: one saved page a link, on Travis's computer, never committed.
+
+A page is written once, as a JSON record of its text, head fields and schema.org blocks, with email addresses and
+phone numbers masked first. Nothing is ever overwritten or deleted: a second read of an address writes a new file
+beside the first. Every attempt goes into an append-only log, and reading resumes from that log.
+
+The store of the forty final-test listings is sealed: pages can be written to it, but none can be opened before
+the freeze (see intake/guard.py).
+"""
+import gzip
+import hashlib
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.parse import urlparse
+
+from intake.guard import FinalTestLocked, final_test_open
+from intake.pagetext import mask_contacts, page_record
+
+KEEP_HTML = False     # Travis approved keeping each page's text; his word on keeping its HTML too is open
+FINAL = ("read", "unreadable", "gone", "blocked", "robots", "moved", "not_html")   # outcomes that end an address
+MAX_ERRORS = 3        # an address that fails this often is not tried again
+LOG_NAME = "read_log.jsonl"
+TEXT_KEYS = ("text", "meta", "jsonld")
+
+
+def utc_stamp(moment: datetime | None = None) -> str:
+    moment = moment or datetime.now(timezone.utc)
+    return moment.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
+def page_key(url: str) -> str:
+    """A file name for an address that is safe on Windows: the first 16 hex characters of its sha256."""
+    return hashlib.sha256(url.encode("utf-8")).hexdigest()[:16]
+
+
+def site_of(url: str) -> str:
+    """The site an address is on: its host in lower case, without a leading 'www.'."""
+    host = (urlparse(url).hostname or "").lower()
+    return host[4:] if host.startswith("www.") else host
+
+
+def same_site(a: str, b: str) -> bool:
+    """True when two addresses are on one site; http and https, and a leading 'www.', make no difference."""
+    return bool(site_of(a)) and site_of(a) == site_of(b)
+
+
+class PageStore:
+    def __init__(self, root: Path, sealed: bool = False, keep_html: bool | None = None):
+        self.root = Path(root)
+        self.sealed = sealed
+        self.keep_html = KEEP_HTML if keep_html is None else keep_html
+
+    # ---- pages
+    def _names(self, url: str):
+        key = page_key(url)
+        yield key
+        n = 2
+        while True:
+            yield f"{key}.r{n}"
+            n += 1
+
+    def _latest(self, url: str) -> dict | None:
+        """The newest whole record of an address; a half-written file does not count."""
+        found = None
+        for name in self._names(url):
+            path = self.root / f"{name}.json"
+            if not path.exists():
+                break
+            try:
+                record = json.loads(path.read_text(encoding="utf-8"))
+            except (json.JSONDecodeError, UnicodeDecodeError):
+                continue
+            if isinstance(record, dict) and "text" in record:
+                found = record
+        return found
+
+    def has(self, url: str) -> bool:
+        return self._latest(url) is not None
+
+    def flags(self, url: str) -> dict | None:
+        """What is known about a saved page without its text: sizes, marks and where the read ended."""
+        record = self._latest(url)
+        return None if record is None else {k: v for k, v in record.items() if k not in TEXT_KEYS}
+
+    def open(self, url: str) -> dict:
+        """The saved record of an address, text included. Refused for the sealed store before the freeze."""
+        if self.sealed and not final_test_open():
+            raise FinalTestLocked("the sealed store of the final test was opened before the freeze")
+        record = self._latest(url)
+        if record is None:
+            raise KeyError(url)
+        return record
+
+    def save(self, url: str, html: str, final_url: str, via: str, status: int, truncated: bool = False,
+             read_at: str | None = None) -> dict:
+        """Masks contacts, writes the record with exclusive create, and returns its flags (never its text)."""
+        masked, n = mask_contacts(html)
+        record = page_record(masked)
+        record["masked"] += n
+        record.update(url=url, key=page_key(url), final_url=final_url, via=via, status=status,
+                      read_at=read_at or utc_stamp(), bytes=len(html.encode("utf-8")), truncated=bool(truncated),
+                      sha256=hashlib.sha256(masked.encode("utf-8")).hexdigest(), html_file=None)
+        self.root.mkdir(parents=True, exist_ok=True)
+        for name in self._names(url):
+            if (self.root / f"{name}.json").exists() or (self.root / f"{name}.html.gz").exists():
+                continue
+            if self.keep_html:
+                record["html_file"] = f"{name}.html.gz"
+                with open(self.root / record["html_file"], "xb") as f:
+                    f.write(gzip.compress(masked.encode("utf-8")))
+            with open(self.root / f"{name}.json", "x", encoding="utf-8") as f:
+                json.dump(record, f, ensure_ascii=False)
+            break
+        return {k: v for k, v in record.items() if k not in TEXT_KEYS}
+
+    # ---- the log
+    def log(self, entry: dict) -> None:
+        self.root.mkdir(parents=True, exist_ok=True)
+        with open(self.root / LOG_NAME, "a", encoding="utf-8") as f:
+            f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+
+    def entries(self) -> list[dict]:
+        path = self.root / LOG_NAME
+        if not path.exists():
+            return []
+        out = []
+        for line in path.read_text(encoding="utf-8").splitlines():
+            try:
+                out.append(json.loads(line))
+            except json.JSONDecodeError:
+                continue
+        return out
+
+    def done(self) -> dict[str, str]:
+        """Each address whose reading is over, with its last final outcome ('error' after MAX_ERRORS failures)."""
+        final, errors = {}, {}
+        for e in self.entries():
+            if e.get("page", True) is False:
+                continue
+            if e.get("outcome") in FINAL:
+                final[e["url"]] = e["outcome"]
+            elif e.get("outcome") == "error":
+                errors[e["url"]] = errors.get(e["url"], 0) + 1
+        for url, n in errors.items():
+            if n >= MAX_ERRORS and url not in final:
+                final[url] = "error"
+        return final

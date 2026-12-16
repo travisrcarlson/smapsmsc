@@ -1,0 +1,216 @@
+"""Reads each listing's page once, directly and politely, and saves it in the page store.
+
+The manners are the SMAPS platform's (intake/fetch.py): the reader's name, robots files and their crawl delays,
+a gap between requests, a budget of requests for each site, and a refusal that is recorded and never worked around.
+Three rules here are stricter than the platform's: a robots file that cannot be read closes the site for the run;
+after one refusal a site is not asked again; and a page that ends on another site is not kept, since that site's
+robots file was not read. The budget of 32 requests a site holds for any one hour, counted from the read log, so a
+run made in slices shares it. The city calendar is not read here (see intake/read_calendar.py).
+
+    python -m intake.read_direct [--final-test] [--max-seconds N]
+
+Only the standard library is used, so the reader runs wherever Python 3.10 or later does. It prints counts only.
+"""
+import argparse
+import csv
+import json
+import sys
+import time
+from datetime import datetime, timedelta, timezone
+from urllib.parse import urlparse
+
+import intake
+from intake.fetch import MAX_BYTES, MAX_REQ, Host, decode, refused, urllib_transport
+from intake.guard import refuse_final
+from intake.store import PageStore, same_site, site_of, utc_stamp
+
+CALENDAR_SITES = ("denhaag.com",)        # read through Firecrawl, never directly
+NOT_HTML = (b"%PDF-", b"\x89PNG", b"\xff\xd8", b"GIF8", b"PK\x03\x04")
+HOUR = timedelta(hours=1)
+
+
+class Counts(dict):
+    def __missing__(self, key):
+        return 0
+
+
+def is_calendar(url: str) -> bool:
+    site = site_of(url)
+    return any(site == c or site.endswith("." + c) for c in CALENDAR_SITES)
+
+
+def link_rows(links) -> list[dict]:
+    """Link rows as plain dictionaries; a pandas DataFrame is accepted too."""
+    return links.to_dict("records") if hasattr(links, "to_dict") else list(links)
+
+
+def distinct_urls(links, calendar: bool) -> list[str]:
+    seen, out = set(), []
+    for row in link_rows(links):
+        url = str(row["url"])
+        if url and url not in seen and is_calendar(url) == calendar:
+            seen.add(url)
+            out.append(url)
+    return out
+
+
+def looks_like_html(body: bytes) -> bool:
+    head = body[:2048]
+    return not (head.startswith(NOT_HTML) or b"\x00" in head)
+
+
+def _plain(url: str) -> str:
+    """An address without its scheme, a leading 'www.', a fragment or a trailing slash."""
+    p = urlparse(url)
+    return site_of(url) + p.path.rstrip("/") + ("?" + p.query if p.query else "")
+
+
+def _moment(stamp: str) -> datetime:
+    return datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+
+
+def adopt_saved(urls: list[str], store: PageStore, via: str, at: str, counts: Counts) -> list[str]:
+    """Logs the pages that were saved in a run cut off before its log line, and returns the rest."""
+    pending = []
+    for url in urls:
+        flags = store.flags(url)
+        if flags is None:
+            pending.append(url)
+            continue
+        outcome = "unreadable" if flags.get("script_drawn") else "read"
+        store.log({"at": at, "url": url, "key": flags["key"], "host": urlparse(url).netloc.lower(), "via": via,
+                   "outcome": outcome, "status": flags.get("status"), "final_url": flags.get("final_url"),
+                   "req": False, "adopted": True})
+        counts[outcome] += 1
+    return pending
+
+
+def read_direct(links, store: PageStore, transport=urllib_transport, max_seconds: float | None = None,
+                sleep=time.sleep, clock=time.monotonic, now=None) -> dict:
+    """Reads every distinct address in the link rows that is not yet done; returns counts by outcome."""
+    now = now or (lambda: datetime.now(timezone.utc))
+    counts = Counts()
+    done, entries = store.done(), store.entries()
+    urls = distinct_urls(links, calendar=False)
+    counts["already done"] = sum(u in done for u in urls)
+    pending = adopt_saved([u for u in urls if u not in done], store, "direct", utc_stamp(now()), counts)
+
+    refusing = {e["host"] for e in entries if e.get("outcome") == "blocked" and e.get("host")}
+    errors = Counts()
+    for e in entries:
+        if e.get("outcome") == "error":
+            errors[e["url"]] += 1
+    by_host: dict[str, list[str]] = {}
+    for url in pending:
+        by_host.setdefault(urlparse(url).netloc.lower(), []).append(url)
+
+    start = clock()
+
+    def out_of_time() -> bool:
+        return max_seconds is not None and clock() - start >= max_seconds
+
+    def log(url: str, host_name: str, outcome: str, **more) -> None:
+        store.log({"at": utc_stamp(now()), "url": url, "host": host_name, "via": "direct", "outcome": outcome, **more})
+        if outcome != "robots_file":
+            counts[outcome] += 1
+
+    for host_name, host_urls in by_host.items():
+        if out_of_time():
+            counts["stopped"] = "time"
+            counts["waiting"] += len(host_urls)
+            continue
+        if host_name in refusing:
+            for url in host_urls:
+                log(url, host_name, "blocked", req=False)
+            continue
+        since = now() - HOUR
+        used = sum(1 for e in entries if e.get("host") == host_name and e.get("req") and _moment(e["at"]) > since)
+        if MAX_REQ - used < 2:                        # no room for the robots file and one page this hour
+            counts["waiting"] += len(host_urls)
+            continue
+        scheme = urlparse(host_urls[0]).scheme or "https"
+        host = Host(f"{scheme}://{host_name}/", transport, max_requests=MAX_REQ - used, sleep=sleep, clock=clock)
+        host.robots()
+        status = host.robots_status
+        log(f"{scheme}://{host_name}/robots.txt", host_name, "robots_file",
+            status=status if isinstance(status, int) else None, req=True, page=False)
+        if host.refused:
+            for url in host_urls:
+                log(url, host_name, "blocked", req=False)
+            counts["requests"] += len(host.pages)
+            continue
+        if status not in (200, 404):                 # the robots file could not be read: closed for this run
+            counts["waiting"] += len(host_urls)
+            counts["requests"] += len(host.pages)
+            continue
+
+        for i, url in enumerate(host_urls):
+            if out_of_time():
+                counts["stopped"] = "time"
+                counts["waiting"] += len(host_urls) - i
+                break
+            if not host.allowed(url):
+                log(url, host_name, "robots", req=False)
+                continue
+            status, final_url, body = host.get(url)
+            code = status if isinstance(status, int) else None
+            if status == "budget":
+                store.log({"at": utc_stamp(now()), "url": url, "host": host_name, "via": "direct",
+                           "outcome": "budget", "req": False})
+                counts["waiting"] += len(host_urls) - i
+                break
+            if refused(status, body):
+                log(url, host_name, "blocked", status=code, req=True)
+                for later in host_urls[i + 1:]:
+                    log(later, host_name, "blocked", req=False)
+                break
+            if status in (404, 410):
+                log(url, host_name, "gone", status=code, req=True)
+            elif status != 200 or body is None:
+                errors[url] += 1
+                log(url, host_name, "error", status=code, req=True, attempt=errors[url],
+                    detail=status if isinstance(status, str) else None)
+            elif not same_site(url, final_url):
+                log(url, host_name, "moved", status=code, req=True, final_url=final_url)
+            elif not looks_like_html(body):
+                log(url, host_name, "not_html", status=code, req=True, final_url=final_url, bytes=len(body))
+            else:
+                truncated = len(body) >= MAX_BYTES
+                flags = store.save(url, decode(body), final_url, "direct", 200, truncated=truncated,
+                                   read_at=utc_stamp(now()))
+                log(url, host_name, "unreadable" if flags["script_drawn"] else "read", status=code, req=True,
+                    key=flags["key"], final_url=final_url, elsewhere=_plain(final_url) != _plain(url),
+                    bytes=len(body), chars=flags["chars"], masked=flags["masked"], truncated=truncated)
+        counts["requests"] += len(host.pages)
+    return counts
+
+
+def csv_rows(path) -> list[dict]:
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def stores_and_links(final_test: bool) -> tuple[PageStore, list[dict]]:
+    """The store and link rows for a run: the build set's, or the sealed final test's."""
+    data = intake.DATA
+    if final_test:
+        return PageStore(data / "pages_final", sealed=True), csv_rows(data / "final_test" / "links.csv")
+    day = sorted(p for p in (data / "snapshot").iterdir() if p.is_dir())[-1]
+    rows = csv_rows(day / "links.csv")
+    refuse_final((r["listing_id"] for r in rows), "read_direct")
+    return PageStore(data / "pages"), rows
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description="Read each listing's page once, directly, and save it.")
+    ap.add_argument("--final-test", action="store_true", help="read the forty's pages into the sealed store")
+    ap.add_argument("--max-seconds", type=float, default=None, help="stop cleanly after this many seconds")
+    a = ap.parse_args(argv)
+    store, rows = stores_and_links(a.final_test)
+    counts = read_direct(rows, store, max_seconds=a.max_seconds)
+    print(json.dumps(dict(sorted(counts.items())), indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
