@@ -55,6 +55,7 @@ INNER_FOLDS = 5                  # parts of the training venues, for the thresho
 SHARE = 0.10                     # of unchanged training listings that the threshold may flag
 WITHIN = 0.02                    # two models this close count as equal, and the logistic one is kept
 DECIDING = ("day", "hour", "venue")
+TOGETHER = "day, hour and venue"
 FEATURES = ["shared_by", "ended_elsewhere", "chars", "thin", "days_coming", "days_found_share",
             "days_any_share", "title_whole", "title_words", "title_head", "day_text", "day_schema", "day_mark",
             "day_any", "end_day_text", "time_text", "time_schema", "time_mark", "time_any", "schema_hour_off",
@@ -228,10 +229,13 @@ def t1_rows(scores: pd.DataFrame) -> dict:
             continue
         flagged = by_rule if name is None else by_rule | np.array([_flag(v) for v in scores[f"flag_{name}"]])
         sent = _count(flagged[unchanged])
-        checks[label] = {"caught": {"all": _count(flagged[~unchanged]), **{k: _count(flagged[kinds == k]) for k in present}},
+        checks[label] = {"caught": {"all": _count(flagged[~unchanged]), **{k: _count(flagged[kinds == k]) for k in present},
+                                    TOGETHER: _count(flagged[np.isin(kinds, DECIDING)])},
                          "unchanged flagged": sent, "sent on in every hundred": None if sent[2] is None else round(100 * sent[2], 1)}
+    per_listing = scores.loc[~unchanged].groupby("listing_id").size()
     return {"rows": {"unchanged": int(unchanged.sum()), "planted": int((~unchanged).sum()),
-                     "by kind": {k: int((kinds == k).sum()) for k in present}}, "checks": checks}
+                     "by kind": {k: int((kinds == k).sum()) for k in present}}, "checks": checks,
+            "copies a listing": [int(per_listing.min()), int(per_listing.max())] if len(per_listing) else [0, 0]}
 
 
 def kept_model(t1: dict) -> str:
@@ -263,10 +267,15 @@ def write_report(t1: dict, weights: list[tuple[str, float]], path: Path) -> None
         return "none" if not n else f"{k} of {n} ({100 * share:.0f}%; {100 * low:.0f} to {100 * high:.0f})"
 
     kinds, pages = list(t1["rows"]["by kind"]), t1["pages"]
+    few, many = t1["copies a listing"]
+    copies_note = [] if few == many else [
+        f"A listing has {few} to {many} copies, one for each kind of mistake that applies to it. So a row of a listing "
+        f"with {many} is a little more likely to be a copy ({many} in {many + 1}) than a row of a listing with {few} "
+        f"({few} in {few + 1}). A model can use that, though it is no evidence from the page. It is not corrected here.", ""]
     none = pages["none of its days to come found"]
     lines = ["# T1, part 2: the rules alone and the rules with a model", "",
-             f"Rows: {t1['rows']['unchanged']} unchanged listings whose page was read, and {t1['rows']['planted']} planted "
-             f"copies of them. Every row was scored by models that never saw its venue ({t1['folds']} parts), with a "
+             f"Rows: {t1['rows']['unchanged']} unchanged listings whose page was read and that were still on then, and "
+             f"{t1['rows']['planted']} planted copies of them. Every row was scored by models that never saw its venue ({t1['folds']} parts), with a "
              f"threshold fixed on the training venues so that no more than {100 * t1['share']:.0f}% of their unchanged "
              "listings are flagged. Seed " + str(t1["seed"]) + ". In brackets: the share, and its Wilson 95% interval.", "",
              "| Check | Planted errors caught | " + " | ".join(kinds) + " | Unchanged listings flagged | Sent on in every hundred |",
@@ -278,7 +287,12 @@ def write_report(t1: dict, weights: list[tuple[str, float]], path: Path) -> None
               f"The model kept is the **{t1['kept']}** model, by the rule fixed before any score was seen: the larger "
               "share of planted day, hour and venue errors caught, and the logistic model when the two are within two "
               "points.", "",
-              "An unchanged listing is taken as right. A real mistake among them counts as a false alarm when it is "
+              "Planted day, hour and venue errors together, the three that the choice of model goes by: "
+              + "; ".join(f"{label}, {cell(check['caught'][TOGETHER])}" for label, check in t1["checks"].items()) + ".", "",
+              "[To confirm: the bars. The design proposes that the whole desk catches at least 9 in 10 planted day, time "
+              "and place errors on held-out venues and sends no more than 1 unchanged listing in 10 to a person. Travis "
+              "has not set the bars. These rows are the check without a key, before the agent of part 3.]", "",
+              *copies_note, "An unchanged listing is taken as right. A real mistake among them counts as a false alarm when it is "
               "flagged, so the share of unchanged listings flagged overstates false alarms a little.", "",
               f"{pages['over']['listings']} listings were over when their page was read (their last day was before the "
               f"read's day); for {pages['over']['ended at another address']} of them the link then led to another "

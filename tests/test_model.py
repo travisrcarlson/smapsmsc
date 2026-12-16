@@ -204,6 +204,8 @@ def test_t1_rows_add_up():
     assert logistic["caught"]["day"][:2] == [10, 10]                 # five by a rule, seven by the model, two by both
     assert logistic["caught"]["all"][:2] == [26, 30] and logistic["unchanged flagged"][:2] == [4, 20]
     assert trees["caught"]["all"][:2] == [12, 30] and trees["unchanged flagged"][:2] == [2, 20]
+    together = [check["caught"]["day, hour and venue"][:2] for check in (alone, logistic, trees)]
+    assert together == [[5, 20], [16, 20], [12, 20]]                 # the kinds the choice of model goes by
     for check in t1["checks"].values():
         assert check["caught"]["all"][0] == sum(check["caught"][k][0] for k in ("day", "hour", "title"))
         k, n, share, low, high = check["caught"]["all"]
@@ -245,6 +247,8 @@ def test_the_command_writes_the_scores_the_table_and_the_report(tmp_path, monkey
                       ignore_index=True).astype(object)
     frame = pd.concat([frame, pd.DataFrame({"id": ["9101", "9102", "9103"], "venue_id": ["v1", "v2", "v3"]})],
                       ignore_index=True)
+    no_time = (copies["listing_id"] == "9000") & (copies["kind"] == "hour")      # one listing without a start time
+    copies, copy_rules = copies[~no_time.values], copy_rules[~no_time.values]
     folder = tmp_path / "evidence"
     ev.write_evidence(table, folder, day="2026-12-16")
     for name, t in (("planted", copies), ("rules", rules), ("planted_rules", copy_rules)):
@@ -260,8 +264,11 @@ def test_the_command_writes_the_scores_the_table_and_the_report(tmp_path, monkey
     assert t1["rows"]["unchanged"] == 48 and t1["kept"] in ("logistic", "trees") and t1["share"] == 0.10
     assert t1["pages"]["over"] == {"listings": 3, "ended at another address": 2} and t1["pages"]["still on"] == 48
     scores = pd.read_csv(out / "scores.csv", dtype=str, encoding="utf-8-sig")
-    assert len(scores) == 144 and {"score_logistic", "flag_trees", "fold", "kind"} <= set(scores.columns)
+    assert len(scores) == 143 and {"score_logistic", "flag_trees", "fold", "kind"} <= set(scores.columns)
+    assert t1["copies a listing"] == [1, 2]
     text = report.read_text(encoding="utf-8")
     assert "rules alone" in text and "Wilson" in text and "| day |" in text and "weights" in text.lower()
     assert "3 listings were over" in text and "for 2 of them the link then led to another address" in text
     assert "[To confirm" in text and "a day to look for" in text and "| words |" in text
+    assert "and that were still on" in text and "Planted day, hour and venue errors together" in text
+    assert "[To confirm: the bars." in text and "A listing has 1 to 2 copies" in text and "(2 in 3)" in text
