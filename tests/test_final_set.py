@@ -944,3 +944,19 @@ def test_status_counts_the_second_folders_reads_by_kind(day, monkeypatch, capsys
     assert said["pages"] == {"folder": "pages_final/second", "links": 6, "pages": 6,
                              "by_outcome": {"read": 3, "blocked": 1, "gone": 1, "not_read": 1}}
     assert printed.err == "" and not any(secret in printed.out for secret in SECRETS)
+
+
+def test_the_recorded_queries_are_the_codes_own():
+    """The queries of the draw day are part of its record, by their checksums. Their text is fixed with it: a
+    query changed afterwards no longer has the checksum the record names, and this test says so."""
+    path = DATA / "final_test" / "draw_record.json"
+    if not path.exists():
+        pytest.skip("the second forty are not drawn yet")
+    record = json.loads(path.read_text(encoding="utf-8"))
+    texts = {"control": fs.control_sql(), "marks": fs.marks_sql(), "count": fs.count_sql(record["draw_day"])}
+    for name in record["queries"]:
+        if "/" in name:
+            table, page = name.split("/")
+            texts[name] = fs.export_sql(table, int(page))
+    assert {name: hashlib.sha256(text.encode()).hexdigest() for name, text in texts.items()} == record["queries"]
+    assert len(texts) == 16

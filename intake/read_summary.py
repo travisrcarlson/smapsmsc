@@ -2,12 +2,16 @@
 
 Nothing here carries a page's text, its title or its address. A row names the listing, the source and the page's
 key, and the counts are counts. The sealed store of the forty final-test listings is summarised as totals by
-outcome only: no row of it is made.
+outcome only: no row of it is made. Once a second forty is in place (intake/final_set.py), the report says which
+forty each table is of, and keeps the totals of the first forty, retired, beside those of the second.
 
-    python -m intake.read_summary
+    python -m intake.read_summary [--pages DIR]
 
-writes data/reads.csv and reports/read_summary.md and prints the totals.
+writes data/reads.csv and reports/read_summary.md and prints the totals. --pages names the folder that holds
+pages/ and pages_final/ (data/ unless given), as for the readers: the logs can be read in another copy of the
+repository, while the tables and the report are written in this one.
 """
+import argparse
 import json
 import sys
 from datetime import datetime, timezone
@@ -81,6 +85,13 @@ def final_totals(store: PageStore, links) -> dict:
     done = store.done()
     return {"links": len(urls), "pages": len(set(urls)),
             "by_outcome": _by_outcome(done.get(u, "not_read") for u in set(urls))}
+
+
+def read_days(store: PageStore) -> list[str]:
+    """The first and the last day on which a page of a store was asked for or settled, from its log: two days, or
+    none where the log holds no page."""
+    days = sorted(str(e["at"])[:10] for e in store.entries() if e.get("at") and e.get("page", True) is not False)
+    return [days[0], days[-1]] if days else []
 
 
 def _split(frame: pd.DataFrame, by: str) -> dict:
@@ -159,30 +170,59 @@ def write_summary(summary: dict, path: Path) -> None:
         out += [title, ""]
         out += _table([head, "Listings", "With a readable page"],
                       [[name, part["listings"], part["readable"]] for name, part in summary[key].items()])
-    if summary.get("final_test"):
-        final = summary["final_test"]
+    final, retired = summary.get("final_test"), summary.get("final_test_retired")
+    if final and final.get("set") == 2:
+        days = final.get("read_on") or []
+        read = "" if not days else (f", read on {days[0]}" if days[0] == days[-1]
+                                    else f", read from {days[0]} to {days[-1]}")
+        drawn = f" They were drawn on {final['drawn_on']}." if final.get("drawn_on") else ""
+        out += ["## The second forty of the final test (totals only)", "",
+                f"{final['links']} links on {final['pages']} pages{read}.{drawn} "
+                "Their pages stay sealed until the checker is frozen.", ""]
+        out += _table(["Outcome", "Pages"], [[label(o), n] for o, n in final["by_outcome"].items()])
+    elif final:
         out += ["## The forty final-test listings (totals only)", "",
                 f"{final['links']} links on {final['pages']} pages. "
                 "Their pages stay sealed until the checker is frozen.", ""]
         out += _table(["Outcome", "Pages"], [[label(o), n] for o, n in final["by_outcome"].items()])
+    if retired:
+        out += ["## The first forty, retired from the final test (totals only)", "",
+                f"{retired['links']} links on {retired['pages']} pages. They are no longer this project's final test; "
+                "their pages stay sealed.", ""]
+        out += _table(["Outcome", "Pages"], [[label(o), n] for o, n in retired["by_outcome"].items()])
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(out), encoding="utf-8", newline="\n")
 
 
 def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description="Count how the reads ended; write data/reads.csv and the report.")
+    ap.add_argument("--pages", type=Path, default=None,
+                    help="the folder that holds pages/ and pages_final/ (default: data/)")
+    a = ap.parse_args(argv)
     data = intake.DATA
-    table = reads_table(PageStore(data / "pages"), load_links())
+    pages = a.pages if a.pages is not None else data
+    table = reads_table(PageStore(pages / "pages"), load_links())
     data.mkdir(parents=True, exist_ok=True)
     table.to_csv(data / "reads.csv", index=False, encoding="utf-8", lineterminator="\n")
     summary = summarise(table, load_listings(), load_venues(), load_sources())
-    sealed = sealed_root(data)                          # the folder of the final set in place
+    final, first = data / "final_test", pages / "pages_final"
+    sealed = sealed_root(pages, data)                   # the folder of the final set in place
     if sealed.exists():
-        summary["final_test"] = final_totals(PageStore(sealed, sealed=True),
-                                             csv_rows(data / "final_test" / "links.csv"))
+        ids = json.loads((final / "ids.json").read_text(encoding="utf-8")) if (final / "ids.json").exists() else {}
+        record = final / "draw_record.json"
+        store = PageStore(sealed, sealed=True)
+        summary["final_test"] = dict(
+            final_totals(store, csv_rows(final / "links.csv")), set=ids.get("set", 1), read_on=read_days(store),
+            drawn_on=json.loads(record.read_text(encoding="utf-8")).get("draw_day") if record.exists() else None)
+        kept = final / "first" / "links.csv"            # the first forty's links, kept when a second set came
+        if sealed != first and first.exists() and kept.exists():
+            summary["final_test_retired"] = final_totals(PageStore(first, sealed=True), csv_rows(kept))
     write_summary(summary, intake.ROOT / "reports" / "read_summary.md")
-    print(json.dumps({"as_of": summary["as_of"], "pages": summary["pages"]["by_outcome"],
-                      "listings_readable": summary["listings"]["readable"],
-                      "final_test": summary.get("final_test")}, indent=1))
+    said = {"as_of": summary["as_of"], "pages": summary["pages"]["by_outcome"],
+            "listings_readable": summary["listings"]["readable"], "final_test": summary.get("final_test")}
+    if summary.get("final_test_retired"):
+        said["final_test_retired"] = summary["final_test_retired"]
+    print(json.dumps(said, indent=1))
     return 0
 
 

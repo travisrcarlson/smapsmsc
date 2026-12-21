@@ -1,10 +1,10 @@
 """The second forty of the final test: drawn once, by code, from the listings a new gathering brought in.
 
-Amendment 2 of the design (approved on 2026-12-21) retires the first forty, whose days had mostly passed, and has
-a second forty drawn from listings the map did not hold on 16 December 2026: those a gathering run first brought
-in on or after 21 December, live and shown on the draw day, with a last day at least seven days after it. The
-draw is made once, with the seed 20261221 and the first draw's method, and a listing is passed over when its
-venue already has two.
+Amendment 2 of the design (approved on 2026-12-21) retires the first forty, of which 15 were over by 20 December
+before their fresh check was made, and has a second forty drawn from listings the map did not hold on 16 December
+2026: those a gathering run first brought in on or after 21 December, live and shown on the draw day, with a last
+day at least seven days after it. The draw is made once, with the seed 20261221 and the first draw's method, and
+a listing is passed over when its venue already has two.
 
 Nobody may see one of these listings before the checker is frozen, the builder least of all. So:
 
@@ -28,6 +28,13 @@ The steps, in the order of the draw day:
 All queries are made first, the control totals at the start and again at the end. The results must carry one data
 version and equal control totals, every page must be there once, and each table must match the database's row
 count, the summed length of its ids and a mark for every column, before anything is drawn.
+
+The draw was made on 2026-12-21 (data/final_test/draw_record.json). Two things about that day belong here.
+The chat saves a result to a file, and previews it, only when the result is long: a page of very few rows would
+be short enough to be shown whole, as hex. The pages are sized so that none is; the smallest saved result of the
+draw day had 7,780 characters. The three results that hold totals alone are short, were shown, and were written
+to files by hand; check holds them to the pages and to each other. And the queries' text is part of the record,
+by its checksums, so it is not changed after the draw (tests/test_final_set.py holds the code to the record).
 """
 import argparse
 import codecs

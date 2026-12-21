@@ -6,7 +6,7 @@ import pytest
 pd = pytest.importorskip("pandas", reason="needs the pinned packages (Python 3.12 or later)")
 
 from intake import guard  # noqa: E402
-from intake.read_summary import COLUMNS, final_totals, reads_table, summarise, write_summary  # noqa: E402
+from intake.read_summary import COLUMNS, final_totals, read_days, reads_table, summarise, write_summary  # noqa: E402
 from intake.store import PageStore, page_key  # noqa: E402
 
 U = [f"https://zaal.nl/agenda/{n}" for n in range(8)]
@@ -175,6 +175,62 @@ def test_write_summary_writes_counts_only(tmp_path):
     assert out.read_text(encoding="utf-8") == text
 
 
+def test_write_summary_names_the_set_in_place_and_keeps_the_retired_sets_totals(tmp_path):
+    """With a second forty in place the report says which forty each table is of, and keeps the first set's."""
+    table = reads_table(a_store(tmp_path / "pages"), some_links())
+    s = summarise(table, some_listings(), some_venues(), some_sources(), as_of="2026-12-17")
+    s["final_test"] = {"set": 2, "drawn_on": "2026-12-21", "read_on": ["2026-12-21", "2026-12-21"],
+                       "links": 40, "pages": 40, "by_outcome": {"read": 38, "blocked": 2}}
+    s["final_test_retired"] = {"links": 40, "pages": 40,
+                               "by_outcome": {"read": 36, "gone": 1, "blocked": 2, "robots": 1}}
+    out = tmp_path / "reports" / "read_summary.md"
+    write_summary(s, out)
+    text = out.read_text(encoding="utf-8")
+    second, heading, first = text.partition("## The first forty, retired from the final test (totals only)")
+    assert heading and "## The second forty of the final test (totals only)" in second
+    assert "drawn on 2026-12-21" in second and "read on 2026-12-21" in second and "| read | 38 |" in second
+    assert "| read | 36 |" in first and "| robots | 1 |" in first and "| read | 38 |" not in first
+    assert "## The forty final-test listings" not in text
+    assert "http" not in text and "Titel" not in text and "zaal" not in text
+    s["final_test"]["read_on"] = ["2026-12-21", "2026-12-22"]                  # read over two days: both are said
+    write_summary(s, out)
+    assert "read from 2026-12-21 to 2026-12-22" in out.read_text(encoding="utf-8")
+
+
+def test_read_days_are_the_days_of_the_pages(tmp_path):
+    """A robots file asked on an earlier day is no read of a page; an empty log has no days."""
+    store = PageStore(tmp_path / "pages_final" / "second", sealed=True)
+    assert read_days(store) == []
+    store.log({"at": "2026-12-20T23:59:00Z", "url": "https://zaal.nl/robots.txt", "host": "zaal.nl", "via": "direct",
+               "outcome": "robots_file", "req": True, "page": False})
+    store.log(entry(U[0], "gone", at="2026-12-21T00:01:00Z", status=404))
+    store.log(entry(U[1], "blocked", at="2026-12-22T09:00:00Z", status=403))
+    assert read_days(store) == ["2026-12-21", "2026-12-22"]
+
+
+def test_read_summary_takes_a_pages_folder(tmp_path, monkeypatch, capsys):
+    """--pages names the folder that holds pages/ and pages_final/; the tables and the report stay the code's own."""
+    import intake
+    from intake import read_summary as rs
+    data, kept = tmp_path / "data", tmp_path / "his_clone" / "data"
+    a_store(kept / "pages")
+    a_store(kept / "pages_final" / "second", sealed=True)
+    (data / "final_test").mkdir(parents=True)
+    some_links().to_csv(data / "final_test" / "links.csv", index=False)
+    (data / "final_test" / "ids.json").write_text(json.dumps({"set": 2, "ids": ["9001"], "retired": ["8001"]}),
+                                                  encoding="utf-8")
+    monkeypatch.setattr(intake, "DATA", data)
+    monkeypatch.setattr(intake, "ROOT", tmp_path)
+    for name, frame in (("load_links", some_links()), ("load_listings", some_listings()),
+                        ("load_venues", some_venues()), ("load_sources", some_sources())):
+        monkeypatch.setattr(rs, name, lambda frame=frame: frame)
+    assert rs.main(["--pages", str(kept)]) == 0
+    said = json.loads(capsys.readouterr().out)
+    assert said["pages"]["read"] == 3 and said["final_test"]["by_outcome"]["read"] == 3
+    assert (data / "reads.csv").exists() and (tmp_path / "reports" / "read_summary.md").exists()
+    assert not (kept / "reads.csv").exists() and not (data / "pages").exists()
+
+
 def test_a_listing_with_two_links_counts_once_by_its_best_page(tmp_path):
     links = pd.DataFrame([("9001", "s1", U[2]), ("9001", "s1", U[0]), ("9004", "s1", U[3])],
                          columns=["listing_id", "source_id", "url"])
@@ -200,10 +256,22 @@ def test_read_summary_counts_the_set_in_place(tmp_path, monkeypatch, capsys):
     for name, frame in (("load_links", some_links()), ("load_listings", some_listings()),
                         ("load_venues", some_venues()), ("load_sources", some_sources())):
         monkeypatch.setattr(rs, name, lambda frame=frame: frame)
+    (data / "final_test" / "first").mkdir()
+    some_links().head(4).to_csv(data / "final_test" / "first" / "links.csv", index=False)   # the first set's links, kept
+    (data / "final_test" / "draw_record.json").write_text(json.dumps({"draw_day": "2026-12-21"}), encoding="utf-8")
     assert rs.main([]) == 0
-    assert json.loads(capsys.readouterr().out)["final_test"] == {
+    said = json.loads(capsys.readouterr().out)
+    assert said["final_test"] == {
         "links": 11, "pages": 10,
-        "by_outcome": {"read": 3, "gone": 1, "blocked": 1, "error": 1, "robots": 1, "not_read": 3}}
+        "by_outcome": {"read": 3, "gone": 1, "blocked": 1, "error": 1, "robots": 1, "not_read": 3},
+        "set": 2, "drawn_on": "2026-12-21", "read_on": ["2026-12-17", "2026-12-17"]}
+    assert said["final_test_retired"] == {"links": 4, "pages": 3, "by_outcome": {"gone": 1, "not_read": 2}}
+    report = (tmp_path / "reports" / "read_summary.md").read_text(encoding="utf-8")
+    assert "## The second forty of the final test" in report and "## The first forty, retired" in report
     ids.write_text(json.dumps({"ids": ["9001"]}), encoding="utf-8")                     # the first set in place
     assert rs.main([]) == 0
-    assert json.loads(capsys.readouterr().out)["final_test"]["by_outcome"] == {"gone": 1, "not_read": 9}
+    said = json.loads(capsys.readouterr().out)
+    assert said["final_test"]["by_outcome"] == {"gone": 1, "not_read": 9} and said["final_test"]["set"] == 1
+    assert "final_test_retired" not in said
+    report = (tmp_path / "reports" / "read_summary.md").read_text(encoding="utf-8")
+    assert "## The forty final-test listings (totals only)" in report and "second forty" not in report
