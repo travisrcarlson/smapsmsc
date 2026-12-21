@@ -11,10 +11,25 @@ Every tool result is JSON, and page text stands only inside a field of it: every
 an instruction. The opening message holds the listing as the map has it and, of the page, only its title, its
 length and whether other listings share it. A copy's true value and the model's score never reach the agent.
 
-The session and its tools are shaped as those of the capstone's sixth project (its notebook, sections 5 to 7).
+The loop calls the model through the Responses call of OpenAI's library and answers each tool call with the
+tool's result, until an answer is accepted. Three limits bound a run: twelve calls to the model, six tool calls
+in one turn, and a budget in dollars that is checked before every call to the model. A run that reaches a limit,
+or whose call to the API fails, ends in a hold that is marked as a fallback, so the listing goes to a person.
+Tokens are counted, and every input token is costed at the highest of the model's input prices, so that a
+counted cost is an upper bound.
+
+This module does not import OpenAI's library. The client is handed to run_agent: the runner makes the real one,
+and the tests hand in the scripted stand-in below, which needs no key and makes no call.
+
+The session, its tools, the loop and the stand-in are shaped as those of the capstone's sixth project (its
+notebook, sections 5 to 8).
 """
 import json
+import re
+import time
 import unicodedata
+from datetime import datetime, timezone
+from types import SimpleNamespace
 
 import intake
 from intake import verdict as vd
@@ -28,6 +43,17 @@ WORDS_MAX = 80                   # characters that find_on_page looks for
 NOTE_MAX = 300                   # characters of the agent's note
 DAYS_SHOWN = 10                  # of a listing's days in the opening message
 VERDICTS = ["pass", "fix", "hold"]
+
+MODEL = "gpt-6-luna"             # the model of the capstone's sixth project
+REASONING_EFFORT = "medium"
+MAX_STEPS = 12                   # calls to the model in one run before the fallback
+MAX_OUTPUT_TOKENS = 8000         # a call, reasoning tokens included
+CALLS_A_TURN = 6                 # tool calls that are run in one turn; a further one is answered with an error
+RUN_BUDGET_USD = 0.025           # a run that has cost this much makes no further call to the model
+# US dollars for a million tokens, from OpenAI's model page as read on 2026-12-20. The page gives three input
+# prices and does not say when each applies, so every input token is counted at the highest, the cache-write price.
+PRICES = {"gpt-6-luna": {"input": 0.10, "cache_write": 0.125, "output": 0.50}}
+NUDGE = "Continue with the tools. When you have finished, call submit."
 PROMPT_FILE = intake.ROOT / "prompts" / "desk_agent.md"
 SYSTEM_PROMPT = PROMPT_FILE.read_text(encoding="utf-8")
 WHY_WORDS = {"no_start_day": "it has no start day",
@@ -249,3 +275,146 @@ def opening_message(case: Case) -> str:
              f"the page's own title is {json.dumps(case.page_title, ensure_ascii=False)}; {shared}"
              + ("; its read ended at another address of the site" if case.ended_elsewhere else "") + "."]
     return "\n".join(lines)
+
+
+# ---- the loop -----------------------------------------------------------------------
+
+def as_dict(item) -> dict:
+    return item if isinstance(item, dict) else item.model_dump(mode="json", exclude_none=True)
+
+
+def for_trace(item) -> dict:
+    data = dict(as_dict(item))
+    if data.get("encrypted_content"):
+        data["encrypted_content"] = "[omitted]"
+    return data
+
+
+def add_usage(totals: dict, usage) -> None:
+    if usage is None:
+        return
+    u = as_dict(usage)
+    details = u.get("input_tokens_details") or {}
+    totals["input_tokens"] += u.get("input_tokens") or 0
+    totals["output_tokens"] += u.get("output_tokens") or 0
+    totals["cached_tokens"] += details.get("cached_tokens") or 0
+    totals["cache_write_tokens"] += details.get("cache_write_tokens") or 0
+    totals["reasoning_tokens"] += (u.get("output_tokens_details") or {}).get("reasoning_tokens") or 0
+
+
+def model_request(input_items: list) -> dict:
+    """The request of one call to the model: the sixth project's, with this desk's prompt and tools. OpenAI is
+    asked not to keep it (`store` is False)."""
+    request = {"model": MODEL, "instructions": SYSTEM_PROMPT, "input": input_items, "tools": TOOLS,
+               "store": False, "max_output_tokens": MAX_OUTPUT_TOKENS}
+    if REASONING_EFFORT:
+        request["reasoning"] = {"effort": REASONING_EFFORT}
+        request["include"] = ["reasoning.encrypted_content"]
+    return request
+
+
+def utc_now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def redact(text: str) -> str:
+    """Removes anything that looks like an API key from an error message before it is shown or saved."""
+    return re.sub(r"sk-[A-Za-z0-9_\-*]{4,}", "sk-[redacted]", text)
+
+
+def run_cost(usage: dict, model: str = MODEL) -> float | None:
+    """What a run's tokens cost at most, in US dollars: input at the cache-write price, output at the output
+    price. Nothing for a model whose prices are not known."""
+    price = PRICES.get(model)
+    if price is None:
+        return None
+    return round((usage["input_tokens"] * price["cache_write"] + usage["output_tokens"] * price["output"]) / 1e6, 6)
+
+
+def run_agent(case: Case, client, max_steps: int = MAX_STEPS) -> tuple[Session, list[dict], dict, dict]:
+    """Runs the agent on one case. Returns the session, the trace, the tokens used and the run's counts.
+
+    The trace holds what the tools returned, which is page text: it stays on the computer that ran the agent."""
+    session = Session(case)
+    input_items = [{"role": "user", "content": opening_message(case)}]
+    trace = [{"event": "start", "listing_id": case.listing_id, "kind": case.kind, "model": MODEL, "time": utc_now(),
+              "message": input_items[0]["content"], "instruction_lines_found": session.instructions}]
+    usage = {"input_tokens": 0, "cached_tokens": 0, "cache_write_tokens": 0, "output_tokens": 0, "reasoning_tokens": 0}
+    stats = {"model_calls": 0, "tool_calls": 0, "error": ""}
+    start, over_budget = time.time(), False
+    for step in range(1, max_steps + 1):
+        session.step = step
+        if (run_cost(usage) or 0.0) >= RUN_BUDGET_USD:
+            over_budget = True
+            break
+        try:
+            response = client.responses.create(**model_request(input_items))
+        except Exception as error:      # a failed call ends the run, and the listing falls back to a person
+            stats["error"] = redact(f"{type(error).__name__}: {error}")
+            trace.append({"event": "error", "step": step, "error": stats["error"]})
+            break
+        stats["model_calls"] += 1
+        usage_now = getattr(response, "usage", None)
+        add_usage(usage, usage_now)
+        output = list(response.output)
+        input_items.extend(output)
+        trace.append({"event": "model", "step": step, "output": [for_trace(item) for item in output],
+                      "usage": as_dict(usage_now) if usage_now is not None else None})
+        calls = [item for item in output if as_dict(item).get("type") == "function_call"]
+        if not calls:
+            input_items.append({"role": "user", "content": NUDGE})
+            continue
+        for n, call in enumerate(calls):
+            data = as_dict(call)
+            try:
+                args = json.loads(data.get("arguments") or "{}")
+            except json.JSONDecodeError:
+                args = None
+            if n < CALLS_A_TURN:
+                result = session.dispatch(data["name"], args)
+                stats["tool_calls"] += 1
+            else:
+                refused = {"error": f"Only the first {CALLS_A_TURN} tool calls of a turn are run. Make this call again."}
+                session.tool_errors.append({"step": step, "tool": str(data["name"])[:40], "error": refused["error"]})
+                result = json.dumps(refused)
+            input_items.append({"type": "function_call_output", "call_id": data["call_id"], "output": result})
+            trace.append({"event": "tool", "step": step, "name": data["name"], "arguments": args,
+                          "result": json.loads(result)})
+        if session.final is not None:
+            break
+    if session.final is None:
+        reason = (f"the run stopped on an error ({stats['error']})." if stats["error"]
+                  else f"the run reached its budget of USD {RUN_BUDGET_USD}." if over_budget
+                  else f"no answer passed the check within {max_steps} model calls.")
+        session.fallback(reason[0].upper() + reason[1:])
+    stats["seconds"] = round(time.time() - start, 1)
+    trace.append({"event": "end", "time": utc_now(), "final": session.final, "usage": usage, "stats": stats})
+    return session, trace, usage, stats
+
+
+class StandInModel:
+    """A scripted stand-in for the client of OpenAI's library. It replays fixed turns of tool calls in the shape
+    of the Responses call, so that the tools and the coded check can be tried without a key or a network call.
+
+    A turn is a list of (tool name, arguments); arguments given as text are passed on as they are. A turn that is
+    an exception is raised, as a failed call to the API would be. `usage`, when given, is reported for every call,
+    and `seen` keeps each request with its input as it stood."""
+
+    def __init__(self, turns, usage: dict | None = None):
+        self.turns = list(turns)
+        self.usage = usage
+        self.responses = self    # so that client.responses.create(...) works as with the real client
+        self.calls = 0
+        self.seen: list[dict] = []
+
+    def create(self, **request):
+        self.calls += 1
+        self.seen.append({**request, "input": list(request.get("input") or [])})
+        turn = self.turns.pop(0) if self.turns else []
+        if isinstance(turn, BaseException):
+            raise turn
+        output = []
+        for n, (name, args) in enumerate(turn):
+            output.append({"type": "function_call", "call_id": f"standin_{self.calls}_{n}", "name": name,
+                           "arguments": args if isinstance(args, str) else json.dumps(args)})
+        return SimpleNamespace(output=output, usage=self.usage)
