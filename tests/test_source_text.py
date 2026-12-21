@@ -4,7 +4,7 @@ import unicodedata
 from intake import ROOT
 
 UNSEEN = {"Zs", "Zl", "Zp", "Cf", "Cc", "Co", "Cn", "Cs"}       # spaces other than the plain one, controls, unassigned
-PLACES = ("intake", "tests", "tools", "docs")
+PLACES = ("intake", "tests", "tools", "docs", "prompts")
 KINDS = {".py", ".html", ".md", ".toml", ".txt"}
 
 
