@@ -135,6 +135,22 @@ def test_a_refusal_stops_the_batch(tmp_path):
         assert (len(table) == 1) is stops
 
 
+def test_a_spend_limit_or_no_credit_stops_the_batch(tmp_path):
+    class RateLimitError(Exception):
+        pass
+
+    codes = ["api_key_spend_limit_exceeded", "project_spend_limit_exceeded", "organization_spend_limit_exceeded",
+             "organization_usage_limit_exceeded", "credit_balance_exhausted"]
+    for n, code in enumerate(codes):
+        client = agent.StandInModel([RateLimitError(f"Error code: 429 - {{'error': {{'code': '{code}'}}}}"), *PASS_TURNS])
+        table, lines = batch(tmp_path / str(n), [case("101"), case("102")], client)
+        assert len(table) == 1 and client.calls == 1, code
+        assert any("refused" in line for line in lines), code
+    busy = agent.StandInModel([RateLimitError("Error code: 429 - {'error': {'code': 'rate_limit_exceeded'}}"), *PASS_TURNS])
+    table, _ = batch(tmp_path / "busy", [case("101"), case("102")], busy)
+    assert len(table) == 2
+
+
 # ---- what may be committed
 
 def run_some(tmp_path):

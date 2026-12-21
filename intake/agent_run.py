@@ -20,7 +20,7 @@ error's kind only), register.csv (one row a kept claim, its quote at most 120 ch
 Before each run the batch stops when what the folder's runs have cost, plus what one more run can cost at most,
 would pass the cap. A run saved with the same inputs and no error is kept and not paid for twice; a run that
 ended on an error is run again; and a refusal by the API (a wrong key, no permission, an unknown model, a bad
-request, no credit) stops the batch. The command prints counts, verdicts, tokens and cost: no title, no page
+request, no credit, a limit on spending reached) stops the batch. The command prints counts, verdicts, tokens and cost: no title, no page
 text and no key. The key is read by OpenAI's library from the environment and is never read here.
 """
 import argparse
@@ -48,6 +48,10 @@ WORST_RUN_USD = 0.06             # what one run can cost at the limits of intake
 CAP_USD = 0.50                   # a batch's limit unless --cap-usd gives another
 TRIAL = {"unchanged": 3, "day": 1, "hour": 1, "venue": 1}
 FATAL_ERRORS = ("AuthenticationError", "PermissionDeniedError", "NotFoundError", "BadRequestError")
+# Error codes with which the API refuses every further call until something is changed at OpenAI: no credit, or a
+# limit on spending reached (the organization's, the project's or the key's). From OpenAI's guide to spend limits
+# as read on 2026-12-21; `insufficient_quota` is the code that the sixth project knew.
+REFUSAL_CODES = ("insufficient_quota", "credit_balance_exhausted", "spend_limit_exceeded", "usage_limit_exceeded")
 INPUT_FILES = [intake.ROOT / "intake" / name for name in ("cases.py", "verdict.py", "agent.py", "agent_run.py")]
 RESULT_COLUMNS = ["listing_id", "kind", "why", "verdict", "field", "value", "reason", "supported", "fallback", "error",
                   "restored", "claims", "quote_failures", "vetoes", "tool_errors", "instructions", "model_calls",
@@ -141,7 +145,7 @@ def _table(rows: list[dict], columns: list[str]) -> pd.DataFrame:
 
 def refused(error: str) -> bool:
     """True when the API refused the request, so that a further run would be refused too."""
-    return bool(error) and (error.startswith(FATAL_ERRORS) or "insufficient_quota" in error)
+    return bool(error) and (error.startswith(FATAL_ERRORS) or any(code in error for code in REFUSAL_CODES))
 
 
 def run_batch(cases_: list, client, folder: Path, cap_usd: float, log=print) -> pd.DataFrame:
@@ -170,7 +174,8 @@ def run_batch(cases_: list, client, folder: Path, cap_usd: float, log=print) -> 
             f"tool calls {row['tool_calls']}  vetoes {row['vetoes']}  tokens {row['input_tokens']} in, "
             f"{row['output_tokens']} out  {cost}  {row['seconds']} s" + (f"  ERROR {row['error'][:200]}" if row["error"] else ""))
         if refused(row["error"]):
-            log("Stopped: the API refused the request. Check the key, the account's credit and the model's name.")
+            log("Stopped: the API refused the request. Check the key, the account's credit, its limits on spending "
+                "and the model's name.")
             break
     return _table(rows, RESULT_COLUMNS)
 
