@@ -1,0 +1,144 @@
+{
+  "set": 2,
+  "seed": 20261221,
+  "draw_day": "2026-12-21",
+  "drawn_at": "2026-12-21T11:07:04Z",
+  "method": "The ids of those who can be drawn are put in order as numbers. random.Random(seed) gives each, in that order, its next number, and they are taken by rising number. One is passed over when its venue already has per_venue taken. The draw stops at n; with fewer than n to take, nothing is drawn. Without the limit this is the first draw's method (tools/study_draw/study_draw.py in the SMAPS repository).",
+  "rules": {
+    "first_seen_on_or_after": "2026-12-21",
+    "status": "live",
+    "hidden": false,
+    "last_day_on_or_after": "2026-12-28",
+    "per_venue": 2,
+    "n": 40
+  },
+  "frame": {
+    "venues": 128,
+    "with_at_most_two_a_venue": 193,
+    "largest_venue": 88,
+    "without_a_venue": 0,
+    "n": 592,
+    "sha256": "0f9a52b94e253ac133132445a919f37c498f6afbdc200c7fb519da805a2a9c39"
+  },
+  "database_count": {
+    "can_be_drawn": 592,
+    "venues": 128,
+    "with_at_most_two_a_venue": 193,
+    "largest_venue": 88,
+    "without_a_venue": 0
+  },
+  "drawn": {
+    "n": 40,
+    "venues": 30
+  },
+  "data_version": "20261221T0357Z",
+  "taken_at": [
+    "2026-12-21T11:04:49Z",
+    "2026-12-21T11:06:39Z"
+  ],
+  "control": {
+    "tables": {
+      "listing": {
+        "rows": 1516,
+        "id_len_sum": 4954
+      },
+      "occurrence": {
+        "rows": 4722,
+        "id_len_sum": 13127
+      },
+      "listing_source": {
+        "rows": 1643,
+        "id_len_sum": 5329
+      },
+      "venue": {
+        "rows": 813,
+        "id_len_sum": 2331
+      },
+      "source": {
+        "rows": 571,
+        "id_len_sum": 8941
+      }
+    },
+    "removal_requests": 0,
+    "runs": 7,
+    "read_log_rows": 3460
+  },
+  "queries": {
+    "control": "fe4a90c115e8746d5d67929c0cd112c2a955df3762b0e0a20beaa67943a190e4",
+    "marks": "d792e1b615772a9c0e06a4b0960816cf17c8e36d526e3c50ab9fd62ec847ef3a",
+    "count": "613e32dbaa495949cb2399da09ce401bf81ed1d54060572ab8c473e04c66238d",
+    "listing/0": "84212f6515373a5c6c147dbe856c9ed2f4b4535a8f9e4f4140acebbc4fec96c4",
+    "listing/1": "fe0bd583886f7a6a6660f29ed445d4094ef4d6b99ef65f41e408925b91693ab9",
+    "listing/2": "23ded87bd489506344e1df61e48b1451e60b6e54547b3b673804a5599978df68",
+    "listing/3": "a14ed1975425356dd3c9efbdb036eda9539bcfdefed014534da093a3d0d25a16",
+    "listing/4": "e041833ce65649dfeb4dcc9182dd5c1db45193dbe4966447214942e575532299",
+    "listing/5": "9518246ded24e2ded3e748434f5ff76092aa269fc2b6e7cab632fce7796be122",
+    "occurrence/0": "7384ea07b0b028982acfc45892e637a2659ca6e2de991bde14bb1324113a8c1e",
+    "occurrence/1": "05310f98a8cc8ee4ef204b1655886edcd21fba98a97bf204ba7654d36a32e334",
+    "listing_source/0": "6ce46a9aeb4e3b27e109f93d9e655c9bf35aca406f20b6b7a31778823ca856f3",
+    "listing_source/1": "36b97cdd7d04d5cfeaaa663b894668fc111c3c2f12d7d55dd6053bdd2e97bc4a",
+    "venue/0": "66cdd34634abe27147c60b8a8f34e13dedf2cc908811b05d719e0250bf108f11",
+    "venue/1": "d326991997da0edd613a47df3110c1991a9f51a7c59bfe61a5356ebbe0d8d25b",
+    "source/0": "ce05a1629a428d9c428ee1089ac257b3c02b3c1f485e901f7dd84a48c21c400e"
+  },
+  "sample": [
+    897,
+    1364,
+    1282,
+    1190,
+    1215,
+    1149,
+    1411,
+    1136,
+    1033,
+    1413,
+    1379,
+    1173,
+    880,
+    1039,
+    1467,
+    1469,
+    1122,
+    1231,
+    949,
+    1246,
+    1007,
+    1110,
+    1262,
+    1011,
+    863,
+    1043,
+    1221,
+    1255,
+    870,
+    1452,
+    979,
+    1010,
+    978,
+    1113,
+    866,
+    1273,
+    951,
+    902,
+    1493,
+    886
+  ],
+  "files": {
+    "final_test/snapshot/2026-12-21/listings.csv": "b37bc1418d24ddf65d35b9051da7de46b5e70687799837ab61f27c4a48dd0436",
+    "final_test/snapshot/2026-12-21/occurrences.csv": "a69928d7f95edcbb5b27748a792e2f0f7cb2aec11524e6bbb04959b451a0d66d",
+    "final_test/snapshot/2026-12-21/links.csv": "de021e24bc47fee329ca16ef72c020a9724b99a0dd4ffbf32fc66ddbae480810",
+    "final_test/snapshot/2026-12-21/venues.csv": "641eaac7136d8ee1cada3690fc4ea98a870eea8b316453bcb017c2d7405f9ac0",
+    "final_test/snapshot/2026-12-21/sources.csv": "ebf99c24d50c7e5baaf45deb02f5ed8e33818e16f0487b1b886d500036e39a22",
+    "final_test/listings.csv": "cf8d731f0904e4efa94029ab53f0798721fcfdf3b25d57909df1de0df7443f09",
+    "final_test/occurrences.csv": "3ba109ca6e952ccd5f8481f90ef086d6c7e64ed6a2f12746caffb0fd933b5492",
+    "final_test/links.csv": "2ca9155544215de10961f8b384d75d8b5fdfc0f5a02514e98708e79215492e25",
+    "final_test/venues.csv": "f3b1e00665177751cc08375ddfb5f09c0ed0a3299a6b3ff9d7a9e5fd7b8665dd",
+    "final_test/snapshot/2026-12-21/meta.json": "f36f2581348358406698798b4830daa559461e6d81c972cb4c0fa06926decebe",
+    "final_test/ids.json": "34c705dc5d6657754b856791aeff5d6fd3cf0806375feeb8cdd78679fe76b4c8",
+    "final_test/first/ids.json": "3cc56777f1ad982c876f682d9c7f10d55e384a96fbcb5cafada6784e51dfa0a9",
+    "final_test/first/listings.csv": "e2c0c30a66550389f2f371050687d410b08a176979aedd26dce0f650553c1efd",
+    "final_test/first/occurrences.csv": "ee88af722be529e54d9b767b06b3336187c4afe1c905b04a64ae824979f48cc6",
+    "final_test/first/links.csv": "2df3e9a68f928c690ccf791e38ef0f0fb3c02c1a0ed9868d0d4452df12db8dd4"
+  },
+  "applied_at": "2026-12-21T11:07:08Z"
+}

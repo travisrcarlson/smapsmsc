@@ -1,0 +1,814 @@
+﻿id,name,place_name,address,lat,lon,capacity,size_class,kind,placed_how,osm_ref,town
+1,Bibliotheek Den Haag,,,,,,,,,,
+2,Kompaan Brouwerij & Bar,,,,,,,,,,
+3,Centrum Den Haag,,,,,,,,,,
+4,Page Not Found,,,,,,,,,,
+5,Museum Beelden aan Zee,Museum Beelden aan Zee,"Harteveltstraat 1, 's-Gravenhage",52.110588,4.277552,,m,museum,by venue name,node/250127546,'s-Gravenhage
+6,Scheveningen Bad,,,,,,,,,,
+7,"Pax Christikerk, Vlamenburg 2, Den Haag",Pax Christikerk,"Het Kleine Loo, Den Haag",52.091646,4.358771,,m,place of worship,by venue name,,
+8,"Regentesseplein, Prins Hendrikplein, Piet Heinstraat, Weimarstraat",Regentesseplein,", Den Haag",52.076739,4.282614,,,,by venue name,,
+9,Amare,Amare,"Spuiplein 150, 's-Gravenhage",52.07742,4.318371,,m,arts centre,by venue name,way/984053577,'s-Gravenhage
+10,Waalse Kerk,Waalse Kerk,"Sint Agathaplein 1, Delft",52.012265,4.354792,,m,place of worship,by venue name,,
+11,Lutherse Kerk Den Haag,Lutherse Kerk,"Noordeinde 4, Delft",52.0156,4.353403,,m,place of worship,"by venue name, part of the name",,
+12,PAARD,Paard,"Prinsegracht 12, 's-Gravenhage",52.074726,4.307657,,m,nightclub,by venue name,node/2719998650,'s-Gravenhage
+13,Musicon,Muziekcafé Musicon,"Soestdijksekade 345, 's-Gravenhage",52.062297,4.272864,,s,cafe,"by venue name, part of the name",node/3746428461,'s-Gravenhage
+14,Club Westwood,Club Westwood,"Laan van Poot 7, 's-Gravenhage",52.087688,4.268115,,m,nightclub,by venue name,node/2731170413,'s-Gravenhage
+15,Theater in de steeg,Theater in de Steeg,"Westeinde, Den Haag",52.075834,4.301572,,m,theatre,by venue name,,
+16,Theaters Diligentia en PePijn,,,,,,,,,,
+17,Podium aan Zee,,,,,,,,,,
+18,Stadstheater Zoetermeer,Stadstheater Zoetermeer,"Theaterplein 10, Zoetermeer",52.062326,4.49374,,m,theatre,by venue name,node/5774595882,Zoetermeer
+19,Theater Ludens,,,,,,,,,,
+20,De Regentes,De Regentes,"Beeklaan, Den Haag",52.078274,4.277251,,,,by venue name,,
+21,Hoender en Hop,Hoender en Hop,"Grote Markt 25, 's-Gravenhage",52.075787,4.309317,,s,pub,by venue name,node/5272710785,'s-Gravenhage
+22,Grote Markt,Grote Markt,"Q-park Grote Marktstraat, Den Haag",52.075481,4.30912,,,,by venue name,node/2754814031,
+23,Het Veur theater,Het Veur Theater,"Damlaan 44, Leidschendam",52.082455,4.39547,,m,theatre,by venue name,node/2711566193,Leidschendam
+24,The Grey Space in the Middle,The Grey Space in the Middle,"Paviljoensgracht 20, 's-Gravenhage",52.074524,4.312226,,m,events venue,by venue name,way/266451606,'s-Gravenhage
+25,Laaktheater,Laaktheater,"Ferrandweg 4t, 's-Gravenhage",52.056578,4.312935,,m,theatre,by venue name,way/340173968,'s-Gravenhage
+26,Korzo Studio,,,,,,,,,,
+27,"Theater De Kunsthut, Zaanstraat 80b, Den Haag",Theaterhuis,"Zaanstraat 80b, 's-Gravenhage",52.075245,4.327389,,m,theatre,by the street address in the listing,,
+28,Filmhuis Den Haag,Filmhuis Den Haag,"Spui 191, 's-Gravenhage",52.076191,4.317183,,m,cinema,by venue name,node/2727681828,'s-Gravenhage
+29,"Atelier Ferron, Hoge Zand 3, Den Haag","Atelier Ferron, Hoge Zand 3, Den Haag","Hoge Zand 3, 's-Gravenhage",52.073489,4.307889,,s,house,by the street address in the listing,,
+30,Kasteel Duivenvoorde,,,,,,,,,,
+31,Flora Filmtheater,Flora Filmtheater,"De Constant Rebecquestraat 55, 's-Gravenhage",52.077252,4.289827,,m,cinema,by venue name,node/5266195993,'s-Gravenhage
+32,Zeeheldentheater,Zeeheldentheater,"Trompstraat 342, Den Haag",52.085262,4.297718,,m,theatre,by venue name,node/5571440174,
+33,De Haagse Toren,,,,,,,,,,
+34,Korzo theater,Korzo Theater,"Prinsestraat, Den Haag",52.078579,4.305618,,m,theatre,by venue name,way/138613645,
+35,Museum Sophiahof - van Indië tot nu,,,,,,,,,,
+36,Galerie Maurits van de Laar,Galerie Maurits van de Laar,"Herderstraat, Den Haag",52.074311,4.310385,,m,arts centre,by venue name,node/3210825483,
+37,Atrium Den Haag,,,,,,,,,,
+38,Das Leben am Haverkamp,,,,,,,,,,
+39,Lange Voorhout,Lange Voorhout,", Den Haag",52.08251,4.31312,,,,by venue name,,
+40,De Ooievaart,De Ooievaart rondvaarten,"Bierkade 18b, 's-Gravenhage",52.074918,4.318914,,m,attraction,"by venue name, part of the name",,
+41,Pulchri Studio,Pulchri Studio,"Lange Voorhout 15, 's-Gravenhage",52.081947,4.311853,,m,arts centre,by venue name,,
+42,World Forum The Hague,World Forum,"Churchillplein 10, 's-Gravenhage",52.092618,4.282846,5000,l,conference centre,"by venue name, part of the name",,
+43,Uitzichtpunt Binnenhof,Uitzichtpunt Binnenhof,"Buitenhof, Den Haag",52.079282,4.311275,,,,by venue name,,
+44,Boulevard Scheveningen,,,,,,,,,,
+45,Louwman Museum,Louwman Museum,"Leidsestraatweg 65, 's-Gravenhage",52.099942,4.350371,,m,museum,by venue name,node/6577703956,'s-Gravenhage
+46,Crazy Piano's,Crazy Pianos,"Strandweg 21 29, 's-Gravenhage",52.113507,4.281168,,s,restaurant,by venue name,,
+47,Billytown,Billytown,"Helena van Doeverenplantsoen 3, 's-Gravenhage",52.072719,4.308668,,s,gallery,by venue name,,
+48,Dudok,Dudok,"Hofweg 1a, 's-Gravenhage",52.078527,4.311726,,s,cafe,by venue name,node/491613253,'s-Gravenhage
+49,ProDemos - Huis voor democratie en rechtsstaat,,,,,,,,,,
+50,SEA LIFE Scheveningen,SEA LIFE Scheveningen,"Strandweg 13, 's-Gravenhage",52.112366,4.279256,,m,aquarium,by venue name,,
+51,AFAS Circustheater,AFAS Circustheater,"Circusplein 50, 's-Gravenhage",52.110769,4.28279,1852,m,theatre,by venue name,way/58578266,'s-Gravenhage
+52,Hotel Des Indes,Hotel des Indes,"Lange Voorhout 56, 's-Gravenhage",52.083796,4.31335,,m,hotel,by venue name,,
+53,"Testforum, stadhuiscomplex Spui",,,,,,,,,,
+54,Kinderboekenmuseum,Kinderboekenmuseum,"Prins Willem-Alexanderhof 5, 's-Gravenhage",52.081769,4.326945,,m,museum,by venue name,node/3801488034,'s-Gravenhage
+55,1646,1646,"Boekhorststraat, Den Haag",52.072789,4.310584,,m,arts centre,by venue name,node/3210825499,
+56,Kunstmuseum Den Haag,Kunstmuseum Den Haag,"Stadhouderslaan 41, 's-Gravenhage",52.089724,4.280729,,m,museum,by venue name,way/615840702,'s-Gravenhage
+57,Royal Delft Museum,,,,,,,,,,
+58,Mauritshuis,Mauritshuis,"Plein 29, 's-Gravenhage",52.080439,4.314463,,m,museum,by venue name,node/2718100253,'s-Gravenhage
+59,De Mesdag Collectie,De Mesdag Collectie,"Laan van Meerdervoort 7f, 's-Gravenhage",52.08597,4.297555,,m,museum,by venue name,way/666107472,'s-Gravenhage
+60,Fotomuseum Den Haag,Fotomuseum Den Haag,"Stadhouderslaan 43, 's-Gravenhage",52.09042,4.279664,,m,museum,by venue name,node/5942639714,'s-Gravenhage
+61,Leonardo Royal Hotel Den Haag Promenade,Leonardo Royal Hotel Den Haag Promenade,"Van Stolkweg 1, 's-Gravenhage",52.096913,4.28721,,m,hotel,by venue name,,
+62,KB nationale bibliotheek,"KB, nationale bibliotheek","Prins Willem-Alexanderhof 5, 's-Gravenhage",52.081531,4.327527,,s,library,by venue name,node/2702849058,'s-Gravenhage
+63,Torenstraat 16,,,,,,,,,,
+64,De Affiche Galerij,,,,,,,,,,
+65,Stroom Den Haag,Stroom Den Haag,"Hogewal, Den Haag",52.083409,4.303853,,m,arts centre,by venue name,node/2754814035,
+66,De Willemsvaart,,,,,,,,,,
+67,CORPUS,Corpus,"Willem Einthovenstraat 1, Oegstgeest",52.170487,4.453483,,m,museum,by venue name,,
+68,West Den Haag,,,,,,,,,,
+69,Museum Panorama Mesdag,Museum Panorama Mesdag,"Zeestraat 65, 's-Gravenhage",52.08471,4.303282,,m,museum,by venue name,node/3997879744,'s-Gravenhage
+70,Informatiecentrum Binnenhof Renovatie,,,,,,,,,,
+71,De Uithof,De Uithof,"Van Berckenrodepad, Den Haag",52.037536,4.240009,,l,sports centre,by venue name,,
+72,Museum Voorlinden,Museum Voorlinden,Wassenaar,52.11929,4.34722,,m,museum,at the venue's own spot in OpenStreetMap (the site serves one venue),node/5245315292,Wassenaar
+73,Rijksmuseum Meermanno,,,,,,,,,,
+74,KM21,KM21,"Stadhouderslaan 43, 's-Gravenhage",52.090548,4.279372,,m,museum,by venue name,node/5942639713,'s-Gravenhage
+75,Tweede Kamer,Tweede Kamer der Staten-Generaal,"Bezuidenhoutseweg 67, 's-Gravenhage",52.082882,4.326417,,,,"by venue name, part of the name",,
+76,Het Dineum,,,,,,,,,,
+77,Plein,Plein,", Den Haag",52.079842,4.31586,,,,by venue name,,
+78,Museon - Omniversum,Museon-Omniversum,"Stadhouderslaan 37, 's-Gravenhage",52.088902,4.280976,,m,museum,by venue name,node/6634268117,'s-Gravenhage
+79,Galerij Prins Willem V,Galerij Prins Willem V,"Buitenhof, Den Haag",52.079393,4.310306,,m,museum,by venue name,node/5916054011,
+80,Escher in Het Paleis,Escher in Het Paleis,"Lange Voorhout 74, 's-Gravenhage",52.083416,4.314255,,m,museum,by venue name,node/5759753285,'s-Gravenhage
+81,Madurodam,Madurodam,"George Maduroplein 1, 's-Gravenhage",52.099537,4.297384,,l,theme park,by venue name,,
+82,Overig Den Haag,,,,,,,,,,
+83,Markt,,,,,,,,,,
+84,Bomenbuurt (Startpunt Bibliotheek Bomenbuurt),Bibliotheek Bomenbuurt,"Fahrenheitstraat 707, 's-Gravenhage",52.079808,4.268417,,s,library,"by venue name, part of the name",node/1294642680,'s-Gravenhage
+85,Paagman,Paagman,"Choorstraat 1, Delft",52.012639,4.356997,,s,books,by venue name,,
+86,Weimarstraat,Weimarstraat,", Den Haag",52.078978,4.287085,,,,by venue name,,
+87,"Keizerstraat, dorpscentrum Scheveningen",Keizerstraat,", Den Haag",52.104019,4.276246,,,,by venue name,,
+88,Het Zeeheldenkwartier,,,,,,,,,,
+89,"De Zelfspot, Scheveningen",De Zelfspot,"Badhuisstraat 198, 's-Gravenhage",52.103836,4.279163,,s,cafe,by venue name,node/2590939639,'s-Gravenhage
+90,Deutsche Bibliothek,Zeeheldenbibliotheek / Deutsche Bibliothek,"Witte de Withstraat, Den Haag",52.080188,4.294685,,s,library,"by venue name, part of the name",,
+91,HaagsPianoHuis,,,,,,,,,,
+92,Bethelkerk,Bethelkerk,"Jurriaan Kokstraat, Den Haag",52.104625,4.276645,,m,place of worship,by venue name,,
+93,Antiquariaat Colette & Co,,,,,,,,,,
+94,Korte Voorhout 5 Den Haag,Korte Voorhout,", Den Haag",52.083504,4.31827,,,,"by venue name, part of the name",,
+95,Het Nationale Theater - Koninklijke Schouwburg,,,,,,,,,,
+96,Theater en Filmhuis Dakota,Theater en Filmhuis Dakota,"Zuidlarenstraat 57, 's-Gravenhage",52.051789,4.269891,,m,theatre,by venue name,node/3512349423,'s-Gravenhage
+97,Kloosterkerk,Kloosterkerk,"Lange Voorhout 2, 's-Gravenhage",52.081964,4.309622,,m,place of worship,by venue name,,
+98,Oud-katholieke schuilkerk van de H.H. Jacobus en Augustinus,,,,,,,,,,
+99,Paleiskerk,Paleiskerk,"Paleisstraat 8, 's-Gravenhage",52.082221,4.307127,,m,place of worship,by venue name,,
+100,Nieuwe Kerk,Nieuwe Kerk,"Markt 80, Delft",52.012288,4.360721,,m,place of worship,by venue name,,
+101,PIP Den Haag,PIP Den Haag,"Binckhorstlaan 36, 's-Gravenhage",52.073611,4.333415,,m,nightclub,by venue name,node/4879494626,'s-Gravenhage
+102,Oostduinlaan 2 Den Haag (Benoordenhout),Oostduinlaan,", Den Haag",52.094105,4.313468,,,,"by venue name, part of the name",,
+103,Kooman's Poppentheater,Kooman's Poppentheater,"Frankenstraat 66, 's-Gravenhage",52.097135,4.275117,,m,theatre,by venue name,node/1604924587,'s-Gravenhage
+104,Westfield Mall of the Netherlands,Westfield Mall of the Netherlands,"Noordsingel, Leidschendam",52.088964,4.384396,,l,mall,by venue name,,
+105,Scheveningen Haven,,,,,,,,,,
+106,Dagje Den Haag,Den Haag,,52.074946,4.26968,,,,"by venue name, part of the name",,
+107,"Elke Dag Vers, Boekhorststraat 128, Den Haag","Elke Dag Vers, Boekhorststraat 128, Den Haag","Boekhorststraat 128, 's-Gravenhage",52.072235,4.311352,,s,house,by the street address in the listing,,
+108,The Social Hub The Hague,The Social Hub,"Hoefkade 9, 's-Gravenhage",52.071333,4.319946,,m,hotel,"by venue name, part of the name",,
+109,Theater Branoul,Theatre Branoul,"Maliestraat 12, 's-Gravenhage",52.08453,4.31385,,m,theatre,by venue name,node/7232543056,'s-Gravenhage
+110,Grote Kerk,Grote Kerk,"Rond de Grote Kerk 8 12, 's-Gravenhage",52.077394,4.307157,,m,place of worship,by venue name,,
+111,Elswhere Tours,,,,,,,,,,
+112,"Rabarber, Studio 33, Bilderdijkstraat 35",,,,,,,,,,
+113,Paagman Mall Of The Netherlands,Mall of The Netherlands,"Heuvelweg, Leidschendam",52.090894,4.382266,,,,by venue name,,
+114,Huygens Museum,,,,,,,,,,
+115,Pathé Buitenhof,Pathé Buitenhof,"Buitenhof 20, 's-Gravenhage",52.078451,4.310982,1279,m,cinema,by venue name,node/2722492381,'s-Gravenhage
+116,Catch by Simonis,Catch by Simonis,"Dr. Lelykade 43, 's-Gravenhage",52.094558,4.264921,,s,restaurant,by venue name,,
+117,Hart Beach,Hart Beach,"Zuidboulevard, Den Haag",52.103583,4.265574,,s,cafe,by venue name,way/382521638,'s-Gravenhage
+118,Kijkduin,,,,,,,,,,
+119,Noorderkerk Den Haag,Noorderkerk,"Schuytstraat 9, 's-Gravenhage",52.083448,4.287077,,m,place of worship,"by venue name, part of the name",,
+120,"De Goede Herder kerk, Stoeplaan 4, Wassenaar","De Goede Herder kerk, Stoeplaan 4, Wassenaar","Stoeplaan 4, Wassenaar",52.118036,4.369161,,s,house,by the street address in the listing,,
+121,Duinzichtkerk,Duinzichtkerk,"Van Hogenhoucklaan, Den Haag",52.100471,4.316583,,m,place of worship,by venue name,,
+122,Het Nationale Theater - Theater aan het Spui,Theater aan het Spui,"Spui 187, 's-Gravenhage",52.076208,4.316765,,m,theatre,"by venue name, part of the name",,
+123,Badal Café,,,,,,,,,,
+124,Encore by Simonis,Encore by Simonis,"Dr. Lelykade 5, 's-Gravenhage",52.095597,4.266429,,s,restaurant,by venue name,,
+125,"Make It Art Worthy, Noordwal 18",Make it Art Worthy - MIAW,"Noordwal 18, 's-Gravenhage",52.079161,4.30185,,s,art,by the street address in the listing,node/3210825490,
+126,Westduinpark,Westduinpark,"Dick Tielrooilpad, Den Haag",52.082085,4.252745,,,,by venue name,,
+127,O'Casey's Irish Pub & Restaurant,,,,,,,,,,
+128,Rijswijkse Schouwburg,Rijswijkse Schouwburg,"Generaal Spoorlaan, Rijswijk",52.046103,4.327133,,,,by venue name,relation/19387231,Rijswijk
+129,Rotterdam · Villa Thalia,Villa Thalia,"Kruiskade, Rotterdam",51.923002,4.476314,,,,by venue name,,
+130,Rotterdam · Prinsekerk,Prinsekerk,"Statensingel, Rotterdam",51.929113,4.465284,,,,by venue name,,
+131,Wassenaar · Boerderij Meyendel,Boerderij Meyendel,"Meijendelseweg 36, Wassenaar",52.128532,4.33348,,,,by venue name,,
+132,Den Haag · Paardcafé,Paard,"Prinsegracht 12, 's-Gravenhage",52.074726,4.307657,,,,"alias of PAARD, set by Claude",,
+133,Leiden · Hooglandse Kerk,Hooglandse Kerk,"Middelweg, Leiden",52.157968,4.494204,,,,by venue name,,
+134,Den Haag · Amare,Amare,"Spuiplein 150, 's-Gravenhage",52.07742,4.318371,,,,by venue name,,
+135,,,,,,,,,,,
+136,Den Haag · Sufi Center,,,,,,,,,,
+137,Den Haag · The Social Hub Restaurant & Bar The Hague,The Social Hub,"Hoefkade 9, 's-Gravenhage",52.071333,4.319946,,,,"by venue name, part of the name",,
+138,Wassenaar · Dorpskerk,Dorpskerk,"Duinrellweg, Wassenaar",52.145324,4.390882,,,,by venue name,,
+139,Den Haag · Houtrust Church,,,,,,,,,,
+140,Rotterdam · Pinkstergemeente Kom en Zie Rotterdam,Kom en Zie,"Boezemweg, Rotterdam",51.925713,4.496574,,,,"by venue name, part of the name",,
+141,Rotterdam · St. Lawrence Church,,,,,,,,,,
+142,Den Haag · Theaterschool Rabarber,Theaterschool Rabarber,"Bilderdijkstraat 35, 's-Gravenhage",52.080256,4.302351,,,,by venue name,node/2730094529,'s-Gravenhage
+143,Den Haag · ROGUE,Rogue,"Buitenhof 19, 's-Gravenhage",52.078498,4.310672,,,,by venue name,,
+144,Den Haag · Grand Café Utopie,,,,,,,,,,
+145,Naaldwijk · Ontmoetingskerk Naaldwijk,Ontmoetingskerk,"Gerberalaan, Naaldwijk",51.989921,4.208765,,,,"by venue name, part of the name",,
+146,Delft · Mondai \| House of AI,,,,,,,,,,
+147,Rotterdam · LantarenVenster,LantarenVenster,"Otto Reuchlinweg 996, Rotterdam",51.904854,4.487022,,,,by venue name,,
+148,Den Haag · Église Réformée Wallonne de La Haye,,,,,,,,,,
+149,WerkTalent Stadion,WerkTalent Stadion,"Haags Kwartier 55, 's-Gravenhage",52.0627222,4.3819389,15000,,,"by the stadium's street address, looked up through Photon; Wikidata gives the same spot",,
+150,Het Nationale Theater - Zaal 3,,,,,,,,,,
+151,De Zwarte Ruiter,Zwarte Ruiter,"Grote Markt 27;27A, Den Haag",52.075885,4.30917,,s,pub,by venue name,node/568040896,'s-Gravenhage
+152,"Helena van Doeverenplantsoen 3, The Hague",,,,,,,,,,
+153,Het Koorenhuis,,,,,,,,,,
+154,September,September,"Grote Markt 26, Den Haag",52.075841,4.309236,,s,pub,by venue name,node/568040895,'s-Gravenhage
+155,Novotel Den Haag City Centre,Novotel Den Haag City Centre,"Hofweg 5, Den Haag",52.07831,4.312072,,m,hotel,by venue name,,
+156,Theater de Veste,Theater de Veste,"Vesteplein 1, Delft",52.008476,4.362795,,m,theatre,by venue name,node/4442368357,Delft
+157,Muzee Scheveningen,Muzee Scheveningen,"Neptunusstraat 90-92, Den Haag",52.108176,4.282734,,m,museum,by venue name,node/4008195479,'s-Gravenhage
+158,De Boterwaag,De Boterwaag,"Grote Markt, Den Haag",52.075609,4.308728,,s,pub,by venue name,,
+159,Starlet Studio,,,,,,,,,,
+160,R.C. Parish Church of our Saviour,,,,,,,,,,
+161,Het Nieuwe Regime,,,,,,,,,,
+162,De Passage,Passage,"Passage, Den Haag",52.078164,4.310812,,,,by venue name,,
+163,Belgisch Park,,,,,,,,,,
+164,Danzig,Danzig,"Lange Houtstraat 9, Den Haag",52.081007,4.315776,,m,nightclub,by venue name,node/2718101446,'s-Gravenhage
+165,Restaurant Lemongrass,Restaurant Lemongrass,"Doctor Lelykade 24, Den Haag",52.100326,4.271018,,s,restaurant,by venue name,,
+166,"Atrium, Helenastraat 8, Den Haag","Atrium, Helenastraat 8, Den Haag","Helenastraat 8, Den Haag",52.086016,4.332884,,s,house,by the street address in the listing,,
+167,Koekamp (Laan van Reagan en Gorbatsjov),,,,,,,,,,
+168,Malieveld,Malieveld,Den Haag,52.085664,4.319737,,,,by venue name,,
+169,Station Den Haag Centraal,Station Den Haag Centraal,"Koningstunnel, Den Haag",52.079959,4.324637,,,,by venue name,,
+170,Paleis Kneuterdijk,Paleis Kneuterdijk,"Heulstraat, Den Haag",52.081376,4.308439,,,,by venue name,,
+171,Zèta,,,,,,,,,,
+172,Loosduinen,,,,,,,,,,
+173,Grote Zaal,,,,,,,,,,
+174,Inter-City,INTER-CITY,"Lekstraat 160, Den Haag",52.075011,4.332353,,,,by venue name,node/2725739682,'s-Gravenhage
+175,Zandvliet Lyceum,,,,,,,,,,
+176,Christus Triumfatorkerk,Christus Triumfatorkerk,"Juliana van Stolberglaan 154, Den Haag",52.084324,4.338666,,m,place of worship,by venue name,,
+177,Grand Hotel Amrâth Kurhaus,,,,,,,,,,
+178,Davidsbundler Music Academy,,,,,,,,,,
+179,Oude Kerk Scheveningen,Oude Kerk,"Keizerstraat 8, Den Haag",52.106769,4.273183,,m,place of worship,"by venue name, part of the name",,
+180,Barthkapel,Barthkapel,"Brouwersgracht 2K, Den Haag",52.073925,4.306453,,m,arts centre,by venue name,way/141972648,'s-Gravenhage
+181,Grote Marktstraat,Grote Marktstraat,"Grote Marktstraat, Den Haag",52.076584,4.312049,,,,by venue name,,
+182,Winkelcentrum Leyweg,,,,,,,,,,
+183,Paschaliskerk,,,,,,,,,,
+184,De Fahrenheit,Tabakspeciaalzaak De Fahrenheit,"Fahrenheitstraat 541, Den Haag",52.077363,4.270796,,,,"by venue name, part of the name",,
+185,Première Parterre,,,,,,,,,,
+186,AWC - American Women's Club,,,,,,,,,,
+187,Buurt-en kerkhuis Bethel,,,,,,,,,,
+188,Heilige Antonius Abtkerk,Heilige Antonius Abtkerk,"Scheveningseweg 233, Den Haag",52.102047,4.279866,,m,place of worship,by venue name,,
+189,Helena van Doeverenplantsoen 3,,,,,,,,,,
+190,LindoBeach,,,,,,,,,,
+191,"Bibliotheek Duinoord, Sweelinckplein 42","Bibliotheek Duinoord, Sweelinckplein 42","Sweelinckplein 42, Den Haag",52.082899,4.282526,,s,house,by the street address in the listing,,
+192,"Eerste en Tweede Kamer (startlocatie: Tweede Kamer, Prinses Irenepad 1)","Eerste en Tweede Kamer (startlocatie: Tweede Kamer, Prinses Irenepad 1)","Prinses Irenepad 1, Den Haag",52.083147,4.325996,,s,house,by the street address in the listing,,
+193,Bibliotheek Mariahoeve (Zwedenburg 147),Bibliotheek Mariahoeve,"Zwedenburg 147, Den Haag",52.091913,4.36165,,s,library,"by venue name, part of the name",node/2710040660,'s-Gravenhage
+194,Zuiderparktheater,,,,,,,,,,
+195,"Sint Albaan Kerk, Rietzangerlaan 2","Sint Albaan Kerk, Rietzangerlaan 2","Rietzangerlaan 2, Den Haag",52.078188,4.251821,,s,house,by the street address in the listing,,
+196,Muziekcafé De Paap,,,,,,,,,,
+197,Bibliotheek Nieuw Waldeck,Bibliotheek Nieuw Waldeck,'s-Gravenhage,52.06358,4.24306,,s,library,at the venue's own spot in OpenStreetMap (the venue named in the event's own text),node/2732552726,'s-Gravenhage
+198,Bibliotheek Ypenburg,Bibliotheek Ypenburg,'s-Gravenhage,52.0416,4.37066,,s,library,at the venue's own spot in OpenStreetMap (the venue named in the event's own text),node/2599778611,'s-Gravenhage
+199,Bibliotheek Pijnacker,Bibliotheek Pijnacker,Pijnacker,52.01595,4.43356,,s,library,at the venue's own spot in OpenStreetMap (the venue named in the event's own text),node/659604456,Pijnacker
+200,Bibliotheek Nootdorp,Bibliotheek Nootdorp,Nootdorp,52.04273,4.39354,,s,library,at the venue's own spot in OpenStreetMap (the venue named in the event's own text),node/7604893246,Nootdorp
+201,X TU Delft,X TU Delft,Delft,51.99525,4.377,,m,arts centre,at the venue's own spot in OpenStreetMap (the venue named in the event's own text),node/6644799308,Delft
+202,Bibliotheek Wassenaar,Bibliotheek Wassenaar,Wassenaar,52.1441,4.39295,,s,library,at the venue's own spot in OpenStreetMap (the venue named in the event's own text),node/1280172767,Wassenaar
+203,Bibliotheek Voorschoten,Bibliotheek Voorschoten,Voorschoten,52.12548,4.44317,,s,library,at the venue's own spot in OpenStreetMap (the venue named in the event's own text),node/2716346002,Voorschoten
+204,Hofwijck,Hofwijck,Voorburg,52.06486,4.36262,,m,museum,at the venue's own spot in OpenStreetMap (the venue named in the event's own text),node/7061533027,Voorburg
+205,Notarishuis,Notarishuis,Voorburg,52.0673,4.36369,,m,museum,at the venue's own spot in OpenStreetMap (the venue named in the event's own text),node/2703373476,Voorburg
+206,De Groene Loper,De Groene Loper,Voorburg,52.079,4.35649,,s,community centre,at the venue's own spot in OpenStreetMap (the venue named in the event's own text),node/2704916990,Voorburg
+207,Wijk- en dienstencentrum De Plint,Wijk- en dienstencentrum De Plint,,52.09852,4.40184,,s,community centre,at the venue's own spot in OpenStreetMap (the venue named in the event's own text),node/8501558712,
+208,Museum Paul Tétar Van Elven,Museum Paul Tétar Van Elven,Delft,52.00952,4.35878,,m,museum,at the venue's own spot in OpenStreetMap (the site serves one venue),node/34050648,Delft
+209,Ludens Theater,Ludens Theater,Voorburg,52.0746,4.36222,,m,theatre,at the venue's own spot in OpenStreetMap (the site serves one venue),node/2377507679,Voorburg
+210,De Delftsche Zwervers,De Delftsche Zwervers,Delft,51.99275,4.36793,,s,community centre,at the venue's own spot in OpenStreetMap (the site serves one venue),node/2596104104,Delft
+211,RADIUS Center for Contemporary Art and Ecology,RADIUS Center for Contemporary Art and Ecology,Delft,52.01691,4.3512,,m,arts centre,at the venue's own spot in OpenStreetMap (the site serves one venue),node/2596731956,Delft
+212,De Schaapskooi,De Schaapskooi,Delft,52.01675,4.37591,,m,events venue,at the venue's own spot in OpenStreetMap (the site serves one venue),node/2596739978,Delft
+213,Natuurschuur,Natuurschuur,Delft,52.01506,4.37675,,s,community centre,at the venue's own spot in OpenStreetMap (the site serves one venue),node/2596740002,Delft
+214,Excelsior,Excelsior,Delft,52.02044,4.36914,,s,community centre,at the venue's own spot in OpenStreetMap (the site serves one venue),node/2596746213,Delft
+215,Bibliotheek Den Hoorn,Bibliotheek Den Hoorn,Den Hoorn,52.00313,4.33114,,s,library,at the venue's own spot in OpenStreetMap (the site serves one venue),node/2597985911,Den Hoorn
+216,De Flits Microtheater,De Flits Microtheater,Delft,52.0126,4.36086,,m,theatre,at the venue's own spot in OpenStreetMap (the site serves one venue),node/2599505740,Delft
+217,Voorhuis,Voorhuis,Delft,52.01466,4.35527,,m,events venue,at the venue's own spot in OpenStreetMap (the site serves one venue),node/2599515007,Delft
+218,"KB, nationale bibliotheek","KB, nationale bibliotheek","Prins Willem-Alexanderhof 5, 's-Gravenhage",52.081531,4.327527,,s,library,"at the spot this venue's other listings already use, which matches its OpenStreetMap spot (the site serves one venue)",,
+219,Marcanto Muziekcentrum,Marcanto Muziekcentrum,'s-Gravenhage,52.06426,4.37202,,m,arts centre,at the venue's own spot in OpenStreetMap (the site serves one venue),node/2703373802,'s-Gravenhage
+220,Benoordenhuis,Benoordenhuis,'s-Gravenhage,52.09181,4.32246,,s,community centre,at the venue's own spot in OpenStreetMap (the site serves one venue),node/2704384893,'s-Gravenhage
+221,Het Veur Theater,Het Veur Theater,"Damlaan 44, Leidschendam",52.082455,4.39547,,m,theatre,"at the spot this venue's other listings already use, which matches its OpenStreetMap spot (the site serves one venue)",,
+222,Museum Rijswijk,Museum Rijswijk,Rijswijk,52.05551,4.33506,,m,museum,at the venue's own spot in OpenStreetMap (the site serves one venue),node/2712923172,Rijswijk
+223,De Tuinkamer van Noord,De Tuinkamer van Noord,,52.09336,4.39223,,s,community centre,at the venue's own spot in OpenStreetMap (the site serves one venue),node/2713013477,
+224,Paard,Paard,"Prinsegracht 12, 's-Gravenhage",52.074726,4.307657,,m,nightclub,"at the spot this venue's other listings already use, which matches its OpenStreetMap spot (the site serves one venue)",,
+225,INTER-CITY,INTER-CITY,"Lekstraat 160, Den Haag",52.075011,4.332353,,s,community centre,"at the spot this venue's other listings already use, which matches its OpenStreetMap spot (the site serves one venue)",,
+226,Wijklokaal Rivierenbuurt Spuikwartier,Wijklokaal Rivierenbuurt Spuikwartier,'s-Gravenhage,52.07543,4.31955,,s,community centre,at the venue's own spot in OpenStreetMap (the site serves one venue),node/2725742921,'s-Gravenhage
+227,Theater De Vaillant,Theater De Vaillant,'s-Gravenhage,52.06884,4.30328,,m,theatre,at the venue's own spot in OpenStreetMap (the site serves one venue),node/2726052443,'s-Gravenhage
+228,Vreedehuis,Vreedehuis,'s-Gravenhage,52.09076,4.29649,,m,arts centre,at the venue's own spot in OpenStreetMap (the site serves one venue),node/2730226590,'s-Gravenhage
+229,Museum Sophiahof,Museum Sophiahof,'s-Gravenhage,52.08688,4.30639,,m,museum,at the venue's own spot in OpenStreetMap (the site serves one venue),node/2730250146,'s-Gravenhage
+230,De Buurvrouw,De Buurvrouw,Rotterdam,51.96142,4.47171,,m,theatre,at the venue's own spot in OpenStreetMap (the site serves one venue),node/2819288619,Rotterdam
+231,De Tuinderij,De Tuinderij,De Lier,51.98159,4.29768,,m,events venue,at the venue's own spot in OpenStreetMap (the site serves one venue),node/3044636779,De Lier
+232,CultuurSchakel,CultuurSchakel,,52.07491,4.30676,,m,arts centre,at the venue's own spot in OpenStreetMap (the site serves one venue),node/3214965710,
+233,Atrium City Hall,Atrium City Hall,,52.07777,4.31711,,m,museum,at the venue's own spot in OpenStreetMap (the site serves one venue),node/3214968827,
+234,Het Buurhuis,Het Buurhuis,'s-Gravenhage,52.07501,4.29407,,s,community centre,at the venue's own spot in OpenStreetMap (the site serves one venue),node/5268696526,'s-Gravenhage
+235,CBG Centrum voor familiegeschiedenis,CBG Centrum voor familiegeschiedenis,'s-Gravenhage,52.08093,4.32601,,s,library,at the venue's own spot in OpenStreetMap (the site serves one venue),node/5331364399,'s-Gravenhage
+236,COC Haaglanden,COC Haaglanden,'s-Gravenhage,52.08367,4.30476,,s,community centre,at the venue's own spot in OpenStreetMap (the site serves one venue),node/5756836349,'s-Gravenhage
+237,Atlantikwall Museum Scheveningen,Atlantikwall Museum Scheveningen,'s-Gravenhage,52.10564,4.2956,,m,museum,at the venue's own spot in OpenStreetMap (the site serves one venue),node/5758688903,'s-Gravenhage
+238,Institut français in Nederland,Institut français in Nederland,'s-Gravenhage,52.0862,4.29815,,m,arts centre,at the venue's own spot in OpenStreetMap (the site serves one venue),node/5768261472,'s-Gravenhage
+239,CKC,CKC,Zoetermeer,52.05737,4.49792,,m,arts centre,at the venue's own spot in OpenStreetMap (the site serves one venue),node/6034637219,Zoetermeer
+240,Op Hodenpijl,Op Hodenpijl,Schipluiden,51.98679,4.32094,,m,arts centre,at the venue's own spot in OpenStreetMap (the site serves one venue),node/6584083598,Schipluiden
+241,OPEN,OPEN,Delft,52.00888,4.36291,,s,community centre,at the venue's own spot in OpenStreetMap (the site serves one venue),node/6928939030,Delft
+242,De Drassige Driehoek,De Drassige Driehoek,,52.02392,4.34618,,s,community centre,at the venue's own spot in OpenStreetMap (the site serves one venue),node/8065404952,
+243,Museum Bredius,Museum Bredius,'s-Gravenhage,52.08125,4.31249,,m,museum,at the venue's own spot in OpenStreetMap (the site serves one venue),node/8695330864,'s-Gravenhage
+244,Westlands Museum,Westlands Museum,Honselersdijk,52.00901,4.24631,,m,museum,at the venue's own spot in OpenStreetMap (the site serves one venue),node/8695355895,Honselersdijk
+245,Sint Jansbrug,Sint Jansbrug,Delft,52.00938,4.35801,,s,community centre,at the venue's own spot in OpenStreetMap (the site serves one venue),node/9508339239,Delft
+246,Parkhuis,Parkhuis,,52.12787,4.44568,,s,community centre,at the venue's own spot in OpenStreetMap (the site serves one venue),node/10934150211,
+247,Buurtkamer Bij Bosshardt,Buurtkamer Bij Bosshardt,Voorburg,52.07822,4.35008,,s,community centre,at the venue's own spot in OpenStreetMap (the site serves one venue),node/12042409071,Voorburg
+248,Weimar's Wijkpaleis,Weimar's Wijkpaleis,'s-Gravenhage,52.07359,4.27737,,s,community centre,at the venue's own spot in OpenStreetMap (the site serves one venue),node/13820009408,'s-Gravenhage
+249,het Ontmoetingsplein,het Ontmoetingsplein,'s-Gravenhage,52.07183,4.26125,,s,community centre,at the venue's own spot in OpenStreetMap (the site serves one venue),node/14259981444,'s-Gravenhage
+250,Theater De Regentes,Theater De Regentes,'s-Gravenhage,52.0777,4.28372,,m,theatre,at the venue's own spot in OpenStreetMap (the site serves one venue),way/142896474,'s-Gravenhage
+251,Korzo Theater,Korzo Theater,"Prinsestraat, Den Haag",52.078579,4.305618,,m,theatre,"at the spot this venue's other listings already use, which matches its OpenStreetMap spot (the site serves one venue)",,
+252,Bondsgebouw,Bondsgebouw,Voorschoten,52.13005,4.45612,,m,events venue,at the venue's own spot in OpenStreetMap (the site serves one venue),node/2716342129,Voorschoten
+253,Buurtfabriek Delft,Buurtfabriek Delft,,51.99288,4.33592,,s,community centre,at the venue's own spot in OpenStreetMap (the site serves one venue),node/13388322611,
+254,Cultuurlab,Cultuurlab,Delft,52.00878,4.36112,,m,arts centre,at the venue's own spot in OpenStreetMap (the site serves one venue),node/5322520602,Delft
+255,Museon-Omniversum,Museon-Omniversum,"Stadhouderslaan 37, 's-Gravenhage",52.088902,4.280976,,m,museum,"at the spot this venue's other listings already use, which matches its OpenStreetMap spot (the site serves one venue)",,
+256,Theaterschool Rabarber,Theaterschool Rabarber,"Bilderdijkstraat 35, 's-Gravenhage",52.080256,4.302351,,m,theatre,"at the spot this venue's other listings already use, which matches its OpenStreetMap spot (the site serves one venue)",,
+257,Beeld en Geluid Den Haag,Beeld en Geluid Den Haag,,52.08594,4.30161,,m,museum,at the venue's own spot in OpenStreetMap,node/27406162,'s-Gravenhage
+258,Museum Het Tramstation,Museum Het Tramstation,,51.9759,4.31852,,m,museum,at the venue's own spot in OpenStreetMap,node/34050645,Schipluiden
+259,Lumen,Lumen,,52.0047,4.35811,,m,cinema,at the venue's own spot in OpenStreetMap,node/312527178,Delft
+260,Kinepolis Zoetermeer,Kinepolis Zoetermeer,,52.06235,4.49475,,m,cinema,at the venue's own spot in OpenStreetMap,node/509690741,Zoetermeer
+261,Pathé,Pathé,,52.0085,4.36331,,m,cinema,at the venue's own spot in OpenStreetMap,node/542544476,Delft
+262,Lorre,Lorre,,52.01109,4.35445,,m,nightclub,at the venue's own spot in OpenStreetMap,node/549099457,
+263,Tabaks Historisch Museum Delft,Tabaks Historisch Museum Delft,,52.01162,4.34829,,m,museum,at the venue's own spot in OpenStreetMap,node/558508909,Delft
+264,DOK Centrum,DOK Centrum,,52.00894,4.36304,,s,library,at the venue's own spot in OpenStreetMap,node/565751833,Delft
+265,Pathé Spuimarkt,Pathé Spuimarkt,,52.0772,4.31539,,m,cinema,at the venue's own spot in OpenStreetMap,node/568098203,'s-Gravenhage
+266,"Bibliotheek Delfgauw, Jeugdpunt Triangel","Bibliotheek Delfgauw, Jeugdpunt Triangel",,52.0041,4.39449,,s,library,at the venue's own spot in OpenStreetMap,node/623607743,Delfgauw
+267,Bibliotheek Wateringen,Bibliotheek Wateringen,,52.02241,4.27275,,s,library,at the venue's own spot in OpenStreetMap,node/955105740,Wateringen
+268,Bibliotheek Transvaalkwartier,Bibliotheek Transvaalkwartier,,52.0671,4.29668,,s,library,at the venue's own spot in OpenStreetMap,node/1530751874,'s-Gravenhage
+269,Openbare Bibliotheek Meerburg,Openbare Bibliotheek Meerburg,,52.14279,4.5226,,s,library,at the venue's own spot in OpenStreetMap,node/1614422938,Zoeterwoude
+270,Bibliotheek Bleiswijk,Bibliotheek Bleiswijk,,52.0062,4.53504,,s,library,at the venue's own spot in OpenStreetMap,node/1641163307,Bleiswijk
+271,OVMB,OVMB,,52.00912,4.52988,,m,museum,at the venue's own spot in OpenStreetMap,node/1641166478,Bleiswijk
+272,YMCA,YMCA,,52.10574,4.27431,,s,community centre,at the venue's own spot in OpenStreetMap,node/1670123982,'s-Gravenhage
+273,Bibliotheek Schiebroek,Bibliotheek Schiebroek,,51.96002,4.47169,,s,library,at the venue's own spot in OpenStreetMap,node/1685845369,Rotterdam
+274,Internationaal Esperanto-Instituut,Internationaal Esperanto-Instituut,,52.09395,4.30516,,s,library,at the venue's own spot in OpenStreetMap,node/1693094829,'s-Gravenhage
+275,Bibliotheek Segbroek,Bibliotheek Segbroek,,52.07239,4.27483,,s,library,at the venue's own spot in OpenStreetMap,node/1894859418,'s-Gravenhage
+276,Literatuurmuseum,Literatuurmuseum,,52.08173,4.32732,,m,museum,at the venue's own spot in OpenStreetMap,node/1901747140,'s-Gravenhage
+277,Bibliotheek Ommoord,Bibliotheek Ommoord,,51.9612,4.54309,,s,library,at the venue's own spot in OpenStreetMap,node/1913025158,Rotterdam
+278,Pathé (Den Haag),Pathé,,52.11251,4.28354,,m,cinema,at the venue's own spot in OpenStreetMap,node/2570489996,'s-Gravenhage
+279,De Mallemok,De Mallemok,,52.09295,4.26689,,s,community centre,at the venue's own spot in OpenStreetMap,node/2590942203,'s-Gravenhage
+280,Vidaa,Vidaa,,51.97452,4.52789,,m,events venue,at the venue's own spot in OpenStreetMap,node/2593037766,Bergschenhoek
+281,"Bibliotheek Bergschenhoek, Jeugdpunt Driesprong","Bibliotheek Bergschenhoek, Jeugdpunt Driesprong",,51.99358,4.50507,,s,library,at the venue's own spot in OpenStreetMap,node/2593046664,Bergschenhoek
+282,DOK Voorhof,DOK Voorhof,,51.99635,4.3476,,s,library,at the venue's own spot in OpenStreetMap,node/2595410013,Delft
+283,Science Centre Delft,Science Centre Delft,,51.99761,4.37856,,m,museum,at the venue's own spot in OpenStreetMap,node/2596097889,Delft
+284,Studievereniging Equinox,Studievereniging Equinox,,52.00202,4.36779,,s,community centre,at the venue's own spot in OpenStreetMap,node/2596100480,Delft
+285,Hal015,Hal015,,51.99495,4.36721,,m,theatre,at the venue's own spot in OpenStreetMap,node/2596101208,Delft
+286,De Watertoren,De Watertoren,,52.01677,4.3511,,m,events venue,at the venue's own spot in OpenStreetMap,node/2596734731,Delft
+287,Wijkcentrum De Wending,Wijkcentrum De Wending,,52.0054,4.35329,,s,community centre,at the venue's own spot in OpenStreetMap,node/2597989852,Delft
+288,DWH,DWH,,52.00704,4.36102,,s,community centre,at the venue's own spot in OpenStreetMap,node/2599509301,Delft
+289,Delftsch Studenten Corps,Delftsch Studenten Corps,,52.01086,4.35466,,s,community centre,at the venue's own spot in OpenStreetMap,node/2599510885,Delft
+290,Rietveld Theater,Rietveld Theater,,52.01355,4.36072,,m,theatre,at the venue's own spot in OpenStreetMap,node/2599513176,Delft
+291,Virgiel,Virgiel,,52.0078,4.35849,,s,community centre,at the venue's own spot in OpenStreetMap,node/2599513703,Delft
+292,De Improvisatie Studio,De Improvisatie Studio,,52.04061,4.50199,,m,theatre,at the venue's own spot in OpenStreetMap,node/2602902845,Zoetermeer
+293,Wijkbibliotheek Rokkeveen,Wijkbibliotheek Rokkeveen,,52.04244,4.47716,,s,library,at the venue's own spot in OpenStreetMap,node/2602917820,Zoetermeer
+294,Wijkbibliotheek Oosterheem,Wijkbibliotheek Oosterheem,,52.06071,4.54135,,s,library,at the venue's own spot in OpenStreetMap,node/2605237578,Zoetermeer
+295,Buurthuis 't Span,Buurthuis 't Span,,52.07484,4.52031,,s,community centre,at the venue's own spot in OpenStreetMap,node/2605303919,Zoetermeer
+296,Nationaal Videogame Museum,Nationaal Videogame Museum,,52.06292,4.49134,,m,museum,at the venue's own spot in OpenStreetMap,node/2607511039,Zoetermeer
+297,Latenstaan,Latenstaan,,52.052,4.49743,,s,community centre,at the venue's own spot in OpenStreetMap,node/2607520593,Zoetermeer
+298,Bibliotheek Leidschenveen,Bibliotheek Leidschenveen,,52.06552,4.40229,,s,library,at the venue's own spot in OpenStreetMap,node/2608636925,'s-Gravenhage
+299,Bibliotheek Monster,Bibliotheek Monster,,52.02506,4.17455,,s,library,at the venue's own spot in OpenStreetMap,node/2612380443,Monster
+300,Wijkcentrum De Parel,Wijkcentrum De Parel,,52.01259,4.33825,,s,community centre,at the venue's own spot in OpenStreetMap,node/2660391009,Delft
+301,Partyherberg Het Blesse Paard,Partyherberg Het Blesse Paard,,52.09561,4.47095,,m,events venue,at the venue's own spot in OpenStreetMap,node/2687391255,Leidschendam
+302,Ons Huis,Ons Huis,,52.12056,4.49723,,s,community centre,at the venue's own spot in OpenStreetMap,node/2691935340,Zoeterwoude
+303,Partyrestaurant Hijdra,Partyrestaurant Hijdra,,52.07329,4.39029,,m,events venue,at the venue's own spot in OpenStreetMap,node/2704794378,'s-Gravenhage
+304,Bibliotheek Voorburg,Bibliotheek Voorburg,,52.07619,4.36074,,s,library,at the venue's own spot in OpenStreetMap,node/2704918094,Voorburg
+305,Wijkvereniging Essesteijn,Wijkvereniging Essesteijn,,52.08426,4.36798,,s,community centre,at the venue's own spot in OpenStreetMap,node/2706272797,Voorburg
+306,Bibliotheek Laakkwartier,Bibliotheek Laakkwartier,,52.05964,4.33161,,s,library,at the venue's own spot in OpenStreetMap,node/2708427077,'s-Gravenhage
+307,Bibliotheek Rijswijk,Bibliotheek Rijswijk,,52.04815,4.33006,,s,library,at the venue's own spot in OpenStreetMap,node/2708511192,Rijswijk
+308,Bescherming Bevolking,Bescherming Bevolking,,52.04408,4.30003,,m,museum,at the venue's own spot in OpenStreetMap,node/2708613307,Rijswijk
+309,Bibliotheek Haagse Hout,Bibliotheek Haagse Hout,,52.08748,4.34013,,s,library,at the venue's own spot in OpenStreetMap,node/2709966918,'s-Gravenhage
+310,Bibliotheek Moerwijk,Bibliotheek Moerwijk,,52.04955,4.30694,,s,library,at the venue's own spot in OpenStreetMap,node/2711146520,'s-Gravenhage
+311,Ons Tolhuis,Ons Tolhuis,,52.07776,4.40185,,s,community centre,at the venue's own spot in OpenStreetMap,node/2711410583,Leidschendam
+312,De Vergadergarage,De Vergadergarage,,52.07927,4.39602,,s,community centre,at the venue's own spot in OpenStreetMap,node/2711410613,Leidschendam
+313,De Blauwe Tram,De Blauwe Tram,,52.08876,4.40317,,s,community centre,at the venue's own spot in OpenStreetMap,node/2711566584,Leidschendam
+314,Wijkgebouw De Boot,Wijkgebouw De Boot,,52.08158,4.38497,,s,community centre,at the venue's own spot in OpenStreetMap,node/2711668264,Voorburg
+315,Let’s Cook Together - Kookstudio,Let’s Cook Together - Kookstudio,,52.04289,4.33994,,m,events venue,at the venue's own spot in OpenStreetMap,node/2713006431,Rijswijk
+316,Bibliotheek Leidschendam,Bibliotheek Leidschendam,,52.09398,4.39249,,s,library,at the venue's own spot in OpenStreetMap,node/2713014155,Leidschendam
+317,Buvelio,Buvelio,,52.04883,4.3341,,s,community centre,at the venue's own spot in OpenStreetMap,node/2713076089,Rijswijk
+318,Kerkehout,Kerkehout,,52.10937,4.37318,,s,community centre,at the venue's own spot in OpenStreetMap,node/2713242421,Wassenaar
+319,Activiteitencentrum Dunea,Activiteitencentrum Dunea,,52.12866,4.33309,,m,events venue,at the venue's own spot in OpenStreetMap,node/2713362758,Wassenaar
+320,De Besturing,De Besturing,,52.06601,4.34529,,m,arts centre,at the venue's own spot in OpenStreetMap,node/2714667494,'s-Gravenhage
+321,Bar 't Ruime Sop,Bar 't Ruime Sop,,52.14341,4.40367,,m,events venue,at the venue's own spot in OpenStreetMap,node/2716026795,Wassenaar
+322,Alettahof,Alettahof,,52.14182,4.45927,,s,community centre,at the venue's own spot in OpenStreetMap,node/2716272156,Voorschoten
+323,Oud Woelwijck creativiteitscentrum,Oud Woelwijck creativiteitscentrum,,52.11933,4.44288,,m,arts centre,at the venue's own spot in OpenStreetMap,node/2717654614,Voorschoten
+324,De Boschbloem,De Boschbloem,,52.12231,4.43724,,s,community centre,at the venue's own spot in OpenStreetMap,node/2717658820,Voorschoten
+325,Club Gewoon,Club Gewoon,,52.08017,4.31702,,m,nightclub,at the venue's own spot in OpenStreetMap,node/2718101034,'s-Gravenhage
+326,Centrale Bibliotheek,Centrale Bibliotheek,,52.07754,4.31601,,s,library,at the venue's own spot in OpenStreetMap,node/2718101139,'s-Gravenhage
+327,Haags Historisch Museum,Haags Historisch Museum,,52.08123,4.31396,,m,museum,at the venue's own spot in OpenStreetMap,node/2718101202,'s-Gravenhage
+328,Concordia CC,Concordia CC,,52.0732,4.30747,,m,arts centre,at the venue's own spot in OpenStreetMap,node/2720008829,'s-Gravenhage
+329,Rijksmuseum de Gevangenpoort,Rijksmuseum de Gevangenpoort,,52.0796,4.31028,,m,museum,at the venue's own spot in OpenStreetMap,node/2722494793,'s-Gravenhage
+330,Onze Ambassade,Onze Ambassade,,52.08252,4.31501,,m,events venue,at the venue's own spot in OpenStreetMap,node/2723982208,'s-Gravenhage
+331,Nora Bogers,Nora Bogers,,52.08443,4.31241,,m,arts centre,at the venue's own spot in OpenStreetMap,node/2723982972,'s-Gravenhage
+332,Chinees Cultureel Centrum,Chinees Cultureel Centrum,,52.07601,4.31852,,s,community centre,at the venue's own spot in OpenStreetMap,node/2725740961,'s-Gravenhage
+333,Bibliotheek Schilderswijk,Bibliotheek Schilderswijk,,52.06891,4.31412,,s,library,at the venue's own spot in OpenStreetMap,node/2725941702,'s-Gravenhage
+334,Bibliotheek Wateringse Veld,Bibliotheek Wateringse Veld,,52.0312,4.28716,,s,library,at the venue's own spot in OpenStreetMap,node/2725970657,'s-Gravenhage
+335,Opera Zalencentrum,Opera Zalencentrum,,52.05849,4.30617,,m,events venue,at the venue's own spot in OpenStreetMap,node/2726064122,'s-Gravenhage
+336,AB4,AB4,,52.06406,4.30635,,m,arts centre,at the venue's own spot in OpenStreetMap,node/2726068402,'s-Gravenhage
+337,Buurt- en Kerkhuis De Paardenberg,Buurt- en Kerkhuis De Paardenberg,,52.06457,4.29301,,s,community centre,at the venue's own spot in OpenStreetMap,node/2727308775,'s-Gravenhage
+338,Bibliotheek Poeldijk,Bibliotheek Poeldijk,,52.02471,4.21589,,s,library,at the venue's own spot in OpenStreetMap,node/2727848940,Poeldijk
+339,Zaal 3,Zaal 3,,52.07661,4.29126,,m,theatre,at the venue's own spot in OpenStreetMap,node/2729791502,'s-Gravenhage
+340,SoundHouse,SoundHouse,,52.07639,4.29143,,m,arts centre,at the venue's own spot in OpenStreetMap,node/2729791504,'s-Gravenhage
+341,Damesleesmuseum,Damesleesmuseum,,52.09021,4.305,,s,library,at the venue's own spot in OpenStreetMap,node/2730213171,'s-Gravenhage
+342,Vrijmetselarij Museum,Vrijmetselarij Museum,,52.08716,4.30099,,m,museum,at the venue's own spot in OpenStreetMap,node/2730213542,'s-Gravenhage
+343,Het Klokhuis,Het Klokhuis,,52.09185,4.30124,,s,community centre,at the venue's own spot in OpenStreetMap,node/2730230001,'s-Gravenhage
+344,BorderKitchen,BorderKitchen,,52.08823,4.30925,,m,theatre,at the venue's own spot in OpenStreetMap,node/2730250192,'s-Gravenhage
+345,Swedenborg Bibliotheek,Swedenborg Bibliotheek,,52.08988,4.30605,,s,library,at the venue's own spot in OpenStreetMap,node/2730251613,'s-Gravenhage
+346,Carrera's Muziekatelier,Carrera's Muziekatelier,,52.07796,4.28537,,m,arts centre,at the venue's own spot in OpenStreetMap,node/2731047211,'s-Gravenhage
+347,Het Trefpunt,Het Trefpunt,,52.09112,4.2598,,s,community centre,at the venue's own spot in OpenStreetMap,node/2731170493,'s-Gravenhage
+348,Zinaaz,Zinaaz,,52.06686,4.25084,,m,events venue,at the venue's own spot in OpenStreetMap,node/2731800532,'s-Gravenhage
+349,Bibliotheek Escamp,Bibliotheek Escamp,,52.045,4.28047,,s,library,at the venue's own spot in OpenStreetMap,node/2732213412,'s-Gravenhage
+350,Huize Groot-Genoeg,Huize Groot-Genoeg,,51.99631,4.31444,,m,events venue,at the venue's own spot in OpenStreetMap,node/2732215512,Schipluiden
+351,Oker,Oker,,51.98568,4.3195,,s,community centre,at the venue's own spot in OpenStreetMap,node/2732288328,Schipluiden
+352,Bibliotheek Bouwlust,Bibliotheek Bouwlust,,52.04449,4.25796,,s,library,at the venue's own spot in OpenStreetMap,node/2733657891,'s-Gravenhage
+353,Haags Popcentrum,Haags Popcentrum,,52.05386,4.24236,,m,arts centre,at the venue's own spot in OpenStreetMap,node/2733908662,'s-Gravenhage
+354,Bibliotheek Loosduinen,Bibliotheek Loosduinen,,52.05345,4.23534,,s,library,at the venue's own spot in OpenStreetMap,node/2733921562,'s-Gravenhage
+355,De Beeldenkas,De Beeldenkas,,51.96086,4.3089,,m,museum,at the venue's own spot in OpenStreetMap,node/2734069771,Schipluiden
+356,Bibliotheek Kwintsheul,Bibliotheek Kwintsheul,,52.01236,4.25289,,s,library,at the venue's own spot in OpenStreetMap,node/2740018067,Kwintsheul
+357,Bibliotheek Honselersdijk,Bibliotheek Honselersdijk,,52.00836,4.2261,,s,library,at the venue's own spot in OpenStreetMap,node/2740258994,Honselersdijk
+358,Bibliotheek Naaldwijk,Bibliotheek Naaldwijk,,51.99501,4.21057,,s,library,at the venue's own spot in OpenStreetMap,node/2748057284,Naaldwijk
+359,Bibliotheek 's-Gravenzande,Bibliotheek 's-Gravenzande,,52.00163,4.15831,,s,library,at the venue's own spot in OpenStreetMap,node/2750558715,'s-Gravenzande
+360,Bibliotheek Maasdijk,Bibliotheek Maasdijk,,51.95799,4.21604,,s,library,at the venue's own spot in OpenStreetMap,node/2754498018,Maasdijk
+361,Sociëteit Konneksjun,Sociëteit Konneksjun,,51.9613,4.46336,,s,community centre,at the venue's own spot in OpenStreetMap,node/2819189129,Rotterdam
+362,Museum De Timmerwerf,Museum De Timmerwerf,,51.97476,4.24934,,m,museum,at the venue's own spot in OpenStreetMap,node/3028035649,De Lier
+363,Bibliotheek De Lier,Bibliotheek De Lier,,51.97689,4.25223,,s,library,at the venue's own spot in OpenStreetMap,node/3044091571,De Lier
+364,Galerie Sophie,Galerie Sophie,,52.07342,4.31393,,m,arts centre,at the venue's own spot in OpenStreetMap,node/3210825484,
+365,Grafische Werkplaats,Grafische Werkplaats,,52.07456,4.30713,,m,arts centre,at the venue's own spot in OpenStreetMap,node/3210825485,
+366,Liefhertje en De Grote Witte Reus,Liefhertje en De Grote Witte Reus,,52.07093,4.3208,,m,arts centre,at the venue's own spot in OpenStreetMap,node/3210825488,
+367,Ruimtevaart,Ruimtevaart,,52.07376,4.29482,,m,arts centre,at the venue's own spot in OpenStreetMap,node/3210825493,
+368,The nextdoor Window,The nextdoor Window,,52.07311,4.31352,,m,arts centre,at the venue's own spot in OpenStreetMap,node/3210825496,
+369,Vonkel,Vonkel,,52.07607,4.30414,,m,arts centre,at the venue's own spot in OpenStreetMap,node/3210825497,
+370,Bibliotheek Bergschenhoek,Bibliotheek Bergschenhoek,,51.98908,4.50445,,s,library,at the venue's own spot in OpenStreetMap,node/3608855684,Bergschenhoek
+371,El Centro Español La Haya,El Centro Español La Haya,,52.0756,4.30399,,m,arts centre,at the venue's own spot in OpenStreetMap,node/3637941683,
+372,Atelier de Hichte,Atelier de Hichte,,52.00588,4.47411,,m,arts centre,at the venue's own spot in OpenStreetMap,node/3721978728,Berkel en Rodenrijs
+373,Vermeer Centrum,Vermeer Centrum,,52.01238,4.35944,,m,museum,at the venue's own spot in OpenStreetMap,node/4442369124,Delft
+374,De Marnix,De Marnix,,52.14558,4.46696,,s,community centre,at the venue's own spot in OpenStreetMap,node/4450524456,Leiden
+375,Tasty Comedy,Tasty Comedy,,52.11712,4.27941,,m,theatre,at the venue's own spot in OpenStreetMap,node/4523001026,'s-Gravenhage
+376,Rotaryclub Delft Koningsveld,Rotaryclub Delft Koningsveld,,52.00715,4.36672,,s,community centre,at the venue's own spot in OpenStreetMap,node/4773342730,Delft
+377,De Dorpshoeve Schipluiden,De Dorpshoeve Schipluiden,,51.97646,4.31659,,s,community centre,at the venue's own spot in OpenStreetMap,node/4811351826,Schipluiden
+378,Diamant Theater,Diamant Theater,,52.09459,4.35693,,m,theatre,at the venue's own spot in OpenStreetMap,node/4906590318,
+379,Servicepunt Hillegersberg,Servicepunt Hillegersberg,,51.96134,4.49078,,s,library,at the venue's own spot in OpenStreetMap,node/4980274134,Rotterdam
+380,Buurthuis De Landen,Buurthuis De Landen,,52.09581,4.36781,,s,community centre,at the venue's own spot in OpenStreetMap,node/5145740051,'s-Gravenhage
+381,De Bolk,De Bolk,,52.00866,4.35456,,s,community centre,at the venue's own spot in OpenStreetMap,node/5322519635,Delft
+382,Filmtheater Voorschoten,Filmtheater Voorschoten,,52.12874,4.44437,,m,cinema,at the venue's own spot in OpenStreetMap,node/5450878382,Voorschoten
+383,Theater CulturA,Theater CulturA,,52.04267,4.39361,,m,theatre,at the venue's own spot in OpenStreetMap,node/5557439594,Nootdorp
+384,Bibliotheek Zoeterwoude-Dorp,Bibliotheek Zoeterwoude-Dorp,,52.11842,4.49602,,s,library,at the venue's own spot in OpenStreetMap,node/5693493496,Zoeterwoude
+385,Haags Hiphop Centrum,Haags Hiphop Centrum,,52.06535,4.3202,,m,arts centre,at the venue's own spot in OpenStreetMap,node/5783350517,'s-Gravenhage
+386,TU Delft Library,TU Delft Library,,52.00268,4.37524,,s,library,at the venue's own spot in OpenStreetMap,node/5823561924,Delft
+387,By Kirby,By Kirby,,51.98928,4.193,,m,events venue,at the venue's own spot in OpenStreetMap,node/5842383839,
+388,Het Westlants Schaatsmuseum,Het Westlants Schaatsmuseum,,51.9771,4.25994,,m,museum,at the venue's own spot in OpenStreetMap,node/5898797720,
+389,Cultureel centrum t Manneke,Cultureel centrum t Manneke,,51.995,4.45512,,m,events venue,at the venue's own spot in OpenStreetMap,node/6010791359,Berkel en Rodenrijs
+390,De Koninklijke Porceleyne Fles,De Koninklijke Porceleyne Fles,,52.00149,4.36687,,m,museum,at the venue's own spot in OpenStreetMap,node/6381874972,Delft
+391,Design Museum Dedel,Design Museum Dedel,,52.07521,4.30765,,m,museum,at the venue's own spot in OpenStreetMap,node/6459700739,
+392,Kinepolis,Kinepolis,,52.08967,4.38227,,m,cinema,at the venue's own spot in OpenStreetMap,node/6473815291,Leidschendam
+393,Bibliotheek Stompwijk,Bibliotheek Stompwijk,,52.09522,4.46616,,s,library,at the venue's own spot in OpenStreetMap,node/6542860057,Leidschendam
+394,Paradise Club,Paradise Club,,52.07844,4.26778,,m,nightclub,at the venue's own spot in OpenStreetMap,node/6901068579,
+395,Doma Club,Doma Club,,52.0755,4.25802,,m,nightclub,at the venue's own spot in OpenStreetMap,node/6901075399,
+396,Theater Diligentia,Theater Diligentia,,52.08145,4.31017,,m,theatre,at the venue's own spot in OpenStreetMap,node/8695330866,'s-Gravenhage
+397,Huis van het boek,Huis van het boek,,52.08501,4.31573,,m,museum,at the venue's own spot in OpenStreetMap,node/8695339140,'s-Gravenhage
+398,Bibliotheek van het Vredespaleis,Bibliotheek van het Vredespaleis,,52.08621,4.29501,,s,library,at the venue's own spot in OpenStreetMap,node/8739810164,
+399,Museum van Kleef,Museum van Kleef,,52.07327,4.3084,,m,museum,at the venue's own spot in OpenStreetMap,node/8812076953,'s-Gravenhage
+400,Stichting RijswijkBuitengewoon,Stichting RijswijkBuitengewoon,,52.02198,4.33874,,s,community centre,at the venue's own spot in OpenStreetMap,node/8948778728,Rijswijk
+401,Jeugddorp Leiden,Jeugddorp Leiden,,52.1379,4.47728,,s,community centre,at the venue's own spot in OpenStreetMap,node/9451220939,Leiden
+402,Café De Vriendschap,Café De Vriendschap,,52.12948,4.49725,,m,events venue,at the venue's own spot in OpenStreetMap,node/9456195989,Zoeterwoude
+403,Buurtbibliotheek Benoordenhout,Buurtbibliotheek Benoordenhout,,52.09575,4.31652,,s,library,at the venue's own spot in OpenStreetMap,node/9468642146,'s-Gravenhage
+404,GR8,GR8,,52.07485,4.30799,,m,arts centre,at the venue's own spot in OpenStreetMap,node/10702314832,'s-Gravenhage
+405,Kadmium,Kadmium,,52.01158,4.35408,,m,arts centre,at the venue's own spot in OpenStreetMap,node/11377749335,Delft
+406,Bibliotheek Benoordenhout,Bibliotheek Benoordenhout,,52.09652,4.3276,,s,library,at the venue's own spot in OpenStreetMap,node/11395811989,
+407,Prinsentheater,Prinsentheater,,51.98795,4.38373,,m,theatre,at the venue's own spot in OpenStreetMap,node/11513511141,Delft
+408,Event Plaza,Event Plaza,,52.03169,4.33108,,m,events venue,at the venue's own spot in OpenStreetMap,node/11574581012,Rijswijk
+409,Club Laak,Club Laak,,52.06279,4.31688,,m,nightclub,at the venue's own spot in OpenStreetMap,node/11886975465,'s-Gravenhage
+410,Parktheater,Parktheater,,52.05558,4.34934,,m,theatre,at the venue's own spot in OpenStreetMap,node/12289702582,
+411,House of Rat,House of Rat,,52.08535,4.26238,,m,theatre,at the venue's own spot in OpenStreetMap,node/12346023206,'s-Gravenhage
+412,Haags Openbaar Vervoer Museum,Haags Openbaar Vervoer Museum,,52.06223,4.30914,,m,museum,at the venue's own spot in OpenStreetMap,node/12459155567,'s-Gravenhage
+413,Nieuwe Kerk (Den Haag),Nieuwe Kerk,,52.07644,4.31599,,m,theatre,at the venue's own spot in OpenStreetMap,node/12469491050,'s-Gravenhage
+414,Bibliotheek Berkel en Rodenrijs,Bibliotheek Berkel en Rodenrijs,,51.99465,4.47362,,s,library,at the venue's own spot in OpenStreetMap,node/12473802428,Berkel en Rodenrijs
+415,The Hague Street Art,The Hague Street Art,,52.0653,4.32022,,m,arts centre,at the venue's own spot in OpenStreetMap,node/12593364379,'s-Gravenhage
+416,WestlandTheater De Naald,WestlandTheater De Naald,,51.99421,4.20951,,m,theatre,at the venue's own spot in OpenStreetMap,node/13278789807,Naaldwijk
+417,Tekno Collectables,Tekno Collectables,,51.95537,4.23813,,m,museum,at the venue's own spot in OpenStreetMap,node/13728067860,De Lier
+418,Islamitisch Cultureel Centrum Alexander,Islamitisch Cultureel Centrum Alexander,,51.95836,4.5467,,s,community centre,at the venue's own spot in OpenStreetMap,node/13767245885,
+419,De Stu,De Stu,,52.0745,4.27839,,m,events venue,at the venue's own spot in OpenStreetMap,node/13931974160,'s-Gravenhage
+420,Energiekas,Energiekas,,52.07252,4.3083,,m,arts centre,at the venue's own spot in OpenStreetMap,node/14001075902,'s-Gravenhage
+421,'t Web,'t Web,,52.00628,4.53507,,m,theatre,at the venue's own spot in OpenStreetMap,node/14249453605,Bleiswijk
+422,Ontmoet!,Ontmoet!,,51.98904,4.50454,,s,community centre,at the venue's own spot in OpenStreetMap,node/14249454467,Bergschenhoek
+423,CulturA & Zo,CulturA & Zo,,52.04271,4.39371,,s,community centre,at the venue's own spot in OpenStreetMap,node/14249459450,Nootdorp
+424,de Trucker,de Trucker,,52.01802,4.4336,,s,community centre,at the venue's own spot in OpenStreetMap,way/45863753,Pijnacker
+425,"Loosduins Museum ""De Korenschuur""","Loosduins Museum ""De Korenschuur""",,52.05033,4.2362,,m,museum,at the venue's own spot in OpenStreetMap,way/58629252,'s-Gravenhage
+426,De Glazen Zaal,De Glazen Zaal,,52.08448,4.31618,,m,theatre,at the venue's own spot in OpenStreetMap,way/141467890,'s-Gravenhage
+427,Het Nutshuis,Het Nutshuis,,52.0767,4.3069,,m,arts centre,at the venue's own spot in OpenStreetMap,way/141965276,
+428,Toverlantaarnmuseum,Toverlantaarnmuseum,,52.10248,4.27949,,m,museum,at the venue's own spot in OpenStreetMap,way/142883896,'s-Gravenhage
+429,Het Prinsenhof,Het Prinsenhof,,52.01236,4.35476,,m,museum,at the venue's own spot in OpenStreetMap,way/254136113,Delft
+430,Buurthuis Het Oude Laarsje,Buurthuis Het Oude Laarsje,,51.98619,4.42162,,s,community centre,at the venue's own spot in OpenStreetMap,way/257261953,Pijnacker
+431,Wijkcentrum Agora,Wijkcentrum Agora,,52.0619,4.34982,,s,community centre,at the venue's own spot in OpenStreetMap,way/265865118,
+432,Het Spaansche Hof,Het Spaansche Hof,,52.07653,4.30579,,m,events venue,at the venue's own spot in OpenStreetMap,way/266939075,'s-Gravenhage
+433,Locatie Z,Locatie Z,,52.04394,4.28349,,m,arts centre,at the venue's own spot in OpenStreetMap,way/267843316,
+434,Bezuidenhut,Bezuidenhut,,52.08856,4.34063,,s,community centre,at the venue's own spot in OpenStreetMap,way/470761672,
+435,Melarium,Melarium,,51.98043,4.39197,,m,museum,at the venue's own spot in OpenStreetMap,way/551120871,Delft
+436,Pathé Ypenburg,Pathé Ypenburg,,52.05653,4.38682,,m,cinema,at the venue's own spot in OpenStreetMap,way/930686561,
+437,Toverbosch,Toverbosch,,52.08913,4.34597,,s,community centre,at the venue's own spot in OpenStreetMap,way/938613146,'s-Gravenhage
+438,Openlucht theater Zuiderpark,Openlucht theater Zuiderpark,,52.05353,4.28529,,m,theatre,at the venue's own spot in OpenStreetMap,way/1042984613,
+439,Koninklijke Schouwburg,Koninklijke Schouwburg,,52.08188,4.3159,,m,theatre,at the venue's own spot in OpenStreetMap,relation/3576907,'s-Gravenhage
+440,Mock and Munch,Mock and Munch,,52.01155,4.35401,,s,cafe,at the venue's own spot in OpenStreetMap,node/34050650,Delft
+441,AA-zicht,AA-zicht,,52.08933,4.50537,,s,cafe,at the venue's own spot in OpenStreetMap,node/331589990,
+442,De Dommerick,De Dommerick,,51.97424,4.24735,,s,pub,at the venue's own spot in OpenStreetMap,node/393437169,De Lier
+443,Locus Publicus,Locus Publicus,,52.01024,4.3604,,s,pub,at the venue's own spot in OpenStreetMap,node/502988863,Delft
+444,Moodz,Moodz,,52.00855,4.36217,,s,cafe,at the venue's own spot in OpenStreetMap,node/528867831,Delft
+445,Eet- en Proeflokaal De Kurk,Eet- en Proeflokaal De Kurk,,52.01072,4.35928,,s,cafe,at the venue's own spot in OpenStreetMap,node/528867855,Delft
+446,De Klomp,De Klomp,,52.00951,4.35631,,s,pub,at the venue's own spot in OpenStreetMap,node/548597683,
+447,De Wijnhaven,De Wijnhaven,,52.01146,4.35737,,s,cafe,at the venue's own spot in OpenStreetMap,node/548597689,Delft
+448,Sing-A-Long,Sing-A-Long,,52.01283,4.35957,,s,bar,at the venue's own spot in OpenStreetMap,node/549020487,Delft
+449,Kleyweg's Stads Koffyhuis,Kleyweg's Stads Koffyhuis,,52.01083,4.3564,,s,cafe,at the venue's own spot in OpenStreetMap,node/552445532,Delft
+450,i.d-kafee,i.d-kafee,,52.00192,4.36989,,s,pub,at the venue's own spot in OpenStreetMap,node/553454844,
+451,/Pub,/Pub,,51.99881,4.37274,,s,pub,at the venue's own spot in OpenStreetMap,node/553454853,Delft
+452,Pool & Billiards,Pool & Billiards,,51.99639,4.35525,,s,pub,at the venue's own spot in OpenStreetMap,node/558508934,Delft
+453,Belgisch Bier Café Belvédère,Belgisch Bier Café Belvédère,,52.01156,4.36203,,s,cafe,at the venue's own spot in OpenStreetMap,node/558518670,Delft
+454,Restaurant de Zonnehof,Restaurant de Zonnehof,,52.14539,4.38926,,s,cafe,at the venue's own spot in OpenStreetMap,node/560139236,
+455,Bagel Alley,Bagel Alley,,52.1441,4.39318,,s,cafe,at the venue's own spot in OpenStreetMap,node/560139239,Wassenaar
+456,Feer's Tea Room,Feer's Tea Room,,52.00322,4.16075,,s,cafe,at the venue's own spot in OpenStreetMap,node/567902861,'s-Gravenzande
+457,Cafe Zèta,Cafe Zèta,,52.07592,4.30911,,s,pub,at the venue's own spot in OpenStreetMap,node/568040897,'s-Gravenhage
+458,VaVoom Tiki Room,VaVoom Tiki Room,,52.07596,4.30904,,s,bar,at the venue's own spot in OpenStreetMap,node/568040898,'s-Gravenhage
+459,Snookercafé Peperstraat,Snookercafé Peperstraat,,52.01035,4.35795,,s,pub,at the venue's own spot in OpenStreetMap,node/598313437,Delft
+460,Jimz,Jimz,,52.08022,4.31739,,s,pub,at the venue's own spot in OpenStreetMap,node/632856702,'s-Gravenhage
+461,Café-Restaurant Hollandaise,Café-Restaurant Hollandaise,,52.06476,4.25335,,s,cafe,at the venue's own spot in OpenStreetMap,node/665965233,'s-Gravenhage
+462,Koffiehuis De Hooiberg,Koffiehuis De Hooiberg,,51.99561,4.29346,,s,cafe,at the venue's own spot in OpenStreetMap,node/702959669,Schipluiden
+463,Jazzcafé Bebop,Jazzcafé Bebop,,52.01074,4.35954,,s,pub,at the venue's own spot in OpenStreetMap,node/919973731,Delft
+464,O'Casey's,O'Casey's,,52.08236,4.30559,,s,pub,at the venue's own spot in OpenStreetMap,node/922760287,'s-Gravenhage
+465,Uit de Kunst,Uit de Kunst,,52.01207,4.35579,,s,cafe,at the venue's own spot in OpenStreetMap,node/1248982258,Delft
+466,De Paas,De Paas,,52.07351,4.31555,,s,pub,at the venue's own spot in OpenStreetMap,node/1399292219,'s-Gravenhage
+467,Bagels & Beans,Bagels & Beans,,52.08848,4.27663,,s,cafe,at the venue's own spot in OpenStreetMap,node/1436822779,'s-Gravenhage
+468,Barista Cafe,Barista Cafe,,52.08822,4.30981,,s,cafe,at the venue's own spot in OpenStreetMap,node/1451083851,'s-Gravenhage
+469,PSOR Café,PSOR Café,,51.99799,4.37593,,s,pub,at the venue's own spot in OpenStreetMap,node/1491630142,
+470,Altijd Gezelligheid,Altijd Gezelligheid,,52.01551,4.34767,,s,pub,at the venue's own spot in OpenStreetMap,node/1575303050,Delft
+471,Papan,Papan,,52.10147,4.26915,,s,cafe,at the venue's own spot in OpenStreetMap,node/1687137321,'s-Gravenhage
+472,Brasserie Mirell,Brasserie Mirell,,51.99313,4.20713,,s,cafe,at the venue's own spot in OpenStreetMap,node/1722846235,Naaldwijk
+473,'t Pompke,'t Pompke,,52.10596,4.30214,,s,cafe,at the venue's own spot in OpenStreetMap,node/1761090159,'s-Gravenhage
+474,Paviljoen de Zweth,Paviljoen de Zweth,,52.00107,4.27647,,s,cafe,at the venue's own spot in OpenStreetMap,node/1813001150,Kwintsheul
+475,Bij Oma,Bij Oma,,52.0365,4.31606,,s,cafe,at the venue's own spot in OpenStreetMap,node/1845949890,Rijswijk
+476,Cafe Banka,Cafe Banka,,52.09179,4.30449,,s,cafe,at the venue's own spot in OpenStreetMap,node/1892061404,'s-Gravenhage
+477,Coffee-star,Coffee-star,,52.00259,4.37522,,s,cafe,at the venue's own spot in OpenStreetMap,node/2065418308,Delft
+478,Sint Joris en de Draeck,Sint Joris en de Draeck,,52.08,4.28879,,s,pub,at the venue's own spot in OpenStreetMap,node/2334715307,'s-Gravenhage
+479,De Beierd,De Beierd,,52.01143,4.35797,,s,pub,at the venue's own spot in OpenStreetMap,node/2406784938,Delft
+480,Lola Bikes & Coffee,Lola Bikes & Coffee,,52.08255,4.3056,,s,cafe,at the venue's own spot in OpenStreetMap,node/2409954837,'s-Gravenhage
+481,IJsboerderij de Jong,IJsboerderij de Jong,,52.10445,4.51702,,s,cafe,at the venue's own spot in OpenStreetMap,node/2434312569,Zoeterwoude
+482,Café de Guyter,Café de Guyter,,52.01869,4.43441,,s,pub,at the venue's own spot in OpenStreetMap,node/2495607017,Pijnacker
+483,Délifrance,Délifrance,,52.01902,4.43157,,s,cafe,at the venue's own spot in OpenStreetMap,node/2495607019,Pijnacker
+484,Hop&Stork,Hop&Stork,,52.09224,4.27523,,s,cafe,at the venue's own spot in OpenStreetMap,node/2590917098,'s-Gravenhage
+485,Doppio Espresso,Doppio Espresso,,52.09205,4.2751,,s,cafe,at the venue's own spot in OpenStreetMap,node/2590917508,'s-Gravenhage
+486,Norvolk,Norvolk,,52.09493,4.26301,,s,cafe,at the venue's own spot in OpenStreetMap,node/2590920091,'s-Gravenhage
+487,Anne&Max,Anne&Max,,52.09194,4.27544,,s,cafe,at the venue's own spot in OpenStreetMap,node/2590920390,'s-Gravenhage
+488,Chox,Chox,,52.08978,4.27456,,s,cafe,at the venue's own spot in OpenStreetMap,node/2590932164,'s-Gravenhage
+489,Chez Fleur,Chez Fleur,,52.08921,4.2753,,s,cafe,at the venue's own spot in OpenStreetMap,node/2590936171,'s-Gravenhage
+490,Onder de Watertoren,Onder de Watertoren,,52.11782,4.30599,,s,cafe,at the venue's own spot in OpenStreetMap,node/2590940478,'s-Gravenhage
+491,De Sien,De Sien,,52.08888,4.27711,,s,bar,at the venue's own spot in OpenStreetMap,node/2590942222,'s-Gravenhage
+492,Starbucks,Starbucks,,52.09654,4.28646,,s,cafe,at the venue's own spot in OpenStreetMap,node/2590942651,'s-Gravenhage
+493,De Waterkant,De Waterkant,,52.10336,4.29026,,s,cafe,at the venue's own spot in OpenStreetMap,node/2590947844,'s-Gravenhage
+494,Tante Knier,Tante Knier,,52.10578,4.27424,,s,pub,at the venue's own spot in OpenStreetMap,node/2590948012,'s-Gravenhage
+495,Maison Sjokola,Maison Sjokola,,51.99386,4.47736,,s,cafe,at the venue's own spot in OpenStreetMap,node/2592605014,Berkel en Rodenrijs
+496,Bar Cafe 't Vierkantje,Bar Cafe 't Vierkantje,,51.99402,4.47681,,s,pub,at the venue's own spot in OpenStreetMap,node/2592606251,Berkel en Rodenrijs
+497,WIJcafé,WIJcafé,,51.99981,4.35358,,s,cafe,at the venue's own spot in OpenStreetMap,node/2595411136,Delft
+498,Knus,Knus,,52.02089,4.37056,,s,cafe,at the venue's own spot in OpenStreetMap,node/2596740597,Delft
+499,Café De Boog,Café De Boog,,52.0126,4.33686,,s,pub,at the venue's own spot in OpenStreetMap,node/2596751138,Delft
+500,Coffee Company,Coffee Company,,52.011,4.35826,,s,cafe,at the venue's own spot in OpenStreetMap,node/2599505737,Delft
+501,Kobus Kuch,Kobus Kuch,,52.01136,4.36198,,s,cafe,at the venue's own spot in OpenStreetMap,node/2599505772,Delft
+502,Delibar Delft,Delibar Delft,,52.00965,4.35592,,s,cafe,at the venue's own spot in OpenStreetMap,node/2599505869,Delft
+503,Nice Tea Delft,Nice Tea Delft,,52.01115,4.35924,,s,cafe,at the venue's own spot in OpenStreetMap,node/2599507320,Delft
+504,The Good Egg,The Good Egg,,52.01098,4.35777,,s,cafe,at the venue's own spot in OpenStreetMap,node/2599507345,Delft
+505,Moeke,Moeke,,52.01172,4.3624,,s,cafe,at the venue's own spot in OpenStreetMap,node/2599507745,Delft
+506,Koffie & Zo,Koffie & Zo,,52.01041,4.35812,,s,cafe,at the venue's own spot in OpenStreetMap,node/2599508169,Delft
+507,Doerak,Doerak,,52.01298,4.35965,,s,pub,at the venue's own spot in OpenStreetMap,node/2599508185,Delft
+508,Het Klooster,Het Klooster,,52.01294,4.36061,,s,pub,at the venue's own spot in OpenStreetMap,node/2599508758,Delft
+509,De Liefhebber,De Liefhebber,,52.01179,4.3586,,s,pub,at the venue's own spot in OpenStreetMap,node/2599508808,Delft
+510,Bij Best lunchroom,Bij Best lunchroom,,52.0132,4.35987,,s,cafe,at the venue's own spot in OpenStreetMap,node/2599509332,Delft
+511,Orintea Milktea & Coffee,Orintea Milktea & Coffee,,52.01127,4.35978,,s,cafe,at the venue's own spot in OpenStreetMap,node/2599509853,Delft
+512,Carré33,Carré33,,52.01111,4.36252,,s,cafe,at the venue's own spot in OpenStreetMap,node/2599510055,Delft
+513,Steck,Steck,,52.01066,4.35933,,s,bar,at the venue's own spot in OpenStreetMap,node/2599510080,Delft
+514,Kek,Kek,,52.01257,4.35991,,s,cafe,at the venue's own spot in OpenStreetMap,node/2599510478,Delft
+515,CinCin,CinCin,,52.01184,4.35876,,s,cafe,at the venue's own spot in OpenStreetMap,node/2599510535,Delft
+516,The Three Sisters Pub Delft,The Three Sisters Pub Delft,,52.01072,4.3595,,s,pub,at the venue's own spot in OpenStreetMap,node/2599510648,Delft
+517,Cortado Cafe,Cortado Cafe,,52.01163,4.36175,,s,cafe,at the venue's own spot in OpenStreetMap,node/2599510845,Delft
+518,Broodje Delft,Broodje Delft,,52.01312,4.35794,,s,cafe,at the venue's own spot in OpenStreetMap,node/2599510958,Delft
+519,Delfts Brouwhuis,Delfts Brouwhuis,,52.01235,4.35672,,s,pub,at the venue's own spot in OpenStreetMap,node/2599512339,Delft
+520,De Pelicaan,De Pelicaan,,52.01482,4.35684,,s,pub,at the venue's own spot in OpenStreetMap,node/2599513021,Delft
+521,Grand Café Willem van Oranje,Grand Café Willem van Oranje,,52.01207,4.35938,,s,cafe,at the venue's own spot in OpenStreetMap,node/2599513114,Delft
+522,Affogato,Affogato,,52.0114,4.35928,,s,cafe,at the venue's own spot in OpenStreetMap,node/2599513160,Delft
+523,L’Archiviste,L’Archiviste,,52.01183,4.35801,,s,cafe,at the venue's own spot in OpenStreetMap,node/2599513204,Delft
+524,Bar S,Bar S,,52.01126,4.36211,,s,bar,at the venue's own spot in OpenStreetMap,node/2599513217,Delft
+525,Café Vanouds De twee kruikjes,Café Vanouds De twee kruikjes,,52.01002,4.36123,,s,pub,at the venue's own spot in OpenStreetMap,node/2599513261,Delft
+526,Lot,Lot,,52.01188,4.35817,,s,cafe,at the venue's own spot in OpenStreetMap,node/2599514388,Delft
+527,Bagels & Beans (Delft),Bagels & Beans,,52.01155,4.35965,,s,cafe,at the venue's own spot in OpenStreetMap,node/2599514605,Delft
+528,De Engel,De Engel,,52.01221,4.35977,,s,cafe,at the venue's own spot in OpenStreetMap,node/2599515328,Delft
+529,Huug,Huug,,52.01163,4.35984,,s,cafe,at the venue's own spot in OpenStreetMap,node/2599515416,Delft
+530,Luna,Luna,,52.01165,4.35988,,s,cafe,at the venue's own spot in OpenStreetMap,node/2599515833,Delft
+531,Tet à Tet,Tet à Tet,,52.01086,4.36081,,s,cafe,at the venue's own spot in OpenStreetMap,node/2599515868,Delft
+532,Angie's Juicebar,Angie's Juicebar,,52.01277,4.35736,,s,cafe,at the venue's own spot in OpenStreetMap,node/2599515870,Delft
+533,Café de Volder,Café de Volder,,52.01192,4.35825,,s,cafe,at the venue's own spot in OpenStreetMap,node/2599516035,Delft
+534,Sip Wijncafe,Sip Wijncafe,,52.00816,4.36067,,s,bar,at the venue's own spot in OpenStreetMap,node/2599516714,Delft
+535,The Blue Heart Brew,The Blue Heart Brew,,52.01185,4.36034,,s,cafe,at the venue's own spot in OpenStreetMap,node/2599517212,Delft
+536,Grand Café De Drie Heeren,Grand Café De Drie Heeren,,52.01978,4.43216,,s,cafe,at the venue's own spot in OpenStreetMap,node/2631767039,Pijnacker
+537,Lunchcafé De Kombuis,Lunchcafé De Kombuis,,52.0387,4.38073,,s,cafe,at the venue's own spot in OpenStreetMap,node/2635885899,Nootdorp
+538,"Schenkerij ""de Boomgaard""","Schenkerij ""de Boomgaard""",,52.07306,4.54173,,s,cafe,at the venue's own spot in OpenStreetMap,node/2688873838,Benthuizen
+539,Douwe Egberts,Douwe Egberts,,52.08207,4.32538,,s,cafe,at the venue's own spot in OpenStreetMap,node/2702797378,'s-Gravenhage
+540,STACH,STACH,,52.07755,4.3368,,s,cafe,at the venue's own spot in OpenStreetMap,node/2702872168,'s-Gravenhage
+541,CUP,CUP,,52.07423,4.34801,,s,cafe,at the venue's own spot in OpenStreetMap,node/2703305172,Voorburg
+542,Lunchgelegenheid Aan de Tafel,Lunchgelegenheid Aan de Tafel,,52.06887,4.36619,,s,cafe,at the venue's own spot in OpenStreetMap,node/2703377477,Voorburg
+543,Coffee Works,Coffee Works,,52.0683,4.36443,,s,cafe,at the venue's own spot in OpenStreetMap,node/2703385855,Voorburg
+544,Starbucks (Den Haag),Starbucks,,52.0811,4.32332,,s,cafe,at the venue's own spot in OpenStreetMap,node/2704254548,'s-Gravenhage
+545,Anne&Max (Den Haag),Anne&Max,,52.09279,4.32522,,s,cafe,at the venue's own spot in OpenStreetMap,node/2704385099,'s-Gravenhage
+546,Le Petit Quartier,Le Petit Quartier,,52.09339,4.32408,,s,cafe,at the venue's own spot in OpenStreetMap,node/2704386733,'s-Gravenhage
+547,Op de Weis,Op de Weis,,52.08968,4.31922,,s,cafe,at the venue's own spot in OpenStreetMap,node/2704455993,'s-Gravenhage
+548,Wakuli,Wakuli,,52.08533,4.33477,,s,cafe,at the venue's own spot in OpenStreetMap,node/2704589823,'s-Gravenhage
+549,Lunchroom Engelhard,Lunchroom Engelhard,,52.08556,4.3353,,s,cafe,at the venue's own spot in OpenStreetMap,node/2704592062,'s-Gravenhage
+550,Hoeve Essesteijn,Hoeve Essesteijn,,52.07994,4.37589,,s,cafe,at the venue's own spot in OpenStreetMap,node/2704843729,Voorburg
+551,Pool & Billiards (Rijswijk),Pool & Billiards,,52.05681,4.33737,,s,pub,at the venue's own spot in OpenStreetMap,node/2707599327,Rijswijk
+552,The Boss,The Boss,,52.06171,4.33343,,s,bar,at the venue's own spot in OpenStreetMap,node/2707855592,'s-Gravenhage
+553,De Bakery,De Bakery,,52.1047,4.32456,,s,cafe,at the venue's own spot in OpenStreetMap,node/2709824588,'s-Gravenhage
+554,IJgenweis - Theeschenkerij Clingendael,IJgenweis - Theeschenkerij Clingendael,,52.10112,4.33381,,s,cafe,at the venue's own spot in OpenStreetMap,node/2709829474,Wassenaar
+555,Bar Club 188,Bar Club 188,,52.08346,4.3406,,s,bar,at the venue's own spot in OpenStreetMap,node/2709966655,'s-Gravenhage
+556,Broodje van Dootje,Broodje van Dootje,,52.08749,4.33958,,s,cafe,at the venue's own spot in OpenStreetMap,node/2709971132,'s-Gravenhage
+557,Bar Haagsche Hout,Bar Haagsche Hout,,52.08552,4.34627,,s,pub,at the venue's own spot in OpenStreetMap,node/2709980951,'s-Gravenhage
+558,Koffiehuis De Koning,Koffiehuis De Koning,,52.10089,4.36274,,s,cafe,at the venue's own spot in OpenStreetMap,node/2710058450,'s-Gravenhage
+559,Fratelli's bar - wine & music,Fratelli's bar - wine & music,,52.08015,4.39745,,s,bar,at the venue's own spot in OpenStreetMap,node/2711565052,Leidschendam
+560,Bar Balou,Bar Balou,,52.08063,4.39667,,s,pub,at the venue's own spot in OpenStreetMap,node/2711565750,Leidschendam
+561,Lupi Coffee,Lupi Coffee,,52.08258,4.39521,,s,cafe,at the venue's own spot in OpenStreetMap,node/2711566616,Leidschendam
+562,Cafetaria 't Sluisje,Cafetaria 't Sluisje,,52.08263,4.3947,,s,cafe,at the venue's own spot in OpenStreetMap,node/2711567512,Leidschendam
+563,Dwarsligger,Dwarsligger,,52.08803,4.38296,,s,cafe,at the venue's own spot in OpenStreetMap,node/2711668151,Leidschendam
+564,Lili's,Lili's,,52.05486,4.33521,,s,cafe,at the venue's own spot in OpenStreetMap,node/2712922677,Rijswijk
+565,Coffee Star,Coffee Star,,52.09817,4.41426,,s,cafe,at the venue's own spot in OpenStreetMap,node/2713151659,Leidschendam
+566,Boulangerie Michel,Boulangerie Michel,,52.0421,4.33504,,s,cafe,at the venue's own spot in OpenStreetMap,node/2713193120,Rijswijk
+567,"Bally's Bar, Grill & Bowling","Bally's Bar, Grill & Bowling",,52.03722,4.33052,,s,bar,at the venue's own spot in OpenStreetMap,node/2713193518,Rijswijk
+568,Theehuis Jansland,Theehuis Jansland,,52.11924,4.42948,,s,cafe,at the venue's own spot in OpenStreetMap,node/2713201462,Voorschoten
+569,Perron X Coffee,Perron X Coffee,,52.08001,4.32241,,s,cafe,at the venue's own spot in OpenStreetMap,node/2714453871,'s-Gravenhage
+570,Kompaan Thuishaven & Brewery,Kompaan Thuishaven & Brewery,,52.06704,4.34627,,s,pub,at the venue's own spot in OpenStreetMap,node/2714667403,'s-Gravenhage
+571,Cafe Heeswijk,Cafe Heeswijk,,52.06269,4.35252,,s,pub,at the venue's own spot in OpenStreetMap,node/2714719318,Voorburg
+572,Grand Café de Conckelaer,Grand Café de Conckelaer,,52.05949,4.34492,,s,pub,at the venue's own spot in OpenStreetMap,node/2714755179,Voorburg
+573,'t Spijshuisje,'t Spijshuisje,,52.05677,4.34788,,s,cafe,at the venue's own spot in OpenStreetMap,node/2714757056,Voorburg
+574,Café Rooie Cor,Café Rooie Cor,,52.14812,4.39567,,s,bar,at the venue's own spot in OpenStreetMap,node/2716034668,Wassenaar
+575,Lunch en dinercafe BROEDERS,Lunch en dinercafe BROEDERS,,52.14404,4.39324,,s,cafe,at the venue's own spot in OpenStreetMap,node/2716128563,Wassenaar
+576,De tuin van de Smid,De tuin van de Smid,,52.1412,4.49753,,s,cafe,at the venue's own spot in OpenStreetMap,node/2717850598,Leiden
+577,Nosh,Nosh,,52.07949,4.31645,,s,pub,at the venue's own spot in OpenStreetMap,node/2718098317,'s-Gravenhage
+578,Bartine,Bartine,,52.08057,4.31909,,s,cafe,at the venue's own spot in OpenStreetMap,node/2718098660,'s-Gravenhage
+579,Dutch Language Café,Dutch Language Café,,52.08067,4.31929,,s,cafe,at the venue's own spot in OpenStreetMap,node/2718099086,'s-Gravenhage
+580,Zwarte Madonna,Zwarte Madonna,,52.08017,4.32275,,s,cafe,at the venue's own spot in OpenStreetMap,node/2718099207,'s-Gravenhage
+581,P__D deli pies & coffee Co,P__D deli pies & coffee Co,,52.07872,4.31469,,s,cafe,at the venue's own spot in OpenStreetMap,node/2718099431,'s-Gravenhage
+582,LouLou,LouLou,,52.07999,4.31737,,s,cafe,at the venue's own spot in OpenStreetMap,node/2718099774,'s-Gravenhage
+583,Grab 'n Bite,Grab 'n Bite,,52.0808,4.31889,,s,cafe,at the venue's own spot in OpenStreetMap,node/2718099850,'s-Gravenhage
+584,House of Tribes,House of Tribes,,52.07835,4.31895,,s,cafe,at the venue's own spot in OpenStreetMap,node/2718100199,'s-Gravenhage
+585,Senese Caffè,Senese Caffè,,52.08029,4.31806,,s,cafe,at the venue's own spot in OpenStreetMap,node/2718100754,'s-Gravenhage
+586,Caffè Almondo,Caffè Almondo,,52.08035,4.31817,,s,cafe,at the venue's own spot in OpenStreetMap,node/2718100780,'s-Gravenhage
+587,The Five Points,The Five Points,,52.07931,4.31687,,s,bar,at the venue's own spot in OpenStreetMap,node/2718100855,'s-Gravenhage
+588,Bloem,Bloem,,52.07935,4.31696,,s,cafe,at the venue's own spot in OpenStreetMap,node/2718101040,'s-Gravenhage
+589,Chocolate Company,Chocolate Company,,52.07972,4.32186,,s,cafe,at the venue's own spot in OpenStreetMap,node/2718101520,'s-Gravenhage
+590,Hof der Muzen,Hof der Muzen,,52.07979,4.31995,,s,pub,at the venue's own spot in OpenStreetMap,node/2718105317,'s-Gravenhage
+591,Berger,Berger,,52.08002,4.31649,,s,pub,at the venue's own spot in OpenStreetMap,node/2718105682,'s-Gravenhage
+592,Scally's Lunchroom,Scally's Lunchroom,,52.07498,4.31408,,s,cafe,at the venue's own spot in OpenStreetMap,node/2719998557,'s-Gravenhage
+593,Blue Cup,Blue Cup,,52.07592,4.31336,,s,cafe,at the venue's own spot in OpenStreetMap,node/2720001700,'s-Gravenhage
+594,The Golden Stork,The Golden Stork,,52.07502,4.31914,,s,cafe,at the venue's own spot in OpenStreetMap,node/2720002097,'s-Gravenhage
+595,YOYO!,YOYO!,,52.07604,4.31203,,s,cafe,at the venue's own spot in OpenStreetMap,node/2720007824,'s-Gravenhage
+596,Sisi,Sisi,,52.07566,4.31317,,s,cafe,at the venue's own spot in OpenStreetMap,node/2720010639,'s-Gravenhage
+597,Koos,Koos,,52.07344,4.31026,,s,pub,at the venue's own spot in OpenStreetMap,node/2720011390,'s-Gravenhage
+598,Filtro,Filtro,,52.07917,4.30811,,s,cafe,at the venue's own spot in OpenStreetMap,node/2722488619,'s-Gravenhage
+599,Eatalia Delicatessen,Eatalia Delicatessen,,52.08311,4.30502,,s,cafe,at the venue's own spot in OpenStreetMap,node/2722488802,'s-Gravenhage
+600,CLRS STUDIO,CLRS STUDIO,,52.07755,4.30908,,s,cafe,at the venue's own spot in OpenStreetMap,node/2722488981,'s-Gravenhage
+601,Pistache,Pistache,,52.08003,4.30387,,s,cafe,at the venue's own spot in OpenStreetMap,node/2722489546,'s-Gravenhage
+602,Le Duc,Le Duc,,52.08332,4.3048,,s,bar,at the venue's own spot in OpenStreetMap,node/2722489606,'s-Gravenhage
+603,Haagsche Broeder Proeflokaal,Haagsche Broeder Proeflokaal,,52.07959,4.30794,,s,pub,at the venue's own spot in OpenStreetMap,node/2722490046,'s-Gravenhage
+604,Passion Ethiopian Coffee,Passion Ethiopian Coffee,,52.08311,4.30478,,s,cafe,at the venue's own spot in OpenStreetMap,node/2722490505,'s-Gravenhage
+605,Jammici Cannoli,Jammici Cannoli,,52.08322,4.3047,,s,cafe,at the venue's own spot in OpenStreetMap,node/2722491193,'s-Gravenhage
+606,Momfer De Mol,Momfer De Mol,,52.07905,4.30737,,s,pub,at the venue's own spot in OpenStreetMap,node/2722491515,'s-Gravenhage
+607,Cotti Coffee,Cotti Coffee,,52.0766,4.30981,,s,cafe,at the venue's own spot in OpenStreetMap,node/2722491591,'s-Gravenhage
+608,Bagels & Beans (Den Haag),Bagels & Beans,,52.07962,4.30963,,s,cafe,at the venue's own spot in OpenStreetMap,node/2722492811,'s-Gravenhage
+609,Mahalle Cafe,Mahalle Cafe,,52.07984,4.30659,,s,cafe,at the venue's own spot in OpenStreetMap,node/2722493502,'s-Gravenhage
+610,Kaafi,Kaafi,,52.07871,4.30619,,s,cafe,at the venue's own spot in OpenStreetMap,node/2722493659,'s-Gravenhage
+611,Blufje,Blufje,,52.07781,4.30889,,s,cafe,at the venue's own spot in OpenStreetMap,node/2722493843,'s-Gravenhage
+612,Grand Cafe Haagsche Bluf,Grand Cafe Haagsche Bluf,,52.07767,4.309,,s,cafe,at the venue's own spot in OpenStreetMap,node/2722494287,'s-Gravenhage
+613,COC Café,COC Café,,52.08373,4.30468,,s,pub,at the venue's own spot in OpenStreetMap,node/2722494394,'s-Gravenhage
+614,Barista Cafe (Den Haag),Barista Cafe,,52.07757,4.30842,,s,cafe,at the venue's own spot in OpenStreetMap,node/2722494694,'s-Gravenhage
+615,Bookstor,Bookstor,,52.08163,4.30668,,s,cafe,at the venue's own spot in OpenStreetMap,node/2722495489,'s-Gravenhage
+616,Anne&Max (Den Haag 2),Anne&Max,,52.07789,4.30706,,s,cafe,at the venue's own spot in OpenStreetMap,node/2722495637,'s-Gravenhage
+617,SLA,SLA,,52.07785,4.3069,,s,cafe,at the venue's own spot in OpenStreetMap,node/2722496511,'s-Gravenhage
+618,The Collector,The Collector,,52.07705,4.30952,,s,cafe,at the venue's own spot in OpenStreetMap,node/2722496840,'s-Gravenhage
+619,Coffee Company (Den Haag),Coffee Company,,52.08035,4.30766,,s,cafe,at the venue's own spot in OpenStreetMap,node/2722496885,'s-Gravenhage
+620,Bar Bistro de Twee Heeren,Bar Bistro de Twee Heeren,,52.07854,4.30764,,s,cafe,at the venue's own spot in OpenStreetMap,node/2722497244,'s-Gravenhage
+621,Sababa,Sababa,,52.07948,4.3048,,s,cafe,at the venue's own spot in OpenStreetMap,node/2722497308,'s-Gravenhage
+622,Ontbijt & Lunch Juni,Ontbijt & Lunch Juni,,52.07947,4.30509,,s,cafe,at the venue's own spot in OpenStreetMap,node/2722497395,'s-Gravenhage
+623,Moong Tea,Moong Tea,,52.07816,4.31327,,s,cafe,at the venue's own spot in OpenStreetMap,node/2722498273,'s-Gravenhage
+624,Secret Garden,Secret Garden,,52.07777,4.3102,,s,cafe,at the venue's own spot in OpenStreetMap,node/2722498692,'s-Gravenhage
+625,Hop & Stork,Hop & Stork,,52.07839,4.31192,,s,cafe,at the venue's own spot in OpenStreetMap,node/2722498775,'s-Gravenhage
+626,Jazz,Jazz,,52.08157,4.30647,,s,cafe,at the venue's own spot in OpenStreetMap,node/2722499495,
+627,Keijzer,Keijzer,,52.08448,4.31409,,s,cafe,at the venue's own spot in OpenStreetMap,node/2723982520,'s-Gravenhage
+628,Café Hathor,Café Hathor,,52.08462,4.31413,,s,pub,at the venue's own spot in OpenStreetMap,node/2723982936,'s-Gravenhage
+629,Wakuli (Den Haag),Wakuli,,52.08406,4.31361,,s,cafe,at the venue's own spot in OpenStreetMap,node/2723983236,'s-Gravenhage
+630,De Landman,De Landman,,52.0847,4.31284,,s,bar,at the venue's own spot in OpenStreetMap,node/2723984901,'s-Gravenhage
+631,Bouzy,Bouzy,,52.08634,4.31161,,s,bar,at the venue's own spot in OpenStreetMap,node/2723985651,'s-Gravenhage
+632,Perron X coffee,Perron X coffee,,52.07765,4.30552,,s,cafe,at the venue's own spot in OpenStreetMap,node/2724268553,'s-Gravenhage
+633,Stach,Stach,,52.07346,4.32662,,s,cafe,at the venue's own spot in OpenStreetMap,node/2725741283,'s-Gravenhage
+634,Club Vers,Club Vers,,52.07143,4.321,,s,cafe,at the venue's own spot in OpenStreetMap,node/2725883501,'s-Gravenhage
+635,Starbucks (Den Haag 2),Starbucks,,52.07007,4.32202,,s,cafe,at the venue's own spot in OpenStreetMap,node/2725941501,'s-Gravenhage
+636,Grand Café Xieje,Grand Café Xieje,,52.06816,4.32341,,s,cafe,at the venue's own spot in OpenStreetMap,node/2726182092,'s-Gravenhage
+637,Siezo,Siezo,,52.06672,4.32368,,s,pub,at the venue's own spot in OpenStreetMap,node/2726183863,'s-Gravenhage
+638,Sports Cafe Not Out,Sports Cafe Not Out,,52.08457,4.27931,,s,pub,at the venue's own spot in OpenStreetMap,node/2729882942,'s-Gravenhage
+639,Satisfaction,Satisfaction,,52.08233,4.28255,,s,pub,at the venue's own spot in OpenStreetMap,node/2729888525,'s-Gravenhage
+640,Crunch,Crunch,,52.08115,4.29722,,s,cafe,at the venue's own spot in OpenStreetMap,node/2730080693,'s-Gravenhage
+641,Lunchbar Sammy,Lunchbar Sammy,,52.08148,4.292,,s,cafe,at the venue's own spot in OpenStreetMap,node/2730085990,'s-Gravenhage
+642,Wijnbar Spark,Wijnbar Spark,,52.08419,4.3044,,s,bar,at the venue's own spot in OpenStreetMap,node/2730088760,'s-Gravenhage
+643,Bagels & Beans (Den Haag 2),Bagels & Beans,,52.08257,4.30084,,s,cafe,at the venue's own spot in OpenStreetMap,node/2730093611,'s-Gravenhage
+644,Niko,Niko,,52.08007,4.30293,,s,bar,at the venue's own spot in OpenStreetMap,node/2730097111,'s-Gravenhage
+645,Café Blossom,Café Blossom,,52.08592,4.29848,,s,cafe,at the venue's own spot in OpenStreetMap,node/2730101787,'s-Gravenhage
+646,Wakuli (Den Haag 2),Wakuli,,52.0817,4.29842,,s,cafe,at the venue's own spot in OpenStreetMap,node/2730105001,'s-Gravenhage
+647,Café La Chambre,Café La Chambre,,52.08449,4.29998,,s,pub,at the venue's own spot in OpenStreetMap,node/2730105421,'s-Gravenhage
+648,Koffiehuis De Oude Tol,Koffiehuis De Oude Tol,,52.08818,4.29661,,s,cafe,at the venue's own spot in OpenStreetMap,node/2730213321,'s-Gravenhage
+649,Nibbles,Nibbles,,52.09139,4.30479,,s,cafe,at the venue's own spot in OpenStreetMap,node/2730228623,'s-Gravenhage
+650,Vlaamsch Broodhuys,Vlaamsch Broodhuys,,52.09244,4.30339,,s,cafe,at the venue's own spot in OpenStreetMap,node/2730231163,'s-Gravenhage
+651,Peppermint,Peppermint,,52.08871,4.30971,,s,cafe,at the venue's own spot in OpenStreetMap,node/2730255350,'s-Gravenhage
+652,Chocolaterie Le Cacao,Chocolaterie Le Cacao,,52.02411,4.27391,,s,cafe,at the venue's own spot in OpenStreetMap,node/2730888778,Wateringen
+653,Amara Home & Café,Amara Home & Café,,52.02544,4.2734,,s,cafe,at the venue's own spot in OpenStreetMap,node/2730889537,Wateringen
+654,Scrumpy,Scrumpy,,52.02485,4.27344,,s,pub,at the venue's own spot in OpenStreetMap,node/2730889625,Wateringen
+655,Café Emma,Café Emma,,52.0768,4.2823,,s,cafe,at the venue's own spot in OpenStreetMap,node/2731041235,'s-Gravenhage
+656,Coffee Cats,Coffee Cats,,52.07587,4.28097,,s,cafe,at the venue's own spot in OpenStreetMap,node/2731042970,'s-Gravenhage
+657,badal espressobar,badal espressobar,,52.07799,4.28498,,s,cafe,at the venue's own spot in OpenStreetMap,node/2731049082,'s-Gravenhage
+658,Quench Cafe,Quench Cafe,,52.07768,4.2844,,s,cafe,at the venue's own spot in OpenStreetMap,node/2731051612,'s-Gravenhage
+659,Fleur's koffie,Fleur's koffie,,52.07803,4.28553,,s,cafe,at the venue's own spot in OpenStreetMap,node/2731057548,'s-Gravenhage
+660,Lolapalooza,Lolapalooza,,52.07829,4.28553,,s,cafe,at the venue's own spot in OpenStreetMap,node/2731057607,'s-Gravenhage
+661,Kleur Inspiratiecafé,Kleur Inspiratiecafé,,52.07493,4.27282,,s,cafe,at the venue's own spot in OpenStreetMap,node/2731274450,'s-Gravenhage
+662,Birdflower,Birdflower,,52.07322,4.27681,,s,cafe,at the venue's own spot in OpenStreetMap,node/2731281928,'s-Gravenhage
+663,Anne&Max (Den Haag 3),Anne&Max,,52.07779,4.26999,,s,cafe,at the venue's own spot in OpenStreetMap,node/2731754616,'s-Gravenhage
+664,Prikkel,Prikkel,,52.06763,4.25475,,s,cafe,at the venue's own spot in OpenStreetMap,node/2731757793,'s-Gravenhage
+665,Op de Hoek,Op de Hoek,,52.06754,4.25453,,s,cafe,at the venue's own spot in OpenStreetMap,node/2731758719,'s-Gravenhage
+666,Bagels & Beans (Den Haag 3),Bagels & Beans,,52.07931,4.27014,,s,cafe,at the venue's own spot in OpenStreetMap,node/2731762296,'s-Gravenhage
+667,Café De Poort,Café De Poort,,52.07596,4.26201,,s,pub,at the venue's own spot in OpenStreetMap,node/2731764497,'s-Gravenhage
+668,Lunchroom Zondag,Lunchroom Zondag,,52.07964,4.26852,,s,cafe,at the venue's own spot in OpenStreetMap,node/2731776920,'s-Gravenhage
+669,Koffie en kansen,Koffie en kansen,,52.06672,4.25623,,s,cafe,at the venue's own spot in OpenStreetMap,node/2731801287,'s-Gravenhage
+670,Bonte Haas,Bonte Haas,,52.01086,4.2982,,s,cafe,at the venue's own spot in OpenStreetMap,node/2732216711,Wateringen
+671,Koffiehuis Peekie's Pleur,Koffiehuis Peekie's Pleur,,52.04864,4.24973,,s,cafe,at the venue's own spot in OpenStreetMap,node/2733659061,'s-Gravenhage
+672,Café Het Wapen van Maasdijk,Café Het Wapen van Maasdijk,,51.95806,4.21666,,s,bar,at the venue's own spot in OpenStreetMap,node/2754494770,Maasdijk
+673,Fruitig,Fruitig,,52.14733,4.48865,,s,cafe,at the venue's own spot in OpenStreetMap,node/2763995602,Leiden
+674,Muziekcafé Foots,Muziekcafé Foots,,52.08128,4.28354,,s,pub,at the venue's own spot in OpenStreetMap,node/2815891108,
+675,Proeflokaal Brewing Company,Proeflokaal Brewing Company,,51.96637,4.46767,,s,bar,at the venue's own spot in OpenStreetMap,node/2819196117,Rotterdam
+676,IJssalon Koen,IJssalon Koen,,51.9597,4.47375,,s,pub,at the venue's own spot in OpenStreetMap,node/2819287613,Rotterdam
+677,Zahara Cocktailbar,Zahara Cocktailbar,,52.1069,4.27137,,s,bar,at the venue's own spot in OpenStreetMap,node/3008796514,'s-Gravenhage
+678,De Rank,De Rank,,51.97475,4.24724,,s,bar,at the venue's own spot in OpenStreetMap,node/3028034647,De Lier
+679,Swing,Swing,,51.97383,4.2472,,s,cafe,at the venue's own spot in OpenStreetMap,node/3028034671,De Lier
+680,De Witte,De Witte,,51.97388,4.2549,,s,cafe,at the venue's own spot in OpenStreetMap,node/3028034681,De Lier
+681,Cafe de la Gare,Cafe de la Gare,,52.08425,4.31167,,s,pub,at the venue's own spot in OpenStreetMap,node/3198988029,'s-Gravenhage
+682,De Ark van Delft,De Ark van Delft,,52.00912,4.36404,,s,cafe,at the venue's own spot in OpenStreetMap,node/3409961205,Delft
+683,Brasserie De Verleiding,Brasserie De Verleiding,,52.06138,4.48713,,s,cafe,at the venue's own spot in OpenStreetMap,node/3439216577,Zoetermeer
+684,Bagels & Beans (Zoetermeer),Bagels & Beans,,52.06133,4.48955,,s,cafe,at the venue's own spot in OpenStreetMap,node/3439240817,Zoetermeer
+685,De Zoetelaar,De Zoetelaar,,52.05555,4.49792,,s,cafe,at the venue's own spot in OpenStreetMap,node/3439332948,
+686,Starbucks (Den Haag 3),Starbucks,,52.07687,4.31262,,s,cafe,at the venue's own spot in OpenStreetMap,node/3460479251,'s-Gravenhage
+687,Gallery 61,Gallery 61,,52.07811,4.31167,,s,cafe,at the venue's own spot in OpenStreetMap,node/3460479253,'s-Gravenhage
+688,8tea5,8tea5,,52.07696,4.31256,,s,cafe,at the venue's own spot in OpenStreetMap,node/3460479258,'s-Gravenhage
+689,De Vang,De Vang,,52.03707,4.40375,,s,cafe,at the venue's own spot in OpenStreetMap,node/3487996087,Nootdorp
+690,Bubble Bae,Bubble Bae,,52.04037,4.3684,,s,cafe,at the venue's own spot in OpenStreetMap,node/3503838910,'s-Gravenhage
+691,Bagels & Beans (Den Haag 4),Bagels & Beans,,52.07792,4.31482,,s,cafe,at the venue's own spot in OpenStreetMap,node/3649690085,'s-Gravenhage
+692,Starbucks (Delft),Starbucks,,52.00776,4.3563,,s,cafe,at the venue's own spot in OpenStreetMap,node/3671065208,Delft
+693,Grand Café De Wens,Grand Café De Wens,,52.08089,4.33338,,s,cafe,at the venue's own spot in OpenStreetMap,node/3712841388,'s-Gravenhage
+694,Dikke Mik,Dikke Mik,,52.08671,4.31141,,s,cafe,at the venue's own spot in OpenStreetMap,node/3741469449,
+695,Murphy's Law,Murphy's Law,,52.0868,4.31294,,s,pub,at the venue's own spot in OpenStreetMap,node/3741469452,
+696,Walter Benedict,Walter Benedict,,52.0861,4.31184,,s,pub,at the venue's own spot in OpenStreetMap,node/3750256488,
+697,Cafe 2005,Cafe 2005,,52.08479,4.31298,,s,pub,at the venue's own spot in OpenStreetMap,node/3750256489,
+698,Woon Café,Woon Café,,52.06417,4.49147,,s,cafe,at the venue's own spot in OpenStreetMap,node/3863901747,
+699,Natuurtalent,Natuurtalent,,51.96824,4.47143,,s,cafe,at the venue's own spot in OpenStreetMap,node/3902112335,
+700,Barista Cafe (Zoetermeer),Barista Cafe,,52.06186,4.49364,,s,cafe,at the venue's own spot in OpenStreetMap,node/4249012623,Zoetermeer
+701,De Bakkerswinkel,De Bakkerswinkel,,52.05524,4.499,,s,cafe,at the venue's own spot in OpenStreetMap,node/4257273472,
+702,Mooie Boules Delft,Mooie Boules Delft,,52.00762,4.36796,,s,cafe,at the venue's own spot in OpenStreetMap,node/4301378263,Delft
+703,RataPlan,RataPlan,,51.98859,4.37232,,s,cafe,at the venue's own spot in OpenStreetMap,node/4306323842,Delft
+704,De Meester,De Meester,,52.11771,4.50058,,s,pub,at the venue's own spot in OpenStreetMap,node/4385667817,
+705,De Koornbeurs,De Koornbeurs,,52.01175,4.35782,,s,pub,at the venue's own spot in OpenStreetMap,node/4442368358,Delft
+706,Zinn,Zinn,,52.043,4.47665,,s,cafe,at the venue's own spot in OpenStreetMap,node/4477184611,Zoetermeer
+707,Café Labs,Café Labs,,52.00029,4.37606,,s,cafe,at the venue's own spot in OpenStreetMap,node/4515664845,Delft
+708,Hop,Hop,,52.02277,4.17112,,s,cafe,at the venue's own spot in OpenStreetMap,node/4594454893,Monster
+709,Lot61,Lot61,,52.08777,4.38356,,s,cafe,at the venue's own spot in OpenStreetMap,node/4642341747,Leidschendam
+710,Anne&Max (Leidschendam),Anne&Max,,52.08789,4.3831,,s,cafe,at the venue's own spot in OpenStreetMap,node/4642341766,Leidschendam
+711,De Prael,De Prael,,52.07525,4.2926,,s,pub,at the venue's own spot in OpenStreetMap,node/4693653262,'s-Gravenhage
+712,Starbucks (Rijswijk),Starbucks,,52.02854,4.35676,,s,cafe,at the venue's own spot in OpenStreetMap,node/4712412933,Rijswijk
+713,Lunchroom Bijzonder,Lunchroom Bijzonder,,51.97357,4.24657,,s,cafe,at the venue's own spot in OpenStreetMap,node/4778657271,De Lier
+714,Klein Seinpost,Klein Seinpost,,51.99696,4.35216,,s,cafe,at the venue's own spot in OpenStreetMap,node/4976022309,Delft
+715,De Kas,De Kas,,52.05384,4.21792,,s,cafe,at the venue's own spot in OpenStreetMap,node/5255889899,'s-Gravenhage
+716,Green Olive,Green Olive,,52.09558,4.26193,,s,cafe,at the venue's own spot in OpenStreetMap,node/5266197569,'s-Gravenhage
+717,Grand Café Vrijplaats Utopie,Grand Café Vrijplaats Utopie,,52.07844,4.29307,,s,cafe,at the venue's own spot in OpenStreetMap,node/5266198019,'s-Gravenhage
+718,Nelson Sports Bar,Nelson Sports Bar,,52.1093,4.28022,,s,bar,at the venue's own spot in OpenStreetMap,node/5266212293,'s-Gravenhage
+719,Kiosk Berlage,Kiosk Berlage,,52.07876,4.31035,,s,cafe,at the venue's own spot in OpenStreetMap,node/5272708464,'s-Gravenhage
+720,Bij 57,Bij 57,,52.12482,4.44581,,s,cafe,at the venue's own spot in OpenStreetMap,node/5275801683,Voorschoten
+721,Coffee-star (Delft),Coffee-star,,52.00214,4.37072,,s,cafe,at the venue's own spot in OpenStreetMap,node/5294049890,Delft
+722,Neef Rob,Neef Rob,,52.01316,4.35805,,s,cafe,at the venue's own spot in OpenStreetMap,node/5322518082,Delft
+723,De Gist,De Gist,,52.00989,4.35567,,s,pub,at the venue's own spot in OpenStreetMap,node/5426907944,Delft
+724,Outsite,Outsite,,52.00699,4.3609,,s,bar,at the venue's own spot in OpenStreetMap,node/5506716619,Delft
+725,Piece of Cake,Piece of Cake,,51.99948,4.32925,,s,cafe,at the venue's own spot in OpenStreetMap,node/5526174882,Den Hoorn
+726,Character Gastrobar,Character Gastrobar,,52.14454,4.39329,,s,pub,at the venue's own spot in OpenStreetMap,node/5532474596,
+727,Buurtcafe LOFT,Buurtcafe LOFT,,52.06975,4.25995,,s,cafe,at the venue's own spot in OpenStreetMap,node/5548882440,'s-Gravenhage
+728,Appeltje Eitje,Appeltje Eitje,,52.08171,4.29268,,s,cafe,at the venue's own spot in OpenStreetMap,node/5552624233,'s-Gravenhage
+729,De Verkeerstoren,De Verkeerstoren,,52.04333,4.37664,,s,cafe,at the venue's own spot in OpenStreetMap,node/5557439596,Nootdorp
+730,Vienique,Vienique,,52.06091,4.31396,,s,cafe,at the venue's own spot in OpenStreetMap,node/5767999533,'s-Gravenhage
+731,De Stamboom,De Stamboom,,52.07909,4.27452,,s,pub,at the venue's own spot in OpenStreetMap,node/5774047437,
+732,Mon Café,Mon Café,,52.06648,4.32071,,s,cafe,at the venue's own spot in OpenStreetMap,node/5783350515,'s-Gravenhage
+733,Netherlands Bagles,Netherlands Bagles,,52.07916,4.30459,,s,cafe,at the venue's own spot in OpenStreetMap,node/5885578830,
+734,Kompaan Binnenhaven,Kompaan Binnenhaven,,52.07844,4.30503,,s,pub,at the venue's own spot in OpenStreetMap,node/5885578835,
+735,Bej de Roos,Bej de Roos,,52.01383,4.35138,,s,cafe,at the venue's own spot in OpenStreetMap,node/5942831261,
+736,Broodhuys,Broodhuys,,52.03608,4.31654,,s,cafe,at the venue's own spot in OpenStreetMap,node/6010960519,Rijswijk
+737,Lindoo,Lindoo,,52.03587,4.31597,,s,cafe,at the venue's own spot in OpenStreetMap,node/6010960527,
+738,Lakila,Lakila,,52.01287,4.36099,,s,cafe,at the venue's own spot in OpenStreetMap,node/6124053404,Delft
+739,Jar 48,Jar 48,,52.0802,4.30093,,s,cafe,at the venue's own spot in OpenStreetMap,node/6187880955,
+740,KopieKoffie,KopieKoffie,,51.99433,4.34345,,s,cafe,at the venue's own spot in OpenStreetMap,node/6212819049,Delft
+741,De Buytenplaets,De Buytenplaets,,52.01297,4.32593,,s,cafe,at the venue's own spot in OpenStreetMap,node/6450150393,Rijswijk
+742,Chocolate Company (Leidschendam),Chocolate Company,,52.08939,4.38222,,s,cafe,at the venue's own spot in OpenStreetMap,node/6473815332,Leidschendam
+743,Starbucks (Leidschendam),Starbucks,,52.08906,4.38329,,s,cafe,at the venue's own spot in OpenStreetMap,node/6473815343,Leidschendam
+744,Natuurlijk Westland,Natuurlijk Westland,,52.01006,4.18195,,s,cafe,at the venue's own spot in OpenStreetMap,node/6593581119,
+745,Vlietcafe,Vlietcafe,,52.07805,4.39199,,s,cafe,at the venue's own spot in OpenStreetMap,node/6881851273,Leidschendam
+746,Wiener Konditorei,Wiener Konditorei,,52.08006,4.31756,,s,cafe,at the venue's own spot in OpenStreetMap,node/6901055629,'s-Gravenhage
+747,Meneer Chocola,Meneer Chocola,,52.10508,4.2751,,s,cafe,at the venue's own spot in OpenStreetMap,node/7164949246,'s-Gravenhage
+748,C'est Bon Chez Léon,C'est Bon Chez Léon,,51.99372,4.20545,,s,cafe,at the venue's own spot in OpenStreetMap,node/7695188558,
+749,Joe & The Juice,Joe & The Juice,,52.09321,4.2765,,s,cafe,at the venue's own spot in OpenStreetMap,node/7701483177,
+750,Live Petit Cafe,Live Petit Cafe,,52.09599,4.26242,,s,cafe,at the venue's own spot in OpenStreetMap,node/7805573791,
+751,Wafels & Zoenen,Wafels & Zoenen,,52.01122,4.3588,,s,cafe,at the venue's own spot in OpenStreetMap,node/7858250285,Delft
+752,Persian Cafee Merci,Persian Cafee Merci,,52.07238,4.31122,,s,cafe,at the venue's own spot in OpenStreetMap,node/7925620533,'s-Gravenhage
+753,(Lekker Brood) Bakery Bistro,(Lekker Brood) Bakery Bistro,,52.07234,4.32642,,s,cafe,at the venue's own spot in OpenStreetMap,node/8068007404,'s-Gravenhage
+754,Brute Bonen Koffiebranderij & Espressobar,Brute Bonen Koffiebranderij & Espressobar,,52.06186,4.34157,,s,cafe,at the venue's own spot in OpenStreetMap,node/8476543882,'s-Gravenhage
+755,YOYO! (Leidschendam),YOYO!,,52.09023,4.38331,,s,cafe,at the venue's own spot in OpenStreetMap,node/8528554767,Leidschendam
+756,Vakwerkhuis,Vakwerkhuis,,52.00725,4.36654,,s,cafe,at the venue's own spot in OpenStreetMap,node/8814304841,Delft
+757,Het Koffiehoekje,Het Koffiehoekje,,52.14538,4.49319,,s,cafe,at the venue's own spot in OpenStreetMap,node/9105418723,Leiden
+758,Single Estate Coffee Roasters,Single Estate Coffee Roasters,,52.08254,4.30002,,s,cafe,at the venue's own spot in OpenStreetMap,node/9111642118,'s-Gravenhage
+759,Roast Factory,Roast Factory,,52.07356,4.30594,,s,cafe,at the venue's own spot in OpenStreetMap,node/9120930933,'s-Gravenhage
+760,Anne&Max (Delft),Anne&Max,,52.00616,4.35668,,s,cafe,at the venue's own spot in OpenStreetMap,node/9122930196,Delft
+761,Vivi Bubble Tea,Vivi Bubble Tea,,52.06112,4.49243,,s,cafe,at the venue's own spot in OpenStreetMap,node/9125022281,Zoetermeer
+762,De Viskeet,De Viskeet,,52.02986,4.16658,,s,cafe,at the venue's own spot in OpenStreetMap,node/9141954771,Ter Heijde
+763,Starbucks (Honselersdijk),Starbucks,,52.00656,4.21307,,s,cafe,at the venue's own spot in OpenStreetMap,node/9408404337,Honselersdijk
+764,The Villy,The Villy,,52.08171,4.32848,,s,cafe,at the venue's own spot in OpenStreetMap,node/9490508699,'s-Gravenhage
+765,Paviljoen de Mient,Paviljoen de Mient,,52.06922,4.26408,,s,cafe,at the venue's own spot in OpenStreetMap,node/9492643388,'s-Gravenhage
+766,Brasserie De Star,Brasserie De Star,,52.08413,4.40967,,s,cafe,at the venue's own spot in OpenStreetMap,node/9521200851,Leidschendam
+767,Espressobar,Espressobar,,52.05638,4.26398,,s,cafe,at the venue's own spot in OpenStreetMap,node/9670958024,'s-Gravenhage
+768,Barista Company,Barista Company,,52.06858,4.2211,,s,cafe,at the venue's own spot in OpenStreetMap,node/9722494918,'s-Gravenhage
+769,Souffle Café,Souffle Café,,52.07787,4.3195,,s,cafe,at the venue's own spot in OpenStreetMap,node/9875407451,'s-Gravenhage
+770,Chai Hills,Chai Hills,,52.07774,4.31966,,s,cafe,at the venue's own spot in OpenStreetMap,node/9875407458,'s-Gravenhage
+771,MIXUP,MIXUP,,52.00702,4.36089,,s,bar,at the venue's own spot in OpenStreetMap,node/10054183575,Delft
+772,Starbucks (Den Hoorn),Starbucks,,52.00919,4.31158,,s,cafe,at the venue's own spot in OpenStreetMap,node/10222953292,Den Hoorn
+773,J&L Bubble Tea,J&L Bubble Tea,,52.10376,4.27642,,s,cafe,at the venue's own spot in OpenStreetMap,node/10282756953,'s-Gravenhage
+774,Horeca Hofbad,Horeca Hofbad,,52.05302,4.3829,,s,cafe,at the venue's own spot in OpenStreetMap,node/10564852927,'s-Gravenhage
+775,Coffee Fellows,Coffee Fellows,,52.07815,4.31827,,s,cafe,at the venue's own spot in OpenStreetMap,node/11305088519,'s-Gravenhage
+776,CoCo Fresh Tea & Juice,CoCo Fresh Tea & Juice,,52.08835,4.38402,,s,cafe,at the venue's own spot in OpenStreetMap,node/11694753479,Leidschendam
+777,STACH (Den Haag),STACH,,52.06816,4.32216,,s,cafe,at the venue's own spot in OpenStreetMap,node/11711527253,'s-Gravenhage
+778,STACH (Delft),STACH,,52.00638,4.35747,,s,cafe,at the venue's own spot in OpenStreetMap,node/11711551134,Delft
+779,Shell Café,Shell Café,,52.00913,4.31174,,s,cafe,at the venue's own spot in OpenStreetMap,node/11773595636,Den Hoorn
+780,Rustpunt Duinboerderij Willemshoeve,Rustpunt Duinboerderij Willemshoeve,,52.03549,4.19042,,s,cafe,at the venue's own spot in OpenStreetMap,node/11968281612,
+781,Vlier,Vlier,,51.97814,4.3561,,s,cafe,at the venue's own spot in OpenStreetMap,node/12022775325,Delft
+782,Coffee-star (Delft 2),Coffee-star,,52.00856,4.36962,,s,cafe,at the venue's own spot in OpenStreetMap,node/12084066708,Delft
+783,Shell Café (Den Haag),Shell Café,,52.07531,4.31606,,s,cafe,at the venue's own spot in OpenStreetMap,node/12106747172,'s-Gravenhage
+784,Boerderij Het Lansingerland,Boerderij Het Lansingerland,,51.97926,4.51943,,s,cafe,at the venue's own spot in OpenStreetMap,node/12254020914,Bergschenhoek
+785,Bella Barista,Bella Barista,,52.05581,4.49785,,s,cafe,at the venue's own spot in OpenStreetMap,node/12465195117,Zoetermeer
+786,50 50 Beans,50 50 Beans,,52.065,4.34131,,s,cafe,at the venue's own spot in OpenStreetMap,node/12635883257,'s-Gravenhage
+787,Petit Paradis,Petit Paradis,,52.07612,4.30261,,s,cafe,at the venue's own spot in OpenStreetMap,node/12871358977,'s-Gravenhage
+788,theetuin,theetuin,,51.9543,4.40937,,s,cafe,at the venue's own spot in OpenStreetMap,node/12961466692,
+789,AEGEE-Delft,AEGEE-Delft,,51.99506,4.36813,,s,bar,at the venue's own spot in OpenStreetMap,node/12980741627,Delft
+790,De Atmosfeer,De Atmosfeer,,51.98998,4.37526,,s,bar,at the venue's own spot in OpenStreetMap,node/13460944362,
+791,Albert,Albert,,52.09894,4.30277,,s,cafe,at the venue's own spot in OpenStreetMap,node/13567050024,
+792,Goudenregenbar Sportsbar,Goudenregenbar Sportsbar,,52.0785,4.26181,,s,bar,at the venue's own spot in OpenStreetMap,node/13684198270,
+793,Bonobo,Bonobo,,52.07606,4.30993,,s,bar,at the venue's own spot in OpenStreetMap,node/13815582971,'s-Gravenhage
+794,Theetuin bij Rina,Theetuin bij Rina,,51.97131,4.43873,,s,cafe,at the venue's own spot in OpenStreetMap,node/13833894801,
+795,TB-Café,TB-Café,,52.00237,4.36886,,s,cafe,at the venue's own spot in OpenStreetMap,node/13943001642,Delft
+796,Moments,Moments,,52.03048,4.16397,,s,cafe,at the venue's own spot in OpenStreetMap,node/13980276050,Monster
+797,Lemons & beans,Lemons & beans,,52.00092,4.37187,,s,cafe,at the venue's own spot in OpenStreetMap,node/13994584201,
+798,Monastery Church,Monastery Church,,52.0818638,4.3095857,,,,from the coordinates the listing gives,,
+799,Gastropub Van Kinsbergen,Gastropub Van Kinsbergen,,52.08196,4.294303,,,,from the coordinates the listing gives,,
+800,The Hague Tech,The Hague Tech,,52.070071,4.32513,,,,from the coordinates the listing gives,,
+801,number 5 foundation,number 5 foundation,,52.0957273,4.3098706,,,,from the coordinates the listing gives,,
+802,WOBISA Launch,WOBISA Launch,,52.0879701,4.303086299999999,,,,from the coordinates the listing gives,,
+803,3Stones,3Stones,,52.0854791,4.2971974,,,,from the coordinates the listing gives,,
+804,Zuiderpark,Zuiderpark,,52.05934449999999,4.2796699,,,,from the coordinates the listing gives,,
+805,voco the Hague by IHG,voco the Hague by IHG,,52.0805545,4.3085933,,,,from the coordinates the listing gives,,
+806,Stichting Dancehague,Stichting Dancehague,,52.0786075,4.333798499999999,,,,from the coordinates the listing gives,,
+807,Bar & Restaurant Suzie Q,Bar & Restaurant Suzie Q,,52.0946594,4.2651908,,,,from the coordinates the listing gives,,
+808,Hotelschool The Hague,Hotelschool The Hague,,52.1076895,4.292195899999999,,,,from the coordinates the listing gives,,
+809,Radarzaal,Radarzaal,,52.0545882,4.2421004,,,,from the coordinates the listing gives,,
+810,Helicopter,Helicopter,,52.0745929,4.3116283,,,,from the coordinates the listing gives,,
+811,Kookaburra Beach,Kookaburra Beach,,52.085781,4.2419622,,,,from the coordinates the listing gives,,
+812,Metropole Restobar,Metropole Restobar,,52.076125,4.3085209,,,,from the coordinates the listing gives,,
+813,Leiden University College The Hague,Leiden University College The Hague,,52.0819068,4.326031299999999,,,,from the coordinates the listing gives,,

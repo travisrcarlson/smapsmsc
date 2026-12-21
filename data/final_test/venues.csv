@@ -1,0 +1,31 @@
+﻿id,name,place_name,address,lat,lon,capacity,size_class,kind,placed_how,osm_ref,town
+12,PAARD,Paard,"Prinsegracht 12, 's-Gravenhage",52.074726,4.307657,,m,nightclub,by venue name,node/2719998650,'s-Gravenhage
+13,Musicon,Muziekcafé Musicon,"Soestdijksekade 345, 's-Gravenhage",52.062297,4.272864,,s,cafe,"by venue name, part of the name",node/3746428461,'s-Gravenhage
+32,Zeeheldentheater,Zeeheldentheater,"Trompstraat 342, Den Haag",52.085262,4.297718,,m,theatre,by venue name,node/5571440174,
+34,Korzo theater,Korzo Theater,"Prinsestraat, Den Haag",52.078579,4.305618,,m,theatre,by venue name,way/138613645,
+51,AFAS Circustheater,AFAS Circustheater,"Circusplein 50, 's-Gravenhage",52.110769,4.28279,1852,m,theatre,by venue name,way/58578266,'s-Gravenhage
+62,KB nationale bibliotheek,"KB, nationale bibliotheek","Prins Willem-Alexanderhof 5, 's-Gravenhage",52.081531,4.327527,,s,library,by venue name,node/2702849058,'s-Gravenhage
+69,Museum Panorama Mesdag,Museum Panorama Mesdag,"Zeestraat 65, 's-Gravenhage",52.08471,4.303282,,m,museum,by venue name,node/3997879744,'s-Gravenhage
+72,Museum Voorlinden,Museum Voorlinden,Wassenaar,52.11929,4.34722,,m,museum,at the venue's own spot in OpenStreetMap (the site serves one venue),node/5245315292,Wassenaar
+89,"De Zelfspot, Scheveningen",De Zelfspot,"Badhuisstraat 198, 's-Gravenhage",52.103836,4.279163,,s,cafe,by venue name,node/2590939639,'s-Gravenhage
+157,Muzee Scheveningen,Muzee Scheveningen,"Neptunusstraat 90-92, Den Haag",52.108176,4.282734,,m,museum,by venue name,node/4008195479,'s-Gravenhage
+199,Bibliotheek Pijnacker,Bibliotheek Pijnacker,Pijnacker,52.01595,4.43356,,s,library,at the venue's own spot in OpenStreetMap (the venue named in the event's own text),node/659604456,Pijnacker
+209,Ludens Theater,Ludens Theater,Voorburg,52.0746,4.36222,,m,theatre,at the venue's own spot in OpenStreetMap (the site serves one venue),node/2377507679,Voorburg
+219,Marcanto Muziekcentrum,Marcanto Muziekcentrum,'s-Gravenhage,52.06426,4.37202,,m,arts centre,at the venue's own spot in OpenStreetMap (the site serves one venue),node/2703373802,'s-Gravenhage
+223,De Tuinkamer van Noord,De Tuinkamer van Noord,,52.09336,4.39223,,s,community centre,at the venue's own spot in OpenStreetMap (the site serves one venue),node/2713013477,
+228,Vreedehuis,Vreedehuis,'s-Gravenhage,52.09076,4.29649,,m,arts centre,at the venue's own spot in OpenStreetMap (the site serves one venue),node/2730226590,'s-Gravenhage
+231,De Tuinderij,De Tuinderij,De Lier,51.98159,4.29768,,m,events venue,at the venue's own spot in OpenStreetMap (the site serves one venue),node/3044636779,De Lier
+240,Op Hodenpijl,Op Hodenpijl,Schipluiden,51.98679,4.32094,,m,arts centre,at the venue's own spot in OpenStreetMap (the site serves one venue),node/6584083598,Schipluiden
+326,Centrale Bibliotheek,Centrale Bibliotheek,,52.07754,4.31601,,s,library,at the venue's own spot in OpenStreetMap,node/2718101139,'s-Gravenhage
+362,Museum De Timmerwerf,Museum De Timmerwerf,,51.97476,4.24934,,m,museum,at the venue's own spot in OpenStreetMap,node/3028035649,De Lier
+497,WIJcafé,WIJcafé,,51.99981,4.35358,,s,cafe,at the venue's own spot in OpenStreetMap,node/2595411136,Delft
+508,Het Klooster,Het Klooster,,52.01294,4.36061,,s,pub,at the venue's own spot in OpenStreetMap,node/2599508758,Delft
+577,Nosh,Nosh,,52.07949,4.31645,,s,pub,at the venue's own spot in OpenStreetMap,node/2718098317,'s-Gravenhage
+578,Bartine,Bartine,,52.08057,4.31909,,s,cafe,at the venue's own spot in OpenStreetMap,node/2718098660,'s-Gravenhage
+579,Dutch Language Café,Dutch Language Café,,52.08067,4.31929,,s,cafe,at the venue's own spot in OpenStreetMap,node/2718099086,'s-Gravenhage
+711,De Prael,De Prael,,52.07525,4.2926,,s,pub,at the venue's own spot in OpenStreetMap,node/4693653262,'s-Gravenhage
+731,De Stamboom,De Stamboom,,52.07909,4.27452,,s,pub,at the venue's own spot in OpenStreetMap,node/5774047437,
+732,Mon Café,Mon Café,,52.06648,4.32071,,s,cafe,at the venue's own spot in OpenStreetMap,node/5783350515,'s-Gravenhage
+799,Gastropub Van Kinsbergen,Gastropub Van Kinsbergen,,52.08196,4.294303,,,,from the coordinates the listing gives,,
+800,The Hague Tech,The Hague Tech,,52.070071,4.32513,,,,from the coordinates the listing gives,,
+812,Metropole Restobar,Metropole Restobar,,52.076125,4.3085209,,,,from the coordinates the listing gives,,

@@ -1,0 +1,128 @@
+{
+  "day": "2026-12-21",
+  "taken_at": [
+    "2026-12-21T11:04:49Z",
+    "2026-12-21T11:06:39Z"
+  ],
+  "database": "smaps-hague (Cloudflare D1), read-only SELECT queries",
+  "region": {
+    "region": "hague",
+    "name": "Greater Hague area",
+    "tz": "Europe/Amsterdam",
+    "currency": "EUR",
+    "data_version": "20261221T0357Z",
+    "study_until": "2027-01-11"
+  },
+  "sealed": "The whole region as the map held it on the draw day of the second final set. No build step reads under data/final_test/; these files are opened at the freeze.",
+  "counts": {
+    "listing": 1516,
+    "occurrence": 4722,
+    "listing_source": 1643,
+    "venue": 813,
+    "source": 571
+  },
+  "control": {
+    "listing": {
+      "rows": 1516,
+      "id_len_sum": 4954
+    },
+    "occurrence": {
+      "rows": 4722,
+      "id_len_sum": 13127
+    },
+    "listing_source": {
+      "rows": 1643,
+      "id_len_sum": 5329
+    },
+    "venue": {
+      "rows": 813,
+      "id_len_sum": 2331
+    },
+    "source": {
+      "rows": 571,
+      "id_len_sum": 8941
+    }
+  },
+  "removal_requests": 0,
+  "final_ids": {
+    "set": 2,
+    "n": 40,
+    "sha256_of_sorted_ids": "e1b193a9abc30ed4ff4ed366084c5d78e24cbf1b259ded8daf4801824d86be8b",
+    "from": "the draw of 2026-12-21 with seed 20261221, from the listings that a gathering run first brought in on or after 2026-12-21 (data/final_test/draw_record.json)"
+  },
+  "columns": {
+    "listing": [
+      "id",
+      "title",
+      "venue_id",
+      "source_category",
+      "type",
+      "type_from",
+      "part",
+      "learn",
+      "kids",
+      "suits",
+      "price_min",
+      "price_max",
+      "price_text",
+      "price_note",
+      "ticket_url",
+      "starts_on",
+      "ends_on",
+      "start_time",
+      "end_time",
+      "rule",
+      "last_listed_day",
+      "days_total",
+      "schedule_text",
+      "first_seen",
+      "last_checked",
+      "status",
+      "size_rule",
+      "hidden_at"
+    ],
+    "occurrence": [
+      "listing_id",
+      "day",
+      "start_time",
+      "end_time"
+    ],
+    "listing_source": [
+      "listing_id",
+      "source_id",
+      "url"
+    ],
+    "venue": [
+      "id",
+      "name",
+      "place_name",
+      "address",
+      "lat",
+      "lon",
+      "capacity",
+      "size_class",
+      "kind",
+      "placed_how",
+      "osm_ref",
+      "town"
+    ],
+    "source": [
+      "id",
+      "name",
+      "base_url",
+      "kind",
+      "reader"
+    ]
+  },
+  "files": {
+    "final_test/snapshot/2026-12-21/listings.csv": "b37bc1418d24ddf65d35b9051da7de46b5e70687799837ab61f27c4a48dd0436",
+    "final_test/snapshot/2026-12-21/occurrences.csv": "a69928d7f95edcbb5b27748a792e2f0f7cb2aec11524e6bbb04959b451a0d66d",
+    "final_test/snapshot/2026-12-21/links.csv": "de021e24bc47fee329ca16ef72c020a9724b99a0dd4ffbf32fc66ddbae480810",
+    "final_test/snapshot/2026-12-21/venues.csv": "641eaac7136d8ee1cada3690fc4ea98a870eea8b316453bcb017c2d7405f9ac0",
+    "final_test/snapshot/2026-12-21/sources.csv": "ebf99c24d50c7e5baaf45deb02f5ed8e33818e16f0487b1b886d500036e39a22",
+    "final_test/listings.csv": "cf8d731f0904e4efa94029ab53f0798721fcfdf3b25d57909df1de0df7443f09",
+    "final_test/occurrences.csv": "3ba109ca6e952ccd5f8481f90ef086d6c7e64ed6a2f12746caffb0fd933b5492",
+    "final_test/links.csv": "2ca9155544215de10961f8b384d75d8b5fdfc0f5a02514e98708e79215492e25",
+    "final_test/venues.csv": "f3b1e00665177751cc08375ddfb5f09c0ed0a3299a6b3ff9d7a9e5fd7b8665dd"
+  }
+}
