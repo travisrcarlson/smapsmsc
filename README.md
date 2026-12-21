@@ -6,10 +6,10 @@ SMAPS is his map of social events. Every listing SMAPS gathers is meant to pass 
 
 ## Status
 
-Parts 1 and 2 of 6. Part 1 is the ground the desk stands on:
+Parts 1 and 2 of 6, and the second forty of the final test (part 2b). Part 1 is the ground the desk stands on:
 
 - a dated snapshot of the Hague region's listings (`data/snapshot/`), with loaders (`intake/snapshot.py`);
-- a guard that shuts the forty final-test listings out of every build step (`intake/guard.py`);
+- a guard that shuts the final-test listings out of every build step: the forty in place and, since 21 December 2026, the first forty, retired (`intake/guard.py`);
 - two readers that save each listing's page once, politely (`intake/read_direct.py`, `intake/read_calendar.py`), and a summary of what they got (`intake/read_summary.py`);
 - a draft of the tag definitions (`docs/tag-definitions.md`), not yet approved;
 - a seeded draw of the listings Travis tags by hand (`intake/tagset.py`);
@@ -25,13 +25,23 @@ Part 2 is the check without a key (built on 16 December 2026 on the branch `part
 
 Its first run on the saved pages is in two reports: `reports/read_summary.md` says how each link's read ended, and `reports/t1_part2.md` gives the first rows of test T1, with the points that are still open for Travis flagged in place.
 
+Part 2b is the second forty (built and drawn on 21 December 2026 on the branch `final-set-2`). The final test is run once, on forty listings that the build never saw. The first forty were drawn on 15 December. By 20 December 15 of them were over, and the fresh check that the test needs had not been made. Amendment 2 of the design retired them and had a second forty drawn from the listings that a new gathering brought in on 21 December:
+
+- the read-only queries that carry the map of the draw day out of the SMAPS database, the check of their saved results, the one draw and the files it puts in place (`intake/final_set.py`). The seed, 20261221, and the rules were fixed the day before; a second draw is refused;
+- the forty's ids and rows, the record of the draw, the whole region as the map held it that day, sealed, and the first forty's files (`data/final_test/`, with `draw_record.json`, `snapshot/2026-12-21/` and `first/`). They are written by code. No build step reads them, and the builder sees ids and totals only until the checker is frozen;
+- a sealed folder of their own for the second forty's pages, read on the day of the draw: 38 of the 40 were read and 2 were refused (`reports/read_summary.md` has the totals of both forties);
+- the form for Travis's check of the second forty, which he makes within seven days of the draw.
+
+592 listings at 128 venues could be drawn, and forty were drawn at 30 venues, at most two a venue. `python -m intake.final_set status` makes the draw again from the sealed map and says whether the record still holds.
+
 There is no agent and no language model yet, and nothing here changes the live map.
 
 ## Who did what
 
-- **Travis Carlson** had the idea, chose the approach and approved the design. He makes the domain calls: the tag definitions, the labels, the bars and the check of the forty. He runs the final version on his own computer and reviews before each push.
+- **Travis Carlson** had the idea, chose the approach and approved the design and its amendment. He makes the domain calls: the tag definitions, the labels, the bars and the check of the forty. He runs the final version on his own computer and reviews before each push.
 - **Claude, an AI model made by Anthropic,** wrote the code, the tests and the first drafts of the documents in this repository, at his direction.
 - `intake/fetch.py`, `intake/merge.py` and the one function in `intake/place.py` are copied from the SMAPS platform's gatherer and say so in their headers.
+- Nobody chose the second forty: the code drew them from a seed and rules that were written down the day before.
 
 ## Run the tests
 
@@ -58,7 +68,21 @@ python -m intake.forms labels                # the form for the tag labels
 python -m intake.forms check                 # the form for the check of the forty
 ```
 
-`--final-test` on the two readers saves the forty's pages into a sealed folder that no build step can open.
+`--final-test` on the two readers saves the pages of the forty in place into a sealed folder that no build step can open: `data/pages_final/` for the first forty, `data/pages_final/second/` for the second. `--pages DIR` on the direct reader and on the read summary names another folder that holds `pages/` and `pages_final/`, so the pages can stay in one copy of the repository while the code runs from another.
+
+The second forty, on the day of the draw. Each step prints totals only, and the draw is made once.
+
+```powershell
+python -m intake.final_set sql                            # the control totals and the column marks, as queries
+python -m intake.final_set sql --control FILE --day DAY   # every page of the map, and the database's own count
+python -m intake.final_set check --results DIR            # the saved results against each other
+python -m intake.final_set count --results DIR --day DAY  # who can be drawn, counted by the code
+python -m intake.final_set draw --results DIR --day DAY   # the one draw; a second is refused
+python -m intake.final_set apply --results DIR            # the files in place, and the switch of sets
+python -m intake.final_set status                         # which set is in place; the draw made again
+python -m intake.read_direct --final-test                 # the forty's pages, into their sealed folder
+python -m intake.forms check --out data/forms/final_check_2.html
+```
 
 Part 2, after the reads. The first and the third step need the saved pages; the other two run from the tables alone.
 

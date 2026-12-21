@@ -4,7 +4,7 @@ synthesis_type: decision
 project:
   - p7
 created: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-21
 sources:
   - "[[Source - P7 Project Brief]]"
   - "[[Source - P7 Rubric]]"
@@ -14,6 +14,8 @@ tags:
 ---
 
 # P7s Design
+
+Amendment 2 of 2026-12-20, the final set from a new gathering, was approved by Travis on 2026-12-21: "yes approved" (`P7s interview.md`, question 28). It is at the end of the Answer and changes the set of the final test; the rest of the design stands as he approved it on 2026-12-16. Amendment 1, above it, was not approved as written (questions 26 and 27). On his go-ahead of the same morning (question 29) the second forty were drawn that day, their pages were read, and the form for his check was made; his check is due by 2026-12-28 (Amendment 2, "The draw of 21 December 2026").
 
 > [!note] Project 7s
 > This is the design of Project 7s, an option for P7, defended by Project 8s ([[P7 Industry-Integrated AI Systems Synthesis#Options]]). Travis approved it on 2026-12-16 (`P7s interview.md`, question 9). Its drafts are in `03-outputs/p7-ai-systems-synthesis/drafts/project-7s/`, with his answers in `P7s interview.md`; the text he read and approved is `P7s design draft.md` there, left as it was (sha256 `f2df36a48c558675bb6a2ccc1b4c43d90d1412eadff51d2748582cba4771d5cb`). The build order and the state of the build are on [[P7s Implementation Plan]].
@@ -202,6 +204,89 @@ Each with its reason and the cost if it is wrong.
 
 The evidence table's exact columns. The kinds and sizes of planted errors. The threshold. The prompts. How many pages a day are read from one site. How long a quote may be in a committed file. The notebook's layout. Whether a build step suits Antigravity on his computer. Project 8s. The plan's answers are on [[P7s Implementation Plan]].
 
+### Amendment 1 (2026-12-20): the final set drawn again
+
+> [!note] Not approved as written. On 2026-12-20 Travis wrote that the forty "need to be redone for future dates because some of them aren't working", and of the three ways Claude put to him he picked A (`P7s interview.md`, questions 24 and 25). This section is way A written down. On reading it he answered no at 20:10 CET: the set is to be started again from a later point, with its dates moved to the day of a new scrape (question 26). The section is kept as it was written and does not hold. Nothing of it is built, no draw is made, and its seed is not used. Amendment 2, below, replaces it: he answered the flag under question 26 at 20:45 CET (question 27).
+
+**Why.** A fresh check needs pages that still show the event. By their listed days 15 of the forty were over on 20 December, and by those days 29 will be on 27 December (`P7s build record.md`, the section on 20 December).
+
+**What changes.** T3 uses a second set of forty in place of the forty of 15 December. T3's bars stay as they are: no right listing changed, and at most 4 held.
+
+- **The first forty** are retired from this project's final test. They stay shut out of the build, because Claude drew them and has read their rows. The MBA capstone's accuracy draw of 15 December is not drawn again: its forty and their sheet stand as that draw's record.
+- **Who can be drawn.** A build listing whose page was read and that was still on when read; that has a day on or after 3 January 2027; that is not one of the tag guide's 17 examples; whose page no other listing shares; and that the platform's rule pairs with no other listing. On the tables of 16 December that is 202 listings at 72 venues (counted in code on 2026-12-20; totals only).
+- **The draw.** Once, by code, with the seed 20261220, which is fixed here before any draw. The method is the first draw's: the ids in order, one random number to each, and the ids taken from the smallest number up. One thing is added: a listing is passed over when its venue already has two. The draw stops at forty, and a second call is refused. Claude does not print or open the rows drawn, their links, their pages or their answers; it sees totals only.
+- **Out of the build.** The rows of the second forty leave the build's tables for the final test's own files. Their saved pages go from the build's store to the sealed store on Travis's computer. The guard refuses both sets in every build step. The build set is then 783 listings.
+- **Part 2 again.** Every table of part 2 is made again on the 783, and the choice of model is made again by the same rule: the evidence, the rules, the planted copies, the model, T1's first rows and the read summary.
+- **His check.** A new form, made by code and never opened by Claude. He checks the second forty against the venues' own pages within seven days of the draw, and before he sees any output of the desk on them. His saved answers stay sealed until the freeze.
+
+**What it costs, and the limit it adds.** The build has 40 fewer listings to learn from. The second forty were in part 2's data until the draw: the rules were written, and the kind of model was chosen, while they were among the build listings. Making part 2 again without them takes them out of the tables and the model. What stays is that the rules' wording was fixed while they were in the totals Claude saw, and the paper says so. Against that, Claude does not know which listings are in the set, which was not so for the first forty.
+
+**What a draw is likely to hold** (200 trial draws with other seeds, of which no id was kept; totals only). About 11 dated events and 29 listings that run daily; about 11 with the venue's own link and 29 with the city calendar's; about 34 venues. Without the limit of two a venue, one venue would hold about 18 of the forty, since it has 91 of the 202.
+
+> [!note] Overtaken by Amendment 2, whose own flag on his time stands below. Under Amendment 1, Travis's time for the new check, which he has not agreed: about 40 to 65 minutes, since more of the listings have the city calendar's link than among the first forty (17 of 40), and for those he has to find the venue's own page. Claude's estimate.
+
+**Approaches considered** (question 24). A, this one, his pick. B, the nightly gathering mended first and a set drawn from listings that are new: the cleanest set, but on 20 December the database held no listing first seen after 16 December, and its six nightly runs were recorded as lost. C, the first forty kept and those still on checked: at most 25 listings, and the set Claude drew and read.
+
+**Calls made by Claude in this amendment.** Each with its reason and the cost if it is wrong. Travis may change any of them before the draw.
+
+1. **A day on or after 3 January 2027**, two weeks after the draw. Why: room for his check over the holidays. Cost: fewer dated events can be drawn (33, against 54 with 27 December).
+2. **At most two listings a venue.** Why: one venue has 91 of the 202. Cost: more listings with the city calendar's link, so his check takes longer.
+3. **A listing in a pair cannot be drawn** (4 listings). Why: its double would stay in the build. Cost: T3 does not meet a real double; T1 and T2 do.
+4. **A listing on a shared page cannot be drawn** (none among the 202 on these tables). Why: the page would be on both sides of the guard. Cost: none here.
+5. **No groups in the draw.** Why: the set should look like the map's listings with events ahead, under the limit of two a venue. Cost: some draws hold few dated events (5 to 17 in the trials).
+6. **Seven days for his check.** Why: the pages were saved on 16 and 17 December and age. Cost: if he needs longer, a listing whose page has gone drops out and is counted, as before.
+7. **At T3 the desk runs on the pages saved on 16 and 17 December**, as it would have for the first forty. Why: each link is read once ([[P7s Implementation Plan]], Global Constraints). Cost: a page that changed between its save and his check shows as a disagreement that is not the desk's; part 5 says how such a case is told apart.
+
+> [!note] Overtaken by Amendment 2. Under Amendment 1: The date, 3 January 2027, and the seven days are Claude's picks. If Travis will make the check before 27 December, that date gives 251 listings at 95 venues to draw from, with more dated events among them.
+
+### Amendment 2 (2026-12-20): the final set from a new gathering
+
+**Approved by Travis on 2026-12-21** at 10:50 CET: "yes approved" (`P7s interview.md`, question 28). It was written down on 2026-12-20 from his two messages of 20:10 CET and his answer of 20:45 CET (questions 26 and 27), and its rules and its seed were fixed that day, before the gathering run that brought the listings in. Its tasks are part 2b of [[P7s Implementation Plan]], written again from it on 2026-12-21. He gave his go-ahead on them that day at 11:25 CET: "go ahead" (question 29). They were built that morning, and the one draw was made at 12:07 CET ("The draw of 21 December 2026", below).
+
+**Why.** Travis asked for a restart from a later point: nothing tied to 15 or 16 December, the dates moved to today's or later, and another scrape (question 26). Claude put a restart to him in three points, and he answered: "Yes the build of the site is great but you can keep updating the posts" (question 27). The SMAPS platform's nightly gathering had stopped within seconds on each of six nights; on his yes it was mended and deployed that evening (the MBA Project's note "Project 7b - SMAPS - nightly gathering mended and deployed (20 December 2026)").
+
+**What changes.** T3 uses a second set of forty, drawn from the listings that the gathering brings in new. T3's bars stay as they are: no right listing changed, and at most 4 held. The build stays as it is: its 823 listings, its tables and its model are not touched, and part 2 is not made again.
+
+- **The first forty** are retired from this project's final test. They stay shut out of the build, because Claude drew them and has read their rows. The answers Travis saved on 2026-12-20 (2 of the 40 cards) are not used and stay unopened. The MBA capstone's accuracy draw of 15 December is not drawn again: its forty and their sheet stand as that draw's record.
+- **Who can be drawn.** A listing that the map did not hold on 16 December and that a gathering run first brought in on or after 21 December 2026; that is live and not hidden on the day of the draw; and whose last listed day is at least seven days after the day of the draw.
+- **The draw.** Once, by code, with the seed 20261221, which is fixed here before any run or draw. The method is the first draw's: the ids in order, one random number to each, and the ids taken from the smallest number up, with a listing passed over when its venue already has two. It is made on the first day on which forty can be drawn, it stops at forty, and a second call is refused.
+- **Blind.** Claude does not print or open the rows drawn, their links, their pages or his answers; it sees ids and totals only. The rows reach the final test's files by code. The guard refuses the new set in every build step, as it does the first forty.
+- **Their pages** are saved on the day of the draw into the sealed store on Travis's computer, under the reader's rules: robots files kept to, a refusal never worked around, each link read once.
+- **His check.** A new form, made by code and never opened by Claude. He checks each listing against the venue's own page within seven days of the draw, so that a day of the event is still ahead whenever he checks, and before he sees any output of the desk on it. His saved answers stay sealed until the freeze.
+
+**What it gains, and the limits it adds.**
+
+- The set was never in the build, and Claude does not know which listings are in it. Neither held for the first forty, and Amendment 1 would have met only the second.
+- These are listings as the desk would meet them in use: fresh from the gatherer.
+- The set holds no listing from the two sources that were read by hand in the pilot, the city calendar among them. Those held 437 of the map's 863 listings on 2026-12-20, and the nightly run has no reader for them. The paper says that T3 covers the gatherer's sources only.
+- A drawn listing's page may also carry a build listing, and may have been read for the build on 16 or 17 December in an earlier state. The paper says so.
+
+**Approaches considered** (questions 24 to 27). Way A of question 24, Amendment 1: not approved as written. Way B of question 24, this one: on 2026-12-20 it needed the gathering mended first, which is now done. Way C, the first forty kept: at most 25 listings, from the set Claude drew and read.
+
+**Calls made by Claude in this amendment.** Each with its reason and the cost if it is wrong. Travis may change any of them before the draw.
+
+1. **A last listed day at least seven days after the draw.** Why: his check then falls while the page still shows the event. Cost: fewer listings can be drawn.
+2. **At most two listings a venue.** Why: one site with a long programme would otherwise fill the set. Cost: none found.
+3. **Seven days for his check.** Why: after that the first of the events may have passed. Cost: a listing whose page has gone by his check is counted as gone, as before.
+4. **No listing is left out for sharing its page or its venue with a build listing.** Why: the build never held these listings, so nothing crosses the guard. Cost: the limit named above.
+5. **If fewer than forty can be drawn after the run of 21 December, the draw waits for the next nights' runs, up to the run of 24 December.** If there are still fewer, Claude brings Travis the numbers before anything is drawn. Why: the fill-up from the held listings that Claude put to him on 2026-12-20 needs Amendment 1's carve-out, and part 2 made again. Cost: days.
+6. **At T3 the desk runs on the pages saved on the day of the draw.** Why: each link is read once ([[P7s Implementation Plan]], Global Constraints). Cost: a page that changed between its save and his check shows as a disagreement that is not the desk's; part 5 says how such a case is told apart.
+7. **The seed 20261221.** Why: a date-like number chosen before the run, as for the earlier draws. Cost: none.
+
+**The run of 21 December 2026** (added 2026-12-21). It reached its finish in 27 minutes with outcome `ok` and brought 653 new listings at 139 venues, all live and shown. For a draw on 21 December, 592 of them at 128 venues could be drawn; with at most two a venue, 193. Of the same listings, 585 at 127 venues could still be drawn on 22 December (192 with at most two a venue), before that night's run adds its own. So forty can be drawn, and the wait of call 5 is not needed. These are counts read from the platform's tables on 2026-12-21; no row of a new listing was shown to Claude (the MBA Project's note "Project 7b - SMAPS - first full nightly run (21 December 2026)").
+
+**The draw of 21 December 2026** (added 2026-12-21, after the draw). It was made once, by code, at 12:07 CET, from seventeen read-only results taken from the platform's database between 12:04 and 12:06 CET, all of one data version (`20261221T0357Z`). The code and the database counted alike who could be drawn: 592 listings at 128 venues, and 193 with at most two a venue. Forty were drawn at 30 venues with the seed 20261221. A second call is refused, and the draw can be made again from the sealed map of that day by anyone (`python -m intake.final_set status` says yes or no three times). The forty's rows (40 listings, 58 listed days, 40 links, 30 venues) are in `data/final_test/` of [travisrcarlson/smapsmsc](https://github.com/travisrcarlson/smapsmsc), on the branch `final-set-2`, from commit `415c463`. The whole region of that day is beside them, sealed (1,516 listings, 4,722 listed days, 1,643 links, 813 venues, 571 sources), and the first forty's files are kept in `data/final_test/first/`. `main` stays as it was until Travis says. Claude saw ids and totals only: no row, link or page of a new listing was shown, and the draw's commit was looked at by its list of files alone (`P7s build record.md`, the sections on 21 December).
+
+**Their pages** were read from Travis's computer that day, from 12:10 to 12:12 CET, into a sealed folder of their own (`data/pages_final/second/` in his clone). Of the 40 links, at 26 sites and none on the city calendar, 38 were read and 2 were refused: one site answered 403 to the first of its two links, and the second was then not asked. Two of the 38 pages hold under 500 characters of text, which the desk counts as too little to show that a value is absent; in the build set 9 of 748 read pages are that short. The run made 65 requests, at most 6 to one site.
+
+**The form for his check**, `final_check_2.html`, was made at 12:13 CET and never opened by Claude: 40 cards in the draw's order (form id `998d1669bc6a6990`). It is in the chat and in `data/forms/` of his clone. Its heading and its first line, which names 2026-12-28 as the day to check by, are Claude's wording. His check is not made yet.
+
+> [!question] Travis's time for the new check, which he has not agreed: about 30 to 45 minutes for forty listings whose links are the venues' own pages (forty at 45 to 70 seconds each; Claude's estimate). The answer will come from him.
+
+> [!question] "Maybe youll define new factors as you update as well" (question 27). Claude reads it as leave to propose a new tag or a new check where the fresh listings call for one. Each would be put to Travis before it is used, and none would be fitted on the final set. The answer will come from him.
+
+> [!question] What "at most 4 are held" means for a set fresh from the gatherer. The first forty were taken as right (assumption; `P7s interview.md`, question 5), so every hold among them would have been a wrong one. Some of the second forty may be wrong by his fresh check, and holding those is what the desk is for. Whether the bar then counts every held listing or only the right ones is his to say with the bars, before T3 is run. Two of the second forty have no page, because their site refused the reader, and two have a page of under 500 characters; how T3 counts a listing that the desk cannot check against a page, as held or as left out of the bar, belongs to the same answer. The answer will come from Travis.
+
 ## Evidence
 
 - The brief, rubric and deliverables: [[P7 Industry-Integrated AI Systems Synthesis]], [[Source - P7 Project Brief]], [[Source - P7 Rubric]], [[Source - P7 Environment Setup]].
@@ -209,6 +294,9 @@ The evidence table's exact columns. The kinds and sizes of planted errors. The t
 - The platform: the SMAPS repository at `7340e7e` (`rules.py`, `merge.py`, `fetch.py`, `listings.py`, the gathering design of 12 December 2026).
 - The counts: the SMAPS database for the Hague region, read on 2026-12-16 at about 12:15 CET.
 - The intervals, times and costs: computed in code on 2026-12-16 from those counts and from P6's recorded costs ([[P6 Design of Autonomous and Semi-Autonomous Agentic Workflows#Decisions]]).
+- For Amendment 1: Travis's words in `P7s interview.md`, questions 24 and 25; the counts of who can be drawn and the trial draws, computed in code on 2026-12-20 from the committed tables of [travisrcarlson/smapsmsc](https://github.com/travisrcarlson/smapsmsc) at `4a74f4f`, totals only; the SMAPS database, read on 2026-12-20 by two queries that return counts and the runs' own records; the first draw's method and terms, from the MBA Project's note of 2026-12-15 on the accuracy draw.
+- For Amendment 2: Travis's words in `P7s interview.md`, questions 26 and 27; the SMAPS database, read on 2026-12-20 by queries that return counts (863 listings, 437 of them at the two sources read by hand); the platform's repository at `ce0dcc4`, with its design note of 2026-12-20 on keeping the gatherer's container for a whole run, and Cloudflare's documentation as that note cites it; his approval of 2026-12-21 in question 28; the platform's tables after the run of 2026-12-21, read that day by queries that return counts.
+- For the draw of 21 December: his go-ahead in `P7s interview.md`, question 29; `data/final_test/draw_record.json` in the repository from `415c463` (the seed, the day, the rules, the counts, and the checksums of the queries and of the files); the read log of the second sealed folder in his clone, counted by code; `P7s build record.md`, the sections on 21 December.
 
 ### The rubric's 14 rows, and where each is met
 
@@ -236,3 +324,4 @@ The evidence table's exact columns. The kinds and sizes of planted errors. The t
 - Approved on 2026-12-16. The build order is on [[P7s Implementation Plan]]. Part 1 was built that day and pushed on his word (question 11).
 - First step after the plan: the snapshot and the saved pages, because 276 of the 863 listings had already ended on 16 December.
 - If 7x passes first: the desk goes on as a feature of the app, and step 6, the paper, falls away.
+- Amendment 2 was approved on 2026-12-21 and the second forty were drawn that day. T3 now waits for his check of them, due by 2026-12-28, for the bars, and for the freeze.
