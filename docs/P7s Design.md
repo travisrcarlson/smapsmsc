@@ -15,7 +15,7 @@ tags:
 
 # P7s Design
 
-Amendment 2 of 2026-12-20, the final set from a new gathering, was approved by Travis on 2026-12-21: "yes approved" (`P7s interview.md`, question 28). It is at the end of the Answer and changes the set of the final test; the rest of the design stands as he approved it on 2026-12-16. Amendment 1, above it, was not approved as written (questions 26 and 27). On his go-ahead of the same morning (question 29) the second forty were drawn that day, their pages were read, and the form for his check was made; his check is due by 2026-12-28 (Amendment 2, "The draw of 21 December 2026").
+Amendment 2 of 2026-12-20, the final set from a new gathering, was approved by Travis on 2026-12-21: "yes approved" (`P7s interview.md`, question 28). It is at the end of the Answer and changes the set of the final test; the rest of the design stands as he approved it on 2026-12-16. Amendment 1, above it, was not approved as written (questions 26 and 27). On his go-ahead of the same morning (question 29) the second forty were drawn that day, their pages were read, and the form for his check was made; he made the check that evening (question 30), and his answers are sealed until the freeze (Amendment 2, "The draw of 21 December 2026").
 
 > [!note] Project 7s
 > This is the design of Project 7s, an option for P7, defended by Project 8s ([[P7 Industry-Integrated AI Systems Synthesis#Options]]). Travis approved it on 2026-12-16 (`P7s interview.md`, question 9). Its drafts are in `03-outputs/p7-ai-systems-synthesis/drafts/project-7s/`, with his answers in `P7s interview.md`; the text he read and approved is `P7s design draft.md` there, left as it was (sha256 `f2df36a48c558675bb6a2ccc1b4c43d90d1412eadff51d2748582cba4771d5cb`). The build order and the state of the build are on [[P7s Implementation Plan]].
@@ -279,9 +279,11 @@ The evidence table's exact columns. The kinds and sizes of planted errors. The t
 
 **Their pages** were read from Travis's computer that day, from 12:10 to 12:12 CET, into a sealed folder of their own (`data/pages_final/second/` in his clone). Of the 40 links, at 26 sites and none on the city calendar, 38 were read and 2 were refused: one site answered 403 to the first of its two links, and the second was then not asked. Two of the 38 pages hold under 500 characters of text, which the desk counts as too little to show that a value is absent; in the build set 9 of 748 read pages are that short. The run made 65 requests, at most 6 to one site.
 
-**The form for his check**, `final_check_2.html`, was made at 12:13 CET and never opened by Claude: 40 cards in the draw's order (form id `998d1669bc6a6990`). It is in the chat and in `data/forms/` of his clone. Its heading and its first line, which names 2026-12-28 as the day to check by, are Claude's wording. His check is not made yet.
+**The form for his check**, `final_check_2.html`, was made at 12:13 CET and never opened by Claude: 40 cards in the draw's order (form id `998d1669bc6a6990`). It is in the chat and in `data/forms/` of his clone. Its heading and its first line, which names 2026-12-28 as the day to check by, are Claude's wording.
 
-> [!question] Travis's time for the new check, which he has not agreed: about 30 to 45 minutes for forty listings whose links are the venues' own pages (forty at 45 to 70 seconds each; Claude's estimate). The answer will come from him.
+**His check** was made the same day, from 16:13 to 18:56 CET: "Those have all been reviewed on the final check 2" (`P7s interview.md`, question 30). By its shape, which is all that Claude reads of it before the freeze, the newest of his thirteen saved files has all 40 cards complete; it is `forty_check_998d1669bc6a6990_20261221-175602.json` in his Downloads folder, and its sha256 is `a88eea199ffcfdf312b1352bda297c7c5531411209a97458f07f773e8b792a5b`. The check was made within seven days of the draw, as this amendment asks, and before any output of the desk on these listings exists. His answers stay on his computer, sealed.
+
+Travis's time for the new check is answered by the check itself. By his saves on 2026-12-21 he did 14 cards in the first 23 minutes, 6 more by 18:31 CET and the last 20 in 25 minutes, between 16:13 and 18:56 CET. Claude's estimate had been 30 to 45 minutes, at 45 to 70 seconds a listing (`P7s build record.md`, the section on his check).
 
 > [!question] "Maybe youll define new factors as you update as well" (question 27). Claude reads it as leave to propose a new tag or a new check where the fresh listings call for one. Each would be put to Travis before it is used, and none would be fitted on the final set. The answer will come from him.
 
@@ -297,6 +299,7 @@ The evidence table's exact columns. The kinds and sizes of planted errors. The t
 - For Amendment 1: Travis's words in `P7s interview.md`, questions 24 and 25; the counts of who can be drawn and the trial draws, computed in code on 2026-12-20 from the committed tables of [travisrcarlson/smapsmsc](https://github.com/travisrcarlson/smapsmsc) at `4a74f4f`, totals only; the SMAPS database, read on 2026-12-20 by two queries that return counts and the runs' own records; the first draw's method and terms, from the MBA Project's note of 2026-12-15 on the accuracy draw.
 - For Amendment 2: Travis's words in `P7s interview.md`, questions 26 and 27; the SMAPS database, read on 2026-12-20 by queries that return counts (863 listings, 437 of them at the two sources read by hand); the platform's repository at `ce0dcc4`, with its design note of 2026-12-20 on keeping the gatherer's container for a whole run, and Cloudflare's documentation as that note cites it; his approval of 2026-12-21 in question 28; the platform's tables after the run of 2026-12-21, read that day by queries that return counts.
 - For the draw of 21 December: his go-ahead in `P7s interview.md`, question 29; `data/final_test/draw_record.json` in the repository from `415c463` (the seed, the day, the rules, the counts, and the checksums of the queries and of the files); the read log of the second sealed folder in his clone, counted by code; `P7s build record.md`, the sections on 21 December.
+- For his check of 21 December: his words in `P7s interview.md`, question 30; the shape of his saved files, read that evening by `python -m intake.forms shape` (counts and times only); `P7s build record.md`, calls 184 to 188.
 
 ### The rubric's 14 rows, and where each is met
 
@@ -324,4 +327,4 @@ The evidence table's exact columns. The kinds and sizes of planted errors. The t
 - Approved on 2026-12-16. The build order is on [[P7s Implementation Plan]]. Part 1 was built that day and pushed on his word (question 11).
 - First step after the plan: the snapshot and the saved pages, because 276 of the 863 listings had already ended on 16 December.
 - If 7x passes first: the desk goes on as a feature of the app, and step 6, the paper, falls away.
-- Amendment 2 was approved on 2026-12-21 and the second forty were drawn that day. T3 now waits for his check of them, due by 2026-12-28, for the bars, and for the freeze.
+- Amendment 2 was approved on 2026-12-21 and the second forty were drawn that day. He checked them that evening. T3 now waits for the desk to be built (parts 3 to 5), for the bars, and for the freeze.

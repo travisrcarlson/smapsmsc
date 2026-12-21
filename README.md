@@ -25,12 +25,12 @@ Part 2 is the check without a key (built on 16 December 2026 on the branch `part
 
 Its first run on the saved pages is in two reports: `reports/read_summary.md` says how each link's read ended, and `reports/t1_part2.md` gives the first rows of test T1, with the points that are still open for Travis flagged in place.
 
-Part 2b is the second forty (built and drawn on 21 December 2026 on the branch `final-set-2`). The final test is run once, on forty listings that the build never saw. The first forty were drawn on 15 December. By 20 December 15 of them were over, and the fresh check that the test needs had not been made. Amendment 2 of the design retired them and had a second forty drawn from the listings that a new gathering brought in on 21 December:
+Part 2b is the second forty (built and drawn on 21 December 2026 on the branch `final-set-2`, and brought into `main` that evening on Travis's word). The final test is run once, on forty listings that the build never saw. The first forty were drawn on 15 December. By 20 December 15 of them were over, and the fresh check that the test needs had not been made. Amendment 2 of the design retired them and had a second forty drawn from the listings that a new gathering brought in on 21 December:
 
 - the read-only queries that carry the map of the draw day out of the SMAPS database, the check of their saved results, the one draw and the files it puts in place (`intake/final_set.py`). The seed, 20261221, and the rules were fixed the day before; a second draw is refused;
 - the forty's ids and rows, the record of the draw, the whole region as the map held it that day, sealed, and the first forty's files (`data/final_test/`, with `draw_record.json`, `snapshot/2026-12-21/` and `first/`). They are written by code. No build step reads them, and the builder sees ids and totals only until the checker is frozen;
 - a sealed folder of their own for the second forty's pages, read on the day of the draw: 38 of the 40 were read and 2 were refused (`reports/read_summary.md` has the totals of both forties);
-- the form for Travis's check of the second forty, which he makes within seven days of the draw.
+- the form for Travis's check of the second forty. He made the check on the day of the draw, from 16:13 to 18:56 CET, before any output of the desk on these listings existed. His answers stay on his computer, unread by the builder, until the checker is frozen; Amendment 2 of the design has the checksum of his saved file.
 
 592 listings at 128 venues could be drawn, and forty were drawn at 30 venues, at most two a venue. `python -m intake.final_set status` makes the draw again from the sealed map and says whether the record still holds.
 
