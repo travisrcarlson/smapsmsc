@@ -55,6 +55,16 @@ def test_a_quote_must_show_its_value():
     assert vd.check_claim("colour", "red", "Kerstconcert in de Grote Zaal", PAGE)[0] is False
 
 
+def test_a_refused_price_says_which_forms_count():
+    page = "Nicolaaskerk, Dorpsstraat 24, Zoetermeer\n22,00\nAlle tickets zijn inclusief servicekosten."
+    kept, reason = vd.check_claim("price", "22.00", "Zoetermeer 22,00 Alle", page)
+    assert kept is False and "does not show" in reason
+    assert "euro" in reason and "12,-" in reason and "leave the price out" in reason
+    kept, reason = vd.check_claim("time", "21:00", "Zoetermeer 22,00 Alle", page)
+    assert kept is False and "does not show" in reason and "euro" not in reason
+    assert vd.check_claim("price", "22.00", f"Zoetermeer {EURO} 22,00 Alle", page.replace("22,00", f"{EURO} 22,00"))[0] is True
+
+
 def test_quote_lengths():
     page = "Aanvang 20:00 uur " + "abcdefghij" * 20
     assert (vd.QUOTE_MIN, vd.QUOTE_MAX) == (8, 120)

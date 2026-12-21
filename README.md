@@ -41,7 +41,7 @@ Part 3a is the agent for doubtful listings (built on 21 December 2026 on the bra
 - the session with its six bounded tools and the register of claims, the loop on the Responses call of OpenAI's library, and a scripted stand-in model (`intake/agent.py`, `prompts/desk_agent.md`). The model never gets a page whole: it looks for words and reads pieces of at most 1,200 characters, each inside a field of a tool's JSON result. A run ends in a hold after twelve calls to the model, or when it has cost USD 0.025;
 - the runner (`intake/agent_run.py`). It keeps finished runs, stops a batch before the run that could pass its cap, and stops when the API refuses the request.
 
-Everything in part 3a was built and tested with the scripted stand-in: no key was used and no call to a language model had been made when this was written. The first runs with the model, `gpt-6-luna` at medium reasoning effort as in the capstone's sixth project, are a trial of six listings that Travis runs in his own terminal with his own key.
+Part 3a was built and tested with the scripted stand-in, without a key. The first runs with the model, `gpt-6-luna` at medium reasoning effort as in the capstone's sixth project, were a trial of six listings that Travis ran in his own terminal with his own key on 21 December 2026. After that trial the agent was changed in one fix pass: it is told how many turns it has, a fact whose quote is refused a second time comes back with the advice to leave it out, a refused price says which forms of a price count, and the prompt says what a pass needs. The trial is then run once more. No file of a trial is in the repository yet.
 
 There is no tagger yet, and nothing here changes the live map.
 

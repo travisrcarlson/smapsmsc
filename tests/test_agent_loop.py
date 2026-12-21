@@ -72,6 +72,18 @@ def test_the_step_limit_ends_in_a_fallback_hold():
     assert short_stats["model_calls"] == 3 and short.final["fallback"] is True
 
 
+def test_the_agent_is_told_its_turns_and_sees_them_run_out():
+    _, trace, _, _, client = run([[FIND]] * 20)
+    assert "You have 12 turns in all" in trace[0]["message"] == client.seen[0]["input"][0]["content"]
+    left = {event["step"]: event["result"].get("turns_left") for event in trace if event["event"] == "tool"}
+    assert left == {**{step: None for step in range(1, 9)}, 9: 3, 10: 2, 11: 1, 12: None}
+    last = [event["result"] for event in trace if event["event"] == "tool" and event["step"] == 11][0]
+    assert "last" in last["hurry"]
+    _, short, _, _, _ = run([[FIND]] * 20, max_steps=3)
+    assert "You have 3 turns in all" in short[0]["message"]
+    assert [e["result"].get("turns_left") for e in short if e["event"] == "tool"] == [2, 1, None]
+
+
 def test_an_api_error_ends_in_a_fallback_hold_and_is_marked():
     class APIConnectionError(Exception):
         pass

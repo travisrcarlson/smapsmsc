@@ -15,6 +15,8 @@ The loop calls the model through the Responses call of OpenAI's library and answ
 tool's result, until an answer is accepted. Three limits bound a run: twelve calls to the model, six tool calls
 in one turn, and a budget in dollars that is checked before every call to the model. A run that reaches a limit,
 or whose call to the API fails, ends in a hold that is marked as a fallback, so the listing goes to a person.
+The agent is told its turns at the start, and from three turns before the last every tool result counts them
+down; a fact whose quote is refused a second time comes back with the advice to leave it out.
 Tokens are counted, and every input token is costed at the highest of the model's input prices, so that a
 counted cost is an upper bound.
 
@@ -44,6 +46,8 @@ NOTE_MAX = 300                   # characters of the agent's note
 DOUBLES_MAX = 10                 # listings that see_double shows; `more` counts the rest
 TITLE_MAX = 120                  # characters of another listing's title in a tool's result
 DAYS_SHOWN = 10                  # of a listing's days in the opening message
+TURNS_WARNED = 3                 # from this many turns left, every tool result says how many are left
+REFUSALS_A_FACT = 2              # after this many refused quotes for one fact, the agent is told to leave it out
 VERDICTS = ["pass", "fix", "hold"]
 
 MODEL = "gpt-6-luna"             # the model of the capstone's sixth project
@@ -107,7 +111,11 @@ TOOLS = [
          "field": {"type": "string", "enum": [*FIX_FIELDS, "none"],
                    "description": "For a fix: the field to correct. Otherwise 'none'."},
          "value": {"type": "string", "description": "For a fix: the right value, as recorded. Otherwise an empty text."},
-         "reason": {"type": "string", "enum": [*HOLD_REASONS, "none"], "description": "For a hold: why. Otherwise 'none'."},
+         "reason": {"type": "string", "enum": [*HOLD_REASONS, "none"],
+                    "description": "For a hold: why. page_disagrees: the page shows another place or title for this "
+                                   "event, which cannot be fixed. not_on_page: the event is not on the page. "
+                                   "wrong_event: the page is about another event. page_unclear: the page does not "
+                                   "settle whether the listing is right. Otherwise 'none'."},
          "note": {"type": "string", "description": "One or two plain sentences for the person who reads the hold "
                                                    "list. No more than 300 characters."}})},
 ]
@@ -159,6 +167,7 @@ class Session:
         self.instructions = len(vd.instruction_lines(case.text)) + len(vd.instruction_lines(case.page_title))
         self.final: dict | None = None
         self.step = 0
+        self.max_steps = MAX_STEPS
         self._folded: tuple[str, list[int]] | None = None
 
     def dispatch(self, name: str, args) -> str:
@@ -181,6 +190,11 @@ class Session:
                 result = {"error": f"Wrong arguments for {shown}: {str(error)[:120]}"}
         if "error" in result:
             self.tool_errors.append({"step": self.step, "tool": shown, "error": result["error"]})
+        left = self.max_steps - self.step
+        if self.final is None and 0 < left <= TURNS_WARNED:
+            result["turns_left"] = left
+            if left == 1:
+                result["hurry"] = "Submit in your next turn: it is the last."
         return json.dumps(result, ensure_ascii=False)
 
     # ---- the tools ------------------------------------------------------------------
@@ -220,8 +234,13 @@ class Session:
     def record(self, field, value, quote):
         kept, reason = vd.check_claim(field, value, quote, self.case.text)
         if not kept:
-            self.quote_failures.append({"step": self.step, "field": field if field in FIELDS else "?", "reason": reason})
-            return {"recorded": False, "reason": reason}
+            fact = field if field in FIELDS else "?"
+            self.quote_failures.append({"step": self.step, "field": fact, "reason": reason})
+            answer = {"recorded": False, "reason": reason}
+            if sum(failure["field"] == fact for failure in self.quote_failures) >= REFUSALS_A_FACT:
+                answer["advice"] = ("This fact has been refused more than once. Leave it out and go on with what you "
+                                    "have; if the listing cannot be judged without it, hold.")
+            return answer
         parsed, words = vd.parse_value(field, value), " ".join(quote.split())
         shown = _amount(parsed) if field == "price" else parsed
         item = next((i for i in self.register if (i["field"], i["value"], i["quote"]) == (field, shown, words)), None)
@@ -255,10 +274,10 @@ class Session:
                       "note": f"Fallback: {reason}"[:NOTE_MAX], "supported": False, "fallback": True}
 
 
-def opening_message(case: Case) -> str:
-    """What the agent is told at the start: the listing as the map has it, why it is doubtful, and of the page
-    only its own title, its length and whether other listings share it. Never a copy's true value, the model's
-    score or page text."""
+def opening_message(case: Case, max_steps: int = MAX_STEPS) -> str:
+    """What the agent is told at the start: the listing as the map has it, why it is doubtful, of the page only
+    its own title, its length and whether other listings share it, and how many turns it has. Never a copy's true
+    value, the model's score or page text."""
     own = case.listing
     days = own.get("days") or []
     more = f" and {len(days) - DAYS_SHOWN} more" if len(days) > DAYS_SHOWN else ""
@@ -282,7 +301,8 @@ def opening_message(case: Case) -> str:
              "Why it is doubtful: " + ("; ".join(why) + "." if why else "no reason was given; it was picked for a routine check."),
              f"Its page: {len(case.text):,} characters, read on {case.read_on or 'an unknown day'}; "
              f"the page's own title is {json.dumps(case.page_title, ensure_ascii=False)}; {shared}"
-             + ("; its read ended at another address of the site" if case.ended_elsewhere else "") + "."]
+             + ("; its read ended at another address of the site" if case.ended_elsewhere else "") + ".",
+             f"You have {max_steps} turns in all: submit before they run out."]
     return "\n".join(lines)
 
 
@@ -345,7 +365,8 @@ def run_agent(case: Case, client, max_steps: int = MAX_STEPS) -> tuple[Session, 
 
     The trace holds what the tools returned, which is page text: it stays on the computer that ran the agent."""
     session = Session(case)
-    input_items = [{"role": "user", "content": opening_message(case)}]
+    session.max_steps = max_steps
+    input_items = [{"role": "user", "content": opening_message(case, max_steps)}]
     trace = [{"event": "start", "listing_id": case.listing_id, "kind": case.kind, "model": MODEL, "time": utc_now(),
               "message": input_items[0]["content"], "instruction_lines_found": session.instructions}]
     usage = {"input_tokens": 0, "cached_tokens": 0, "cache_write_tokens": 0, "output_tokens": 0, "reasoning_tokens": 0}

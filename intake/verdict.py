@@ -140,6 +140,10 @@ def check_claim(field: str, value: str, quote: str, page_text: str) -> tuple[boo
                        "price": "the value is not a valid price; write it as a number such as 12.50"}.get(
                            field, "the value is not valid; give the words")
     if not shows(field, parsed, words):
+        if field == "price":             # the page finder's forms (intake/match.py, find_price)
+            return False, ("the quote does not show this value. A price counts beside a euro sign or the word euro, "
+                           "or written as 12,- or 12,50; a bare 12,00 does not count. If the page gives the price in "
+                           "no such form, leave the price out")
         return False, "the quote does not show this value"
     return True, ""
 
