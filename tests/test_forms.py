@@ -490,6 +490,8 @@ def a_flag_form(tmp_path, monkeypatch, note="De pagina noemt een andere zaal. " 
                           {"listing_id": "9002", "verdict": "hold", "field": "", "value": "", "reason": "page_disagrees", "fallback": "False"},
                           {"listing_id": "9003", "verdict": "hold", "field": "", "value": "", "reason": "", "fallback": "True"}])
     register = pd.DataFrame([{"listing_id": "9001", "field": "time", "value": "19:30", "quote": "Aanvang 19:30 uur", "agrees": "False"},
+                             {"listing_id": "9001", "field": "time", "value": "20:00", "quote": "einde rond 20:00", "agrees": "True"},
+                             {"listing_id": "9001", "field": "time", "value": "19:00", "quote": "zaal open 19:00", "agrees": "False"},
                              {"listing_id": "9001", "field": "day", "value": "2026-12-20", "quote": "zondag 20 december", "agrees": "True"}])
     occurrences = pd.DataFrame({"listing_id": ["9001"], "day": pd.to_datetime(["2026-12-20"])})
     parts = dict(flags=flags, register=register, notes={"9001": "Begint eerder.", "9002": note}, listings=some_listings(),

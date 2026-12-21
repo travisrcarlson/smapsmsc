@@ -37,6 +37,7 @@ from intake.match import visible
 from intake.model import share_of
 from intake.snapshot import load_links, load_listings, load_occurrences, load_venues
 from intake.store import PageStore, utc_stamp
+from intake.verdict import parse_value
 
 YES_NO = [["yes", "Yes"], ["no", "No"], ["cant_tell", "Can't tell"]]
 LABEL_QUESTIONS = [("kid", "Kid friendly", YES_NO), ("date", "Date night", YES_NO), ("solo", "On your own", YES_NO),
@@ -282,7 +283,7 @@ def make_flag_form(flags: pd.DataFrame, register: pd.DataFrame, notes: dict, lis
                      "time": ["Starts", _text(listing.get("start_time")) or "not given"], "price": ["Price", _price(listing)]}
         if flag["verdict"] == "fix":
             quotes = [f'"{r["quote"]}"' for r in register.to_dict("records") if str(r["listing_id"]) == listing_id
-                      and r["field"] == field and not _yes(r["agrees"])]
+                      and r["field"] == field and parse_value(field, r["value"]) == parse_value(field, str(flag["value"]))]
             desk = [["Answer", f"Change the {FIELD_WORDS[field]}"], ["The map has", as_mapped[field][1]],
                     ["New value", str(flag["value"])], ["Words on the page", "; ".join(quotes) or "none kept"]]
         else:
