@@ -29,7 +29,7 @@ MENDED_ON = ("0", "6", "37", "65")          # the listings of the trials of 2026
 T1_COPIES = {"day": 50, "hour": 50, "venue": 50, "title": 25, "price": 25}
 WAY_B = {"unchanged": 60, "day": 10, "hour": 10, "venue": 20}
 SAMPLES_FILE = intake.DATA / "samples" / "part4a.json"
-SAMPLES_SHA256 = ""                         # of SAMPLES_FILE, written here when the draw is committed
+SAMPLES_SHA256 = "dbaf4505c7c1a34a9a0db5655f7d207eb19bb2448d9a1b42126630ff8d4d2b8d"   # of SAMPLES_FILE
 
 
 def _number(listing_id: str) -> tuple:
