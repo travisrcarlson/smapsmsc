@@ -1,4 +1,4 @@
-"""The forty final-test listings are shut out of every build step."""
+"""The final-test listings, the forty in place and the forty retired, are shut out of every build step."""
 import hashlib
 import json
 
@@ -17,10 +17,25 @@ def _with_pandas():
 
 def test_ids_file_has_forty_and_matches_its_hash():
     data = json.loads((DATA / "final_test" / "ids.json").read_text(encoding="utf-8"))
-    ids = data["ids"]
+    ids, retired = data["ids"], data.get("retired", [])
     assert len(ids) == 40 == len(set(ids)) and all(isinstance(i, str) for i in ids)
     assert hashlib.sha256("\n".join(sorted(ids)).encode()).hexdigest() == data["sha256_of_sorted_ids"]
-    assert guard.FINAL_IDS == frozenset(ids)
+    assert len(retired) == (40 if data.get("set") == 2 else 0) and not set(ids) & set(retired)
+    assert guard.FINAL_IDS == frozenset(ids) | frozenset(retired)
+
+
+def test_guard_refuses_both_sets(tmp_path, monkeypatch):
+    """Once a second forty is in place, the first stay shut out with them."""
+    (tmp_path / "final_test").mkdir()
+    (tmp_path / "final_test" / "ids.json").write_text(
+        json.dumps({"set": 2, "ids": ["900", "901"], "retired": ["3", "7"]}), encoding="utf-8")
+    both = guard._load_ids(root=tmp_path)
+    assert both == frozenset({"900", "901", "3", "7"})
+    monkeypatch.setattr(guard, "FINAL_IDS", both)
+    for one in (900, "3"):
+        with pytest.raises(guard.FinalTestLocked, match="tag draw: 1 of the final-test listings"):
+            guard.refuse_final([1, 2, one], "tag draw")
+    guard.refuse_final([1, 2, 899], "tag draw")
 
 
 def test_refuse_final_raises_and_names_the_step(monkeypatch):
@@ -28,7 +43,7 @@ def test_refuse_final_raises_and_names_the_step(monkeypatch):
     guard.refuse_final(["1", "2"], "tag draw")
     with pytest.raises(guard.FinalTestLocked, match="tag draw") as err:
         guard.refuse_final([1, 3, 7], "tag draw")       # ids arrive as numbers too
-    assert "2 of the forty" in str(err.value)
+    assert "2 of the final-test listings" in str(err.value)
 
 
 def test_guard_refuses_final_id_from_every_loader(tmp_path, monkeypatch):
