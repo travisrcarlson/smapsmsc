@@ -4,12 +4,16 @@ from urllib.parse import urlparse
 
 import email
 import io
+import json
 import urllib.request
 import urllib.response
+
+import pytest
 
 import intake
 from intake import read_direct as rd
 from intake.fetch import MAX_BYTES, MAX_REQ
+from intake.guard import FinalTestLocked
 from intake.read_direct import read_direct
 from intake.store import PageStore
 
@@ -469,3 +473,94 @@ def test_a_308_redirect_is_followed_on_every_python():
 
     with urllib.request.build_opener(Canned()).open("https://zaal.nl/agenda/a") as r:
         assert r.status == 200 and r.geturl() == "https://zaal.nl/agenda/a/" and b"Kerstconcert" in r.read()
+
+
+# ---- three folders: the build's, the first set's and the second set's
+
+def three_stores(root):
+    return (PageStore(root / "pages"), PageStore(root / "pages_final", sealed=True),
+            PageStore(root / "pages_final" / "second", sealed=True))
+
+
+def test_an_earlier_folders_page_does_not_count_as_done(tmp_path):
+    a, b = "https://zaal.nl/agenda/a", "https://zaal.nl/agenda/b"
+    web = Web({a: (200, a, page()), b: (200, b, page())})
+    build, first, second = three_stores(tmp_path)
+    run(build, web, links(a))                                                 # saved for the build on the 16th
+    run(first, web, links(b), at=T0 + timedelta(hours=2), beside=[build])     # and for the first set
+    asked = len(web.calls)
+    counts = run(second, web, links(a, b), at=T0 + timedelta(days=5), beside=[build, first])
+    assert counts["read"] == 2 and counts["already done"] == 0
+    assert web.calls[asked:] == ["https://zaal.nl/robots.txt", a, b]           # each read once more, on the draw day
+    assert second.done() == {a: "read", b: "read"} and build.done() == {a: "read"} and first.done() == {b: "read"}
+    counts = run(second, web, links(a, b), at=T0 + timedelta(days=5, hours=2), beside=[build, first])
+    assert counts["already done"] == 2 and len(web.calls) == asked + 3         # and once only in its own folder
+
+
+def test_a_refusal_in_any_folder_still_closes_the_site(tmp_path):
+    a, b = "https://zaal.nl/agenda/a", "https://anders.nl/agenda/b"
+    a2, b2 = "https://zaal.nl/agenda/a2", "https://anders.nl/agenda/b2"
+    web = Web({a: (403, a, b"Forbidden"), b: (403, b, b"Forbidden"), a2: (200, a2, page()), b2: (200, b2, page())})
+    build, first, second = three_stores(tmp_path)
+    run(build, web, links(a))                                                 # zaal.nl refused the build's read
+    run(first, web, links(b), beside=[build])                                 # anders.nl refused the first set's
+    asked = len(web.calls)
+    counts = run(second, web, links(a2, b2), at=T0 + timedelta(days=5), beside=[build, first])
+    assert len(web.calls) == asked and counts["blocked"] == 2
+    assert second.done() == {a2: "blocked", b2: "blocked"}
+
+
+def test_the_hours_budget_counts_all_three_folders(tmp_path):
+    for_build = [f"https://zaal.nl/agenda/{i}" for i in range(15)]
+    for_first = [f"https://zaal.nl/toets/{i}" for i in range(14)]
+    for_second = [f"https://zaal.nl/nieuw/{i}" for i in range(3)]
+    web = Web({u: (200, u, page()) for u in for_build + for_first + for_second})
+    build, first, second = three_stores(tmp_path)
+    run(build, web, links(*for_build))                                        # the robots file and 15 pages
+    run(first, web, links(*for_first), at=T0 + timedelta(minutes=5), beside=[build])      # and 15 requests more
+    assert len(web.calls) == MAX_REQ - 1 == 31
+    counts = run(second, web, links(*for_second), at=T0 + timedelta(minutes=10), beside=[build, first])
+    assert len(web.calls) == 31 and counts["waiting"] == 3                    # one request left this hour: no room
+    counts = run(second, web, links(*for_second), at=T0 + timedelta(minutes=61), beside=[build, first])
+    assert counts["read"] == 3 and len(web.calls) == 35                       # the build's sixteen are an hour old
+
+
+def a_data_folder(root, second: bool):
+    """A made-up data folder: the build snapshot's links, the final set's links, and the id file."""
+    for folder, row in (("snapshot/2026-12-16", "9000001,s,https://zaal.nl/agenda/a"),
+                        ("final_test", "9000002,s,https://zaal.nl/agenda/b")):
+        (root / folder).mkdir(parents=True)
+        (root / folder / "links.csv").write_text("listing_id,source_id,url\n" + row + "\n", encoding="utf-8")
+    ids = {"set": 2, "ids": ["9000002"], "retired": ["9000003"]} if second else {"ids": ["9000002"]}
+    (root / "final_test" / "ids.json").write_text(json.dumps(ids), encoding="utf-8")
+    return root
+
+
+def test_pages_option_saves_into_another_folder(tmp_path, monkeypatch):
+    data, clone = a_data_folder(tmp_path / "data", second=True), tmp_path / "clone" / "data"
+    monkeypatch.setattr(intake, "DATA", data)
+    seen = []
+    monkeypatch.setattr(rd, "read_direct", lambda rows, store, **kw: seen.append((rows, store, kw)) or {})
+    assert rd.main(["--final-test", "--pages", str(clone)]) == 0 and rd.main(["--final-test"]) == 0
+    assert rd.main(["--pages", str(clone)]) == 0
+    (rows, there, kw_there), (_, here, kw_here), (build_rows, build, kw_build) = seen
+    assert there.root == clone / "pages_final" / "second" and there.sealed
+    assert [(s.root, s.sealed) for s in kw_there["beside"]] == [(clone / "pages", False),
+                                                                 (clone / "pages_final", True)]
+    assert [row["url"] for row in rows] == ["https://zaal.nl/agenda/b"]        # the links are the code's own
+    assert here.root == data / "pages_final" / "second"
+    assert [s.root for s in kw_here["beside"]] == [data / "pages", data / "pages_final"]
+    assert build.root == clone / "pages" and not build.sealed
+    assert [(s.root, s.sealed) for s in kw_build["beside"]] == [(clone / "pages_final", True),
+                                                                 (clone / "pages_final" / "second", True)]
+    assert [row["url"] for row in build_rows] == ["https://zaal.nl/agenda/a"]
+
+
+def test_the_second_sealed_folder_cannot_be_opened_before_the_freeze(tmp_path, monkeypatch):
+    monkeypatch.setattr(intake, "DATA", a_data_folder(tmp_path / "data", second=True))
+    second, rows, beside = rd.stores_and_links(final_test=True)
+    u = rows[0]["url"]
+    assert run(second, Web({u: (200, u, page())}), rows, beside=beside)["read"] == 1
+    assert second.root == tmp_path / "data" / "pages_final" / "second" and second.has(u)
+    with pytest.raises(FinalTestLocked, match="sealed"):
+        second.open(u)

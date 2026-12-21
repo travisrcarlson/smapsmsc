@@ -7,12 +7,19 @@ after one refusal a site is not asked again; and a page that ends on another sit
 robots file was not read. The budget of 32 requests a site holds for any one hour, counted from the read log, so a
 run made in slices shares it; a site's gap between requests is kept from one run to the next in the same way, and a
 site with more than five seconds of it left waits for a later run. The build set's folder and the final test's
-sealed folder count as one for all of this: a site's budget, its gap and a refusal hold across both. A link is
-sent as a browser sends it, with a space or an accented letter percent-coded; an address that Python still will
-not send is logged as no request and given up after three tries. The city calendar is not read here (see
+sealed folders count as one for all of this: a site's budget, its gap and a refusal hold across them all. A link
+is sent as a browser sends it, with a space or an accented letter percent-coded; an address that Python still
+will not send is logged as no request and given up after three tries. The city calendar is not read here (see
 intake/read_calendar.py).
 
-    python -m intake.read_direct [--final-test] [--max-seconds N]
+"Each link is read once" holds within a folder. The second final set has a sealed folder of its own
+(store.sealed_root), so a link that the build or the first forty saved in December is read once more on the day
+of the second draw.
+
+    python -m intake.read_direct [--final-test] [--pages DIR] [--max-seconds N]
+
+--pages names the folder that holds pages/ and pages_final/ (data/ unless given): the pages can be saved beside
+the earlier ones in another copy of the repository, while the links are always the code's own.
 
 Only the standard library is used, so the reader runs wherever Python 3.10 or later does. It prints counts only.
 """
@@ -23,12 +30,13 @@ import sys
 import time
 import urllib.request
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from urllib.parse import quote, urlparse, urlsplit, urlunsplit
 
 import intake
 from intake.fetch import GAP, MAX_BYTES, MAX_REQ, Host, decode, refused, urllib_transport
 from intake.guard import refuse_final
-from intake.store import PageStore, miscounted, not_sent, same_site, site_of, utc_stamp
+from intake.store import PageStore, miscounted, not_sent, same_site, sealed_root, site_of, utc_stamp
 
 CALENDAR_SITES = ("denhaag.com",)        # read through Firecrawl, never directly
 NOT_HTML = (b"%PDF-", b"\x89PNG", b"\xff\xd8", b"GIF8", b"PK\x03\x04")
@@ -258,25 +266,33 @@ def csv_rows(path) -> list[dict]:
         return list(csv.DictReader(f))
 
 
-def stores_and_links(final_test: bool) -> tuple[PageStore, list[dict]]:
-    """The store and link rows for a run: the build set's, or the sealed final test's."""
+def stores_and_links(final_test: bool, pages: Path | None = None) -> tuple[PageStore, list[dict], list[PageStore]]:
+    """The store and link rows for a run, the build set's or the sealed final test's, and the stores beside it.
+
+    `pages` is the folder that holds pages/ and pages_final/ (data/ unless given). The link rows are always the
+    code's own. The stores beside are every other page folder there: their logs count for a site's manners."""
     data = intake.DATA
+    pages = Path(pages) if pages is not None else data
+    build, first = PageStore(pages / "pages"), PageStore(pages / "pages_final", sealed=True)
+    in_place = sealed_root(pages, data)
+    sealed = [first] if in_place == first.root else [first, PageStore(in_place, sealed=True)]
     if final_test:
-        return PageStore(data / "pages_final", sealed=True), csv_rows(data / "final_test" / "links.csv")
+        return sealed[-1], csv_rows(data / "final_test" / "links.csv"), [build] + sealed[:-1]
     day = sorted(p for p in (data / "snapshot").iterdir() if p.is_dir())[-1]
     rows = csv_rows(day / "links.csv")
     refuse_final((r["listing_id"] for r in rows), "read_direct")
-    return PageStore(data / "pages"), rows
+    return build, rows, sealed
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Read each listing's page once, directly, and save it.")
     ap.add_argument("--final-test", action="store_true", help="read the forty's pages into the sealed store")
+    ap.add_argument("--pages", type=Path, default=None,
+                    help="the folder that holds pages/ and pages_final/ (default: data/)")
     ap.add_argument("--max-seconds", type=float, default=None, help="stop cleanly after this many seconds")
     a = ap.parse_args(argv)
-    store, rows = stores_and_links(a.final_test)
-    other = PageStore(intake.DATA / ("pages" if a.final_test else "pages_final"), sealed=not a.final_test)
-    counts = read_direct(rows, store, max_seconds=a.max_seconds, beside=[other])
+    store, rows, beside = stores_and_links(a.final_test, a.pages)
+    counts = read_direct(rows, store, max_seconds=a.max_seconds, beside=beside)
     print(json.dumps(dict(sorted(counts.items())), indent=1))
     return 0
 

@@ -271,6 +271,58 @@ def test_check_form_refuses_rows_that_are_not_the_recorded_ids(tmp_path, capsys)
     assert capsys.readouterr().out == "" and not (tmp_path / "f.html").exists()
 
 
+def a_second_final_test(root, n=40):
+    """The made-up final test as a second set: the id file names the set, keeps a first set as retired, and a
+    draw record gives the draw day."""
+    order = a_final_test(root, n)
+    path = root / "final_test" / "ids.json"
+    ids = json.loads(path.read_text(encoding="utf-8"))
+    path.write_text(json.dumps(dict(ids, set=2, retired=["9001", "9002"])), encoding="utf-8")
+    (root / "final_test" / "draw_record.json").write_text(
+        json.dumps({"set": 2, "draw_day": "2026-12-21", "seed": 20261221}), encoding="utf-8")
+    return order
+
+
+def test_check_form_takes_a_new_venue_from_the_final_files(tmp_path, capsys):
+    a_final_test(tmp_path / "data", n=4)                                    # v1 and v2 are in the build snapshot
+    _write(tmp_path / "data" / "final_test" / "venues.csv", HEADS["venues"], [
+        {"id": "v1", "name": "Nieuwe Zaal", "address": "Plein 9", "town": "Delft"}])
+    cards = {c["id"]: c for c in payload_of(make_check_form(tmp_path / "f.html", data=tmp_path / "data"))["cards"]}
+    capsys.readouterr()
+    assert cards["9101"]["rows"][0] == ["Place", "Nieuwe Zaal, Plein 9, Delft"]       # the final set's own file
+    assert cards["9100"]["rows"][0] == ["Place", "Café Y, Laan 2, Delft"]             # not in it: the build's
+
+
+def test_check_form_has_forty_cards_from_the_second_set_and_prints_no_row(tmp_path, capsys):
+    order = a_second_final_test(tmp_path / "data")
+    out = make_check_form(tmp_path / "forms" / "final_check_2.html", data=tmp_path / "data")
+    printed = capsys.readouterr()
+    assert printed.out == "40 cards\n" and printed.err == ""                  # a count, and no row
+    data = payload_of(out)
+    assert data["form"] == "forty_check" and [c["id"] for c in data["cards"]] == order
+    assert data["heading"] == "SMAPS check of the second forty"
+    assert data["intro"][0] == ("These are the second forty, drawn on 2026-12-21. Check them by 2026-12-28: "
+                                "until then each still has a day ahead.")
+    a_final_test(tmp_path / "one")
+    first = payload_of(make_check_form(tmp_path / "forms" / "forty_check.html", data=tmp_path / "one"))
+    capsys.readouterr()
+    assert first["heading"] == "SMAPS check of the forty" and len(first["intro"]) == len(data["intro"]) - 1
+    assert first["form_id"] != data["form_id"]              # two forms: answers on one are not the other's
+
+
+def test_check_form_takes_an_out_file(tmp_path, capsys, monkeypatch):
+    import intake
+    a_second_final_test(tmp_path / "data")
+    monkeypatch.setattr(intake, "DATA", tmp_path / "data")
+    out = tmp_path / "elsewhere" / "final_check_2.html"
+    assert forms.main(["check", "--out", str(out)]) == 0
+    assert capsys.readouterr().out == f"40 cards\n{out}\n" and len(payload_of(out)["cards"]) == 40
+    assert forms.main(["check"]) == 0                                         # without it: the form's old place
+    assert (tmp_path / "data" / "forms" / "forty_check.html").exists()
+    capsys.readouterr()
+    assert forms.main(["check", "--out"]) == 2 and not capsys.readouterr().err
+
+
 # ---- the saved answers
 
 def stamp(second):

@@ -10,11 +10,14 @@ the answers in the browser as Travis goes, stamps every answer with the time, co
   time, place, title and price. Its rows are never printed, and its saved answers stay sealed until the checker
   is frozen (intake/guard.py); only their shape can be read before that.
 
-    python -m intake.forms sample | labels | check | shape <answers.json>
+The second forty (intake/final_set.py) get the same form under their own heading, with the day to check them by.
+
+    python -m intake.forms sample | labels | check [--out FILE] | shape <answers.json>
 """
 import hashlib
 import json
 import sys
+from datetime import date, timedelta
 from pathlib import Path
 from urllib.parse import quote_plus, urlparse
 
@@ -142,8 +145,13 @@ def make_label_form(tag_set: pd.DataFrame, listings: pd.DataFrame, venues: pd.Da
         ["page_gone", "The page is gone: I answered from the saved text"], False, definitions, cards, out)
 
 
+CHECK_WITHIN_DAYS = 7     # the second forty are checked within this many days of their draw (Amendment 2)
+
+
 def make_check_form(out: Path, data: Path | None = None) -> Path:
-    """The form for the fresh check of the forty, in the draw's order. Prints the number of cards and no row."""
+    """The form for the fresh check of the forty in place, in the draw's order. Prints the number of cards and
+    no row. A venue is shown as the final set's own venues.csv has it, and as the build snapshot has it where
+    that file does not hold it."""
     data = Path(data) if data is not None else intake.DATA
     final = data / "final_test"
     recorded = json.loads((final / "ids.json").read_text(encoding="utf-8"))
@@ -160,6 +168,15 @@ def make_check_form(out: Path, data: Path | None = None) -> Path:
     url_of = {row["listing_id"]: row["url"] for row in csv_rows(final / "links.csv")}
     snapshot = sorted(p for p in (data / "snapshot").iterdir() if p.is_dir())[-1]
     venue_of = {row["id"]: row for row in csv_rows(snapshot / "venues.csv")}
+    if (final / "venues.csv").exists():
+        venue_of.update({row["id"]: row for row in csv_rows(final / "venues.csv")})
+    heading, second = "SMAPS check of the forty", []
+    if recorded.get("set") == 2:
+        drawn = json.loads((final / "draw_record.json").read_text(encoding="utf-8"))["draw_day"]
+        by = (date.fromisoformat(drawn) + timedelta(days=CHECK_WITHIN_DAYS)).isoformat()
+        heading = "SMAPS check of the second forty"
+        second = [f"These are the second forty, drawn on {drawn}. Check them by {by}: until then each still has a "
+                  "day ahead."]
     cards = []
     for n, listing_id in enumerate(order, 1):
         listing = listings[listing_id]
@@ -177,7 +194,8 @@ def make_check_form(out: Path, data: Path | None = None) -> Path:
                                           + ([("Search for the venue's own page", search)] if on_calendar else [])),
                       "text": None})
     _write_form(
-        "forty_check", "SMAPS check of the forty",
+        "forty_check", heading,
+        second +
         ["Check each listing against the venue's own page, as the page is now. Give the address of the page you used, "
          "then say for each of the five things whether the map has it right.",
          "Where the link is the city calendar's, use the search link to find the venue's own page.",
@@ -277,8 +295,8 @@ def main(argv=None) -> int:
     forms_dir = intake.DATA / "forms"
     if args[:1] == ["sample"]:
         print(make_sample_form(forms_dir / "sample_labels.html"))
-    elif args[:1] == ["check"]:
-        print(make_check_form(forms_dir / "forty_check.html"))
+    elif args == ["check"] or (args[:2] == ["check", "--out"] and len(args) == 3):
+        print(make_check_form(Path(args[2]) if len(args) == 3 else forms_dir / "forty_check.html"))
     elif args[:1] == ["labels"]:
         tag_set = pd.read_csv(intake.DATA / "tag_set" / "tag_set.csv", dtype={"listing_id": str})
         definitions = (intake.ROOT / "docs" / "tag-definitions.md").read_text(encoding="utf-8")

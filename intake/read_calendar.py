@@ -32,7 +32,6 @@ from datetime import datetime, timezone
 from urllib.parse import urlparse
 from urllib.robotparser import RobotFileParser
 
-import intake
 from intake.fetch import refused, ssl_context
 from intake.read_direct import (Counts, adopt_saved, distinct_urls, gap_left, is_calendar, plain_address,
                                 stores_and_links)
@@ -289,9 +288,8 @@ def main(argv=None) -> int:
     if not key:
         print(NO_KEY)
         return 2
-    store, rows = stores_and_links(a.final_test)
-    other = PageStore(intake.DATA / ("pages" if a.final_test else "pages_final"), sealed=not a.final_test)
-    counts = read_calendar(rows, store, key, limit=a.limit, after_refusal=a.after_refusal, beside=[other])
+    store, rows, beside = stores_and_links(a.final_test)
+    counts = read_calendar(rows, store, key, limit=a.limit, after_refusal=a.after_refusal, beside=beside)
     print(json.dumps(dict(sorted(counts.items())), indent=1))
     used, asked = counts.get("credits_used"), counts.get("requests", 0)
     if isinstance(used, int) and used > asked:

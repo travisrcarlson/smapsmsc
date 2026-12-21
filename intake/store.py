@@ -6,7 +6,8 @@ or deleted: a second read of an address writes new files beside the first. Every
 log, and reading resumes from that log.
 
 The store of the forty final-test listings is sealed: pages can be written to it, but none can be opened before
-the freeze (see intake/guard.py).
+the freeze (see intake/guard.py). The first forty's pages are in pages_final/ itself; the second forty's, read
+on the day of their draw, are in pages_final/second/ (sealed_root).
 """
 import gzip
 import hashlib
@@ -15,7 +16,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 
-from intake.guard import FinalTestLocked, final_test_open
+import intake
+from intake.guard import IDS_FILE, FinalTestLocked, final_test_open
 from intake.pagetext import mask_html, page_record
 
 KEEP_HTML = True      # Travis, 2026-12-16: "yes please keep the html". False keeps the text alone
@@ -57,6 +59,18 @@ def site_of(url: str) -> str:
 def same_site(a: str, b: str) -> bool:
     """True when two addresses are on one site; http and https, and a leading 'www.', make no difference."""
     return bool(site_of(a)) and site_of(a) == site_of(b)
+
+
+def sealed_root(pages: Path, data: Path | None = None) -> Path:
+    """The sealed folder of the final set in place, under the folder that holds the saved pages.
+
+    While ids.json names the first forty it is pages_final/; once it names a second set, pages_final/second/. So
+    a link that an earlier folder holds is read once more for the second set, on the day of its draw: the final
+    test runs on the pages of that day. `pages` is the folder that holds pages/ and pages_final/; the id file is
+    the code's own (data/final_test/ids.json) unless `data` names another data folder."""
+    ids = Path(data or intake.DATA) / IDS_FILE
+    second = ids.exists() and json.loads(ids.read_text(encoding="utf-8")).get("set") == 2
+    return Path(pages) / "pages_final" / "second" if second else Path(pages) / "pages_final"
 
 
 class PageStore:

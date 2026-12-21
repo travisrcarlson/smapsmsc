@@ -19,7 +19,7 @@ import intake
 from intake.guard import FinalTestLocked, refuse_final
 from intake.read_direct import Counts, csv_rows, is_calendar, link_rows
 from intake.snapshot import load_links, load_listings, load_sources, load_venues
-from intake.store import FINAL, PageStore, page_key
+from intake.store import FINAL, PageStore, page_key, sealed_root
 
 COLUMNS = ["listing_id", "source_id", "key", "via", "outcome", "status", "read_at", "bytes", "chars", "masked",
            "truncated", "ended_elsewhere_on_site", "attempts"]
@@ -175,8 +175,9 @@ def main(argv=None) -> int:
     data.mkdir(parents=True, exist_ok=True)
     table.to_csv(data / "reads.csv", index=False, encoding="utf-8", lineterminator="\n")
     summary = summarise(table, load_listings(), load_venues(), load_sources())
-    if (data / "pages_final").exists():
-        summary["final_test"] = final_totals(PageStore(data / "pages_final", sealed=True),
+    sealed = sealed_root(data)                          # the folder of the final set in place
+    if sealed.exists():
+        summary["final_test"] = final_totals(PageStore(sealed, sealed=True),
                                              csv_rows(data / "final_test" / "links.csv"))
     write_summary(summary, intake.ROOT / "reports" / "read_summary.md")
     print(json.dumps({"as_of": summary["as_of"], "pages": summary["pages"]["by_outcome"],

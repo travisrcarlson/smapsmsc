@@ -39,3 +39,10 @@ def test_gitignore_covers_local_outputs():
     """Tables made on Travis's computer wait in data/local/ until they are brought into the repository."""
     assert _git("check-ignore", "-q", "data/local/evidence/2026-12-16/evidence.csv").returncode == 0
     assert _git("check-ignore", "-q", "data/evidence/2026-12-16/evidence.csv").returncode != 0
+
+
+def test_gitignore_covers_the_second_sealed_folder():
+    """The second final set's pages go to data/pages_final/second/, under the line that keeps the first set's out."""
+    for path in ("data/pages_final/second/0123456789abcdef.json", "data/pages_final/second/0123456789abcdef.html.gz",
+                 "data/pages_final/second/read_log.jsonl"):
+        assert _git("check-ignore", "-q", path).returncode == 0, path

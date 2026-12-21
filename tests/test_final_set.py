@@ -923,3 +923,24 @@ def test_the_recorded_draw_matches_the_sealed_map():
     if not (DATA / "final_test" / "draw_record.json").exists():
         pytest.skip("the second forty are not drawn yet")
     assert fs.remake(DATA) == {"frame": True, "sample": True, "files": True}
+
+
+def test_status_counts_the_second_folders_reads_by_kind(day, monkeypatch, capsys):
+    """With --pages: how the reads of the forty's pages ended, as counts by kind, from the sealed folder's log."""
+    from intake.store import PageStore
+    monkeypatch.setattr(intake, "DATA", day.data)
+    fs.make_draw(day.results, day.data, DAY)
+    fs.apply_draw(day.results, day.data)
+    links = [row["url"] for row in rows_of(day.final / "links.csv")]
+    clone = day.root / "clone" / "data"
+    second = PageStore(clone / "pages_final" / "second", sealed=True)
+    for url, outcome in zip(links, ("read", "read", "read", "blocked", "gone")):
+        second.log({"at": T0, "url": url, "host": "secret.example", "via": "direct", "outcome": outcome, "req": True})
+    PageStore(clone / "pages_final", sealed=True).log(
+        {"at": T0, "url": links[5], "host": "secret.example", "via": "direct", "outcome": "read", "req": True})
+    assert fs.main(["status", "--pages", str(clone)]) == 0
+    printed = capsys.readouterr()
+    said = json.loads(printed.out)
+    assert said["pages"] == {"folder": "pages_final/second", "links": 6, "pages": 6,
+                             "by_outcome": {"read": 3, "blocked": 1, "gone": 1, "not_read": 1}}
+    assert printed.err == "" and not any(secret in printed.out for secret in SECRETS)

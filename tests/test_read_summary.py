@@ -1,4 +1,6 @@
 """The read summary: one row a link and counts for the report, never a page's text, title or address."""
+import json
+
 import pytest
 
 pd = pytest.importorskip("pandas", reason="needs the pinned packages (Python 3.12 or later)")
@@ -180,3 +182,28 @@ def test_a_listing_with_two_links_counts_once_by_its_best_page(tmp_path):
     s = summarise(reads_table(a_store(tmp_path), links), listings, some_venues(), some_sources(), as_of="2026-12-17")
     assert s["pages"]["n"] == 3 and s["listings"]["n"] == 2
     assert s["listings"]["by_outcome"] == {"read": 1, "blocked": 1} and s["listings"]["readable"] == 1
+
+
+def test_read_summary_counts_the_set_in_place(tmp_path, monkeypatch, capsys):
+    import intake
+    from intake import read_summary as rs
+    data = tmp_path / "data"
+    a_store(data / "pages")
+    PageStore(data / "pages_final", sealed=True).log(entry(U[0], "gone", status=404))    # the first set's folder
+    a_store(data / "pages_final" / "second", sealed=True)                               # the second set's
+    (data / "final_test").mkdir(parents=True)
+    some_links().to_csv(data / "final_test" / "links.csv", index=False)
+    ids = data / "final_test" / "ids.json"
+    ids.write_text(json.dumps({"set": 2, "ids": ["9001"], "retired": ["8001"]}), encoding="utf-8")
+    monkeypatch.setattr(intake, "DATA", data)
+    monkeypatch.setattr(intake, "ROOT", tmp_path)
+    for name, frame in (("load_links", some_links()), ("load_listings", some_listings()),
+                        ("load_venues", some_venues()), ("load_sources", some_sources())):
+        monkeypatch.setattr(rs, name, lambda frame=frame: frame)
+    assert rs.main([]) == 0
+    assert json.loads(capsys.readouterr().out)["final_test"] == {
+        "links": 11, "pages": 10,
+        "by_outcome": {"read": 3, "gone": 1, "blocked": 1, "error": 1, "robots": 1, "not_read": 3}}
+    ids.write_text(json.dumps({"ids": ["9001"]}), encoding="utf-8")                     # the first set in place
+    assert rs.main([]) == 0
+    assert json.loads(capsys.readouterr().out)["final_test"]["by_outcome"] == {"gone": 1, "not_read": 9}

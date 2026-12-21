@@ -22,7 +22,8 @@ The steps, in the order of the draw day:
     python -m intake.final_set count --results DIR --day DAY who can be drawn, counted by the code
     python -m intake.final_set draw --results DIR --day DAY  the one draw: writes data/final_test/draw_record.json
     python -m intake.final_set apply --results DIR           the files in place, and the switch of sets
-    python -m intake.final_set status                        which set is in place, and the record's totals
+    python -m intake.final_set status [--pages DIR]          which set is in place, and the record's totals;
+                                                             with --pages, how the reads of its pages ended
 
 All queries are made first, the control totals at the start and again at the end. The results must carry one data
 version and equal control totals, every page must be there once, and each table must match the database's row
@@ -694,8 +695,11 @@ def remake(data: Path) -> dict:
     return {"frame": same_frame, "sample": same_sample, "files": files}
 
 
-def status(data: Path) -> dict:
-    """Which set is in place, and the totals of the recorded draw: counts, and yes or no."""
+def status(data: Path, pages: Path | None = None) -> dict:
+    """Which set is in place, and the totals of the recorded draw: counts, and yes or no.
+
+    With `pages`, the folder that holds pages/ and pages_final/, also how the reads of the set's pages ended, as
+    counts by kind from the sealed folder's log. No page is opened and no link is given."""
     data = Path(data)
     ids = json.loads((data / IDS).read_text(encoding="utf-8"))
     out = {"set": ids.get("set", 1), "n": len(ids["ids"]), "retired": len(ids.get("retired", ())), "draw": None}
@@ -709,6 +713,14 @@ def status(data: Path) -> dict:
         out["applied"] = "files" in record
         if out["applied"]:
             out["the_draw_made_again"] = remake(data)
+    if pages is not None:
+        from intake.store import PageStore, sealed_root      # here, so the draw's own steps need no page store
+        folder = sealed_root(pages, data)
+        done = PageStore(folder, sealed=True).done()
+        links = {row["url"] for row in _csv_rows(data / "final_test" / FILES["listing_source"])}
+        out["pages"] = {"folder": folder.relative_to(Path(pages)).as_posix(),
+                        "links": len(_csv_rows(data / "final_test" / FILES["listing_source"])), "pages": len(links),
+                        "by_outcome": dict(Counter(done.get(url, "not_read") for url in sorted(links)))}
     return out
 
 
@@ -736,7 +748,7 @@ def _run(args) -> str:
         return f"{got['drawn']} drawn\n" + said(got)
     if args.step == "apply":
         return said(apply_draw(args.results, intake.DATA))
-    return said(status(intake.DATA))
+    return said(status(intake.DATA, args.pages))
 
 
 def main(argv=None) -> int:
@@ -751,7 +763,8 @@ def main(argv=None) -> int:
         step.add_argument("--results", type=Path, required=True, help="the folder of saved results")
         if name in ("count", "draw"):
             step.add_argument("--day", required=True, help="the draw day, yyyy-mm-dd")
-    steps.add_parser("status", help="which set is in place, and the record's totals")
+    steps.add_parser("status", help="which set is in place, and the record's totals").add_argument(
+        "--pages", type=Path, help="the folder that holds pages/ and pages_final/: count how the reads ended")
     args = parser.parse_args(argv)
     try:
         said = _run(args)

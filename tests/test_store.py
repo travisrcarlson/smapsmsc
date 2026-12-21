@@ -6,6 +6,7 @@ import re
 
 import pytest
 
+import intake
 from intake import guard, store
 from intake.store import PageStore, page_key, same_site
 
@@ -138,3 +139,16 @@ def test_records_are_plain_json(tmp_path):
     assert record["final_url"] == URL + "?utm=1" and record["truncated"] is True and record["via"] == "firecrawl"
     assert record["read_at"].endswith("Z") and record["key"] == page_key(URL)
     assert record["html_file"] == page_key(URL) + ".html.gz"
+
+
+def test_the_second_set_has_its_own_sealed_folder(tmp_path, monkeypatch):
+    pages, data = tmp_path / "clone" / "data", tmp_path / "data"
+    assert store.sealed_root(pages, data) == pages / "pages_final"                    # no id file at all
+    (data / "final_test").mkdir(parents=True)
+    ids = data / "final_test" / "ids.json"
+    ids.write_text(json.dumps({"n": 2, "ids": ["3", "7"]}), encoding="utf-8")
+    assert store.sealed_root(pages, data) == pages / "pages_final"                    # the first set
+    ids.write_text(json.dumps({"set": 2, "n": 2, "ids": ["900", "901"], "retired": ["3", "7"]}), encoding="utf-8")
+    assert store.sealed_root(pages, data) == pages / "pages_final" / "second"
+    monkeypatch.setattr(intake, "DATA", data)
+    assert store.sealed_root(data) == data / "pages_final" / "second"                 # the code's own data folder
