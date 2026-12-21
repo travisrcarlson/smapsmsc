@@ -45,9 +45,18 @@ What the readers got, counted on 2026-12-16. Written by `python -m intake.read_s
 | s | 170 | 132 |
 | l | 4 | 4 |
 
-## The forty final-test listings (totals only)
+## The second forty of the final test (totals only)
 
-40 links on 40 pages. Their pages stay sealed until the checker is frozen.
+40 links on 40 pages, read on 2026-12-21. They were drawn on 2026-12-21. Their pages stay sealed until the checker is frozen.
+
+| Outcome | Pages |
+|---|---|
+| read | 38 |
+| blocked | 2 |
+
+## The first forty, retired from the final test (totals only)
+
+40 links on 40 pages. They are no longer this project's final test; their pages stay sealed.
 
 | Outcome | Pages |
 |---|---|
