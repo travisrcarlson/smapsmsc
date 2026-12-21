@@ -101,14 +101,18 @@ def test_csv_keeps_dutch_letters(tmp_path):
 
 
 def test_snapshot_counts_match_control_totals():
+    """The build set and the first final set together are what the database held on the snapshot's day. Once a
+    second final set is in place, the first set's files are kept in data/final_test/first/."""
     meta = snapshot.snapshot_meta()
     day = DATA / "snapshot" / meta["day"]
+    first = DATA / "final_test" / "first"
+    first = first if first.exists() else DATA / "final_test"
     for table, name in ex.FILES.items():
         rows = []
-        for path in (day / name, DATA / "final_test" / name):
+        for path in (day / name, first / name):
             if path.exists():
                 with open(path, encoding="utf-8-sig", newline="") as f:
                     rows += list(csv.DictReader(f))
         key = ex.ID_COL.get(table, "id")
-        assert len(rows) == meta["control"][table]["rows"], table
-        assert sum(len(r[key]) for r in rows) == meta["control"][table]["id_len_sum"], table
+        counted = {"rows": len(rows), "id_len_sum": sum(len(r[key]) for r in rows)}      # numbers, never a row
+        assert counted == meta["control"][table], table
