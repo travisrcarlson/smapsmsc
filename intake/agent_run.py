@@ -4,12 +4,15 @@ be committed.
     python -m intake.agent_run --trial            # six cases: three doubtful listings and one planted day,
                                                   # hour and venue error. Needs OPENAI_API_KEY in the terminal
     python -m intake.agent_run --real             # the doubtful listings as they are
+    python -m intake.agent_run --t1               # part 4a's sample of planted copies (intake/samples.py)
+    python -m intake.agent_run --wayb             # part 4a's sample of rows that the gate passes
+    python -m intake.agent_run --again            # the doubtful listings once more, beside their first runs
     python -m intake.agent_run --trial --standin  # the chosen cases with a scripted model: no key, nothing sent,
                                                   # nothing saved, counts only
     python -m intake.agent_run --show ID          # the shape of a saved run: never the text a tool returned
 
 --pages DIR names the folder of saved pages (data/pages/ unless given), --cap-usd the batch's limit in dollars
-(0.50 unless given) and --folder where the runs are saved (data/local/agent/trial/ or .../real/ unless given).
+(BATCHES unless given) and --folder where the runs are saved (data/local/agent/<batch>/ unless given).
 
 A run's files stay on the computer that ran it, in a folder that git ignores: <listing id>_<kind>_result.json
 (the run's row, the agent's note and its register) and <listing id>_<kind>_trace.jsonl. A trace holds what the
@@ -36,7 +39,7 @@ from pathlib import Path
 import pandas as pd
 
 import intake
-from intake import agent, cases
+from intake import agent, cases, samples
 from intake import verdict as vd
 from intake.evidence import chosen_pages, is_missing, write_csv
 from intake.guard import _head_commit, refuse_final
@@ -45,7 +48,8 @@ from intake.snapshot import load_links, load_listings, load_occurrences, load_ve
 from intake.store import PageStore
 
 WORST_RUN_USD = 0.06             # what one run can cost at the limits of intake/agent.py
-CAP_USD = 0.50                   # a batch's limit unless --cap-usd gives another
+CAP_USD = 0.50                   # the limit of the trial and of the doubtful listings
+BATCHES = {"trial": CAP_USD, "real": CAP_USD, "t1": 1.50, "wayb": 0.75, "again": CAP_USD}   # each batch's limit in dollars
 TRIAL = {"unchanged": 3, "day": 1, "hour": 1, "venue": 1}
 FATAL_ERRORS = ("AuthenticationError", "PermissionDeniedError", "NotFoundError", "BadRequestError")
 # Error codes with which the API refuses every further call until something is changed at OpenAI: no credit, or a
@@ -207,7 +211,8 @@ def publish(folder: Path, out: Path) -> dict:
     verdicts: dict[str, int] = {}
     for row in rows:
         verdicts[row["verdict"]] = verdicts.get(row["verdict"], 0) + 1
-    info = {"model": agent.MODEL, "reasoning_effort": agent.REASONING_EFFORT,
+    info = {"batch": batch.get("batch"), "samples_sha256": batch.get("samples_sha256"),
+            "model": agent.MODEL, "reasoning_effort": agent.REASONING_EFFORT,
             "openai_library": batch.get("openai_library"), "python": batch.get("python"), "commit": batch.get("commit"),
             "inputs_sha": inputs_sha(), "runs": len(rows),
             "runs_with_these_inputs": sum(row["inputs_sha"] == inputs_sha() for row in rows),
@@ -302,6 +307,21 @@ def pick(doubtful: pd.DataFrame, which: str) -> pd.DataFrame:
                      ignore_index=True)
 
 
+def batch_rows(name: str, doubtful: pd.DataFrame, drawn: dict | None) -> pd.DataFrame:
+    """The rows of a batch. The trial's are picked by rule; those of part 4a's batches are the draw's. The doubtful
+    listings as they are can be run without a draw, and must be the draw's where there is one."""
+    if name == "trial":
+        return pick(doubtful, name)
+    if drawn is None:
+        if name != "real":
+            raise ValueError("the samples file (data/samples/part4a.json) is missing")
+        return pick(doubtful, name)
+    rows = samples.rows_of(drawn, name, doubtful)
+    if name in ("real", "again") and list(rows["listing_id"]) != list(pick(doubtful, "real")["listing_id"]):
+        raise ValueError("the doubtful listings are not those of the samples file")
+    return rows
+
+
 def make_cases(rows: pd.DataFrame, store: PageStore, record: dict | None = None) -> list:
     """The cases of a batch's rows. Planted copies are made again from the snapshot and the saved pages, as
     intake.planted made them; when their counts are not those of the committed record, nothing is run."""
@@ -386,8 +406,11 @@ def main(argv=None) -> int:
     which = ap.add_mutually_exclusive_group()
     which.add_argument("--trial", action="store_true", help="six cases: three doubtful listings and one planted day, hour and venue error")
     which.add_argument("--real", action="store_true", help="the doubtful listings as they are")
+    which.add_argument("--t1", action="store_true", help="part 4a's sample of doubtful planted copies")
+    which.add_argument("--wayb", action="store_true", help="part 4a's sample of rows that the gate passes")
+    which.add_argument("--again", action="store_true", help="the doubtful listings once more, in a folder of their own")
     ap.add_argument("--pages", type=Path, default=None, help="the folder of saved pages (default: data/pages/)")
-    ap.add_argument("--cap-usd", type=float, default=CAP_USD, help="the batch's limit in US dollars (default: 0.50)")
+    ap.add_argument("--cap-usd", type=float, default=None, help="the batch's limit in US dollars (default: the batch's own)")
     ap.add_argument("--standin", action="store_true", help="a scripted model: no key, nothing sent, nothing saved")
     ap.add_argument("--show", metavar="ID", default=None, help="print the shape of the saved runs of a listing")
     ap.add_argument("--folder", type=Path, default=None, help="where the runs are saved (default: data/local/agent/<batch>/)")
@@ -395,12 +418,13 @@ def main(argv=None) -> int:
     reconfigure = getattr(sys.stdout, "reconfigure", None)
     if reconfigure is not None:          # a console that cannot show a letter prints its code point and goes on
         reconfigure(errors="backslashreplace")
-    name = "real" if a.real else "trial"
-    folder = a.folder or default_folder(name)
+    name = next((n for n in BATCHES if getattr(a, n)), None)
+    folder = a.folder or default_folder(name or "trial")
     if a.show is not None:
         return _show(folder, a.show)
-    if not (a.trial or a.real):
-        ap.error("give --trial or --real, or --show ID")
+    if name is None:
+        ap.error("give a batch (" + ", ".join(f"--{n}" for n in BATCHES) + "), or --show ID")
+    cap = BATCHES[name] if a.cap_usd is None else a.cap_usd
     if not a.standin and not os.environ.get("OPENAI_API_KEY"):
         print("OPENAI_API_KEY is not set in this terminal, so nothing was run. Without a key only --standin and "
               "--show run.")
@@ -410,23 +434,25 @@ def main(argv=None) -> int:
         print("Nothing was run: a sealed folder of the final test is not for the agent before the freeze.")
         return 3
     scores, rules, planted_rules, kept, record = tables()
-    rows = pick(cases.doubtful(scores, rules, planted_rules, kept), name)
     try:
+        drawn = samples.load_samples() if name != "trial" and samples.SAMPLES_FILE.exists() else None
+        rows = batch_rows(name, cases.doubtful(scores, rules, planted_rules, kept), drawn)
         made = make_cases(rows, PageStore(pages), record)
     except ValueError as error:
         print(f"Nothing was run: {error}.")
         return 3
-    print(f"{len(rows)} doubtful rows were picked, and {len(made)} of them have a page that was read.")
+    print(f"{len(rows)} rows were picked, and {len(made)} of them have a page that was read.")
     if a.standin:
         print(json.dumps(standin_counts(made), indent=1))
         return 0
     model, library = client()
     folder.mkdir(parents=True, exist_ok=True)
-    (folder / "batch.json").write_text(json.dumps({"cap_usd": a.cap_usd, "openai_library": library,
+    (folder / "batch.json").write_text(json.dumps({"batch": name, "cap_usd": cap, "samples_sha256":
+                                                   samples.SAMPLES_SHA256 if drawn else None, "openai_library": library,
                                                    "python": platform.python_version(), "commit": _head_commit(),
                                                    "started": agent.utc_now()}, indent=1) + "\n",
                                        encoding="utf-8", newline="\n")
-    table = run_batch(made, model, folder, a.cap_usd)
+    table = run_batch(made, model, folder, cap)
     info = publish(folder, folder)
     print(json.dumps({"runs in this batch": int(len(table)), "runs in the folder": info["runs"],
                       "verdicts": info["verdicts"], "fallbacks": info["fallbacks"], "errors": info["errors"],

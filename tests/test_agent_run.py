@@ -9,7 +9,7 @@ import pytest
 pd = pytest.importorskip("pandas", reason="needs the pinned packages (Python 3.12 or later)")
 
 import intake  # noqa: E402
-from intake import agent, guard, planted  # noqa: E402
+from intake import agent, guard, planted, samples  # noqa: E402
 from intake import agent_run as ar  # noqa: E402
 from intake.cases import Case  # noqa: E402
 
@@ -286,6 +286,7 @@ def made_up(monkeypatch, tmp_path):
     planted_rules = pd.DataFrame([{"listing_id": "105", "kind": "day", "why": "day_not_on_page"},
                                   {"listing_id": "101", "kind": "day", "why": "day_not_on_page"}])
     monkeypatch.setattr(ar, "tables", lambda: (scores, rules, planted_rules, "trees", record))
+    monkeypatch.setattr(samples, "SAMPLES_FILE", tmp_path / "no_samples.json")
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     return ["--pages", str(tmp_path / "pages"), "--folder", str(tmp_path / "runs")], scores, rules, planted_rules
 
@@ -378,3 +379,114 @@ def test_runs_are_saved_under_data_local():
         assert git.returncode == 0
         tracked = subprocess.run(["git", "check-ignore", "-q", "data/agent/2026-12-21/trial/results.csv"], cwd=intake.ROOT)
         assert tracked.returncode != 0                                         # the three files may be committed
+
+
+# ---- the batches of part 4a
+
+DRAWN = {"real": [["101", "unchanged"], ["102", "unchanged"], ["105", "unchanged"], ["107", "unchanged"], ["108", "unchanged"]],
+         "t1": [["101", "day"], ["101", "hour"]], "wayb": [["103", "unchanged"], ["101", "venue"]]}
+HOLD = [[FIND], [submit("hold", reason="page_unclear")]]
+
+
+def with_samples(monkeypatch, tmp_path):
+    """The made-up command, with a made-up samples file whose checksum is the one in the code."""
+    args, *tables = made_up(monkeypatch, tmp_path)
+    path = tmp_path / "part4a.json"
+    monkeypatch.setattr(samples, "SAMPLES_FILE", path)
+    monkeypatch.setattr(samples, "SAMPLES_SHA256", samples.write_samples(DRAWN, path))
+    return args[:2], path
+
+
+def with_client(monkeypatch, runs, usage=None):
+    client = scripted(*[HOLD] * runs, usage=usage)
+    monkeypatch.setenv("OPENAI_API_KEY", "set-for-this-test-only")
+    monkeypatch.setattr(ar, "client", lambda: (client, "0.0-test"))
+    return client
+
+
+def test_each_batch_runs_its_own_rows_into_its_own_folder(tmp_path, monkeypatch, capsys):
+    pages, _ = with_samples(monkeypatch, tmp_path)
+    monkeypatch.setattr(ar, "default_folder", lambda name: tmp_path / "agent" / name)
+    for name, rows in (("real", DRAWN["real"]), ("t1", DRAWN["t1"]), ("wayb", DRAWN["wayb"]), ("again", DRAWN["real"])):
+        with_client(monkeypatch, len(rows))
+        assert ar.main([f"--{name}", *pages]) == 0
+        table = pd.read_csv(tmp_path / "agent" / name / "results.csv", dtype=str, encoding="utf-8-sig")
+        assert sorted(map(tuple, table[["listing_id", "kind"]].values)) == sorted(map(tuple, rows)), name
+    assert sorted(p.name for p in (tmp_path / "agent").iterdir()) == ["again", "real", "t1", "wayb"]
+    assert "Kerstconcert" not in capsys.readouterr().out
+
+
+def test_way_b_cases_carry_no_reason(tmp_path, monkeypatch):
+    with_samples(monkeypatch, tmp_path)
+    scores, rules, planted_rules, kept, record = ar.tables()
+    rows = ar.batch_rows("wayb", ar.cases.doubtful(scores, rules, planted_rules, kept), samples.load_samples())
+    made = ar.make_cases(rows, tc.PageStore(tmp_path / "pages"), record)
+    assert [(c.listing_id, c.kind, c.why) for c in made] == [("103", "unchanged", ""), ("101", "venue", "")]
+    assert all("no reason was given; it was picked for a routine check" in agent.opening_message(c, 12) for c in made)
+
+
+def test_again_runs_the_real_rows_once_more_and_keeps_the_first_runs(tmp_path, monkeypatch):
+    pages, _ = with_samples(monkeypatch, tmp_path)
+    monkeypatch.setattr(ar, "default_folder", lambda name: tmp_path / "agent" / name)
+    with_client(monkeypatch, 5)
+    assert ar.main(["--real", *pages]) == 0
+    before = {p.name: p.read_bytes() for p in (tmp_path / "agent" / "real").iterdir()}
+    client = with_client(monkeypatch, 5)
+    assert ar.main(["--again", *pages]) == 0
+    assert client.calls == 10                                                   # every row was run, none taken from real
+    assert {p.name: p.read_bytes() for p in (tmp_path / "agent" / "real").iterdir()} == before
+
+
+def test_each_batch_has_its_own_cap(tmp_path, monkeypatch):
+    assert ar.BATCHES == {"trial": 0.50, "real": 0.50, "t1": 1.50, "wayb": 0.75, "again": 0.50}
+    pages, _ = with_samples(monkeypatch, tmp_path)
+    for name, cap in ar.BATCHES.items():
+        with_client(monkeypatch, 6)
+        assert ar.main([f"--{name}", *pages, "--folder", str(tmp_path / name)]) == 0
+        assert json.loads((tmp_path / name / "run_info.json").read_text(encoding="utf-8"))["cap_usd"] == cap
+    with_client(monkeypatch, 6)
+    assert ar.main(["--t1", *pages, "--folder", str(tmp_path / "other"), "--cap-usd", "0.2"]) == 0
+    assert json.loads((tmp_path / "other" / "run_info.json").read_text(encoding="utf-8"))["cap_usd"] == 0.2
+
+
+def test_the_runner_refuses_a_samples_file_that_was_changed(tmp_path, monkeypatch, capsys):
+    pages, path = with_samples(monkeypatch, tmp_path)
+    path.write_text(path.read_text(encoding="utf-8") + " ", encoding="utf-8")
+    client = with_client(monkeypatch, 6)
+    for name in ("real", "t1", "wayb", "again"):
+        for extra in ([], ["--standin"]):
+            assert ar.main([f"--{name}", *extra, *pages, "--folder", str(tmp_path / name)]) == 3
+            assert "samples" in capsys.readouterr().out and not (tmp_path / name).exists()
+    path.unlink()
+    for name in ("t1", "wayb", "again"):
+        assert ar.main([f"--{name}", *pages, "--folder", str(tmp_path / name)]) == 3
+        assert "samples" in capsys.readouterr().out
+    assert client.calls == 0
+
+
+def test_the_real_rows_must_be_those_of_the_draw(tmp_path, monkeypatch, capsys):
+    pages, path = with_samples(monkeypatch, tmp_path)
+    path.unlink()
+    monkeypatch.setattr(samples, "SAMPLES_SHA256", samples.write_samples({**DRAWN, "real": DRAWN["real"][:4]}, path))
+    client = with_client(monkeypatch, 6)
+    assert ar.main(["--real", *pages, "--folder", str(tmp_path / "real")]) == 3
+    assert client.calls == 0 and "Nothing was run" in capsys.readouterr().out
+
+
+def test_run_info_names_the_batch_and_the_samples(tmp_path, monkeypatch):
+    pages, _ = with_samples(monkeypatch, tmp_path)
+    for name in ("trial", "real", "t1", "wayb", "again"):
+        with_client(monkeypatch, 6)
+        assert ar.main([f"--{name}", *pages, "--folder", str(tmp_path / name)]) == 0
+        info = json.loads((tmp_path / name / "run_info.json").read_text(encoding="utf-8"))
+        assert info["batch"] == name
+        assert info["samples_sha256"] == (None if name == "trial" else samples.SAMPLES_SHA256)
+
+
+def test_the_standin_runs_every_batch_without_a_key(tmp_path, monkeypatch, capsys):
+    pages, _ = with_samples(monkeypatch, tmp_path)
+    monkeypatch.setattr(ar, "client", lambda: pytest.fail("no client may be made"))
+    for name, n in (("trial", 6), ("real", 5), ("t1", 2), ("wayb", 2), ("again", 5)):
+        assert ar.main([f"--{name}", "--standin", *pages, "--folder", str(tmp_path / name)]) == 0
+        printed = capsys.readouterr().out
+        assert f'"cases": {n},' in printed and "Kerstconcert" not in printed and not (tmp_path / name).exists()
