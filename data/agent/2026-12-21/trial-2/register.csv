@@ -1,0 +1,13 @@
+﻿listing_id,kind,n,field,value,quote,agrees,step
+0,day,1,day,2026-12-18,vrijdag 18 december,False,3
+0,day,2,time,19:00,19:00 - 22:00,True,3
+0,day,3,price,0.00,Bibliotheek Den Haag Gratis,True,4
+0,hour,1,day,2026-12-18,vrijdag 18 december,True,3
+0,hour,2,time,19:00,19:00 - 22:00,False,4
+0,hour,3,price,0.00,Bibliotheek Den Haag Gratis,True,7
+0,venue,1,day,2026-12-18,vrijdag 18 december,True,3
+0,venue,2,time,19:00,19:00 - 22:00,True,3
+0,venue,3,price,0.00,Bibliotheek Den Haag Gratis,True,4
+65,unchanged,1,day,2026-12-17,donderdag 17 december,True,7
+65,unchanged,2,time,19:00,donderdag 17 december 19:00,True,8
+65,unchanged,3,price,35.00,"Vanaf € 35,00",True,10

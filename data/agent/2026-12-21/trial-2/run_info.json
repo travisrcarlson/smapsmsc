@@ -1,0 +1,23 @@
+{
+ "model": "gpt-6-luna",
+ "reasoning_effort": "medium",
+ "openai_library": "3.37.0",
+ "python": "3.13.0",
+ "commit": "701e76690d1b2190a4f90d49be8ddf6f9f073758",
+ "inputs_sha": "a44d4a8f5600",
+ "runs": 6,
+ "runs_with_these_inputs": 6,
+ "errors": 0,
+ "fallbacks": 0,
+ "verdicts": {
+  "fix": 2,
+  "hold": 3,
+  "pass": 1
+ },
+ "cost_usd": 0.013792,
+ "spent_usd": 0.013792,
+ "cap_usd": 0.5,
+ "finished": "2026-12-21T20:38:13+00:00",
+ "results_sha256": "85699e112e70b0a71c6700867aa943d5ae2c3849dd906f9747cc7b3281c1870f",
+ "register_sha256": "077a03212836f5cff27d25afd1cdbf10c8b3334a80dc514b8703fa971433facb"
+}

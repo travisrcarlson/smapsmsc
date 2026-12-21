@@ -1,0 +1,7 @@
+﻿listing_id,kind,why,verdict,field,value,reason,supported,fallback,error,restored,claims,quote_failures,vetoes,tool_errors,instructions,model_calls,tool_calls,input_tokens,cached_tokens,cache_write_tokens,output_tokens,reasoning_tokens,cost_usd,seconds,model,inputs_sha
+0,day,day_not_on_page; model,fix,day,2026-12-18,,False,False,,True,3,1,0,0,0,5,9,9384,6979,2390,441,175,0.001393,6.1,gpt-6-luna,a44d4a8f5600
+0,hour,model,fix,time,19:00,,False,False,,True,3,1,0,0,0,9,10,17392,14584,2781,634,360,0.002491,9.9,gpt-6-luna,a44d4a8f5600
+0,venue,model,hold,,,page_disagrees,True,False,,,3,1,0,0,0,5,7,8412,6144,2253,577,325,0.00134,7.1,gpt-6-luna,a44d4a8f5600
+6,unchanged,model,hold,,,page_disagrees,False,False,,,0,0,0,0,0,4,9,7844,5079,2753,557,263,0.001259,12.0,gpt-6-luna,a44d4a8f5600
+37,unchanged,model,hold,,,not_on_page,False,False,,,0,0,0,0,0,5,15,11784,8292,3477,707,342,0.001826,11.0,gpt-6-luna,a44d4a8f5600
+65,unchanged,double_disagrees,pass,,,,True,False,,,3,2,1,0,0,12,13,37309,32777,4496,1639,1259,0.005483,19.2,gpt-6-luna,a44d4a8f5600
