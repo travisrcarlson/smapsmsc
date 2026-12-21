@@ -146,7 +146,7 @@ Sources: the hubs of P1 to P6 and [[P6 Design]].
 - **Environment.** Python 3.13, as in P6.
 - **Model.** `gpt-6-luna` at medium reasoning effort, the model P6 ran ([[P6 Design of Autonomous and Semi-Autonomous Agentic Workflows#Decisions]]).
 
-> [!question] Whether OpenAI still offers `gpt-6-luna`. The answer will come from OpenAI's model list when part 3 is built.
+Whether OpenAI still offers `gpt-6-luna` was looked up on 2026-12-21, the day part 3a was built: OpenAI's [model page](https://developers.openai.com/api/docs/models/gpt-6-luna) lists the model, marks it "Latest" and names no closing date (read through a fetch tool's account of the page). Whether Travis's key may use it shows in the first call of his trial ([[P7s Implementation Plan]], Task 22).
 
 > [!question] A cap of USD 10 on his OpenAI key for 7s. Claude's estimate: about USD 1.70 for the tests and about USD 5 if every listing is tagged, at P6's recorded cost of at most USD 0.005 a run. The answer will come from Travis before part 3's runs.
 
@@ -300,6 +300,7 @@ Travis's time for the new check is answered by the check itself. By his saves on
 - For Amendment 2: Travis's words in `P7s interview.md`, questions 26 and 27; the SMAPS database, read on 2026-12-20 by queries that return counts (863 listings, 437 of them at the two sources read by hand); the platform's repository at `ce0dcc4`, with its design note of 2026-12-20 on keeping the gatherer's container for a whole run, and Cloudflare's documentation as that note cites it; his approval of 2026-12-21 in question 28; the platform's tables after the run of 2026-12-21, read that day by queries that return counts.
 - For the draw of 21 December: his go-ahead in `P7s interview.md`, question 29; `data/final_test/draw_record.json` in the repository from `415c463` (the seed, the day, the rules, the counts, and the checksums of the queries and of the files); the read log of the second sealed folder in his clone, counted by code; `P7s build record.md`, the sections on 21 December.
 - For his check of 21 December: his words in `P7s interview.md`, question 30; the shape of his saved files, read that evening by `python -m intake.forms shape` (counts and times only); `P7s build record.md`, calls 184 to 188.
+- For the model on 2026-12-21: OpenAI's [model page for gpt-6-luna](https://developers.openai.com/api/docs/models/gpt-6-luna), read that day through a fetch tool's account of the page; `P7s build record.md`, call 203.
 
 ### The rubric's 14 rows, and where each is met
 
