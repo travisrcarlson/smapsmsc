@@ -397,10 +397,14 @@ def main(argv=None) -> int:
         print("OPENAI_API_KEY is not set in this terminal, so nothing was run. Without a key only --standin and "
               "--show run.")
         return 2
+    pages = Path(a.pages or intake.DATA / "pages")
+    if "pages_final" in pages.parts:
+        print("Nothing was run: a sealed folder of the final test is not for the agent before the freeze.")
+        return 3
     scores, rules, planted_rules, kept, record = tables()
     rows = pick(cases.doubtful(scores, rules, planted_rules, kept), name)
     try:
-        made = make_cases(rows, PageStore(a.pages or intake.DATA / "pages"), record)
+        made = make_cases(rows, PageStore(pages), record)
     except ValueError as error:
         print(f"Nothing was run: {error}.")
         return 3

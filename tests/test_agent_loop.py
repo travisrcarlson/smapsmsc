@@ -171,6 +171,22 @@ def test_reasoning_items_go_back_to_the_model_but_not_into_the_trace():
     assert trace[1]["output"][0] == {"type": "reasoning", "id": "rs_1", "encrypted_content": "[omitted]"}
 
 
+def test_a_tool_call_without_a_name_is_answered_not_raised():
+    class Odd(agent.StandInModel):
+        def create(self, **request):
+            response = super().create(**request)
+            if self.calls == 1:
+                response.output.append({"type": "function_call", "arguments": "{}"})      # no name and no call_id
+            return response
+
+    client = Odd([[FIND], [HOLD]])
+    session, trace, _, stats = agent.run_agent(case(), client)
+    assert session.final["verdict"] == "hold" and session.final["fallback"] is False and stats["model_calls"] == 2
+    assert len(session.tool_errors) == 1 and "Unknown tool" in session.tool_errors[0]["error"]
+    answered = [i for i in client.seen[1]["input"] if isinstance(i, dict) and i.get("type") == "function_call_output"]
+    assert len(answered) == 2
+
+
 def test_the_agent_imports_without_the_openai_library():
     code = ("import sys; sys.modules['openai'] = None; "
             "import intake.agent, intake.verdict, intake.cases; print('imported')")

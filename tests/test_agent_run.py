@@ -332,6 +332,15 @@ def test_the_runner_refuses_final_ids(tmp_path, monkeypatch):
         ar.main(["--trial", "--standin", *args])
 
 
+def test_the_sealed_folders_are_not_for_the_agent(tmp_path, monkeypatch, capsys):
+    args, *_ = made_up(monkeypatch, tmp_path)
+    for sealed in (tmp_path / "data" / "pages_final", tmp_path / "data" / "pages_final" / "second"):
+        sealed.mkdir(parents=True, exist_ok=True)
+        assert ar.main(["--real", "--standin", "--pages", str(sealed), "--folder", str(tmp_path / "runs")]) == 3
+        assert "sealed" in capsys.readouterr().out
+    assert ar.main(["--real", "--standin", *args]) == 0
+
+
 def test_runs_are_saved_under_data_local():
     assert ar.default_folder("trial") == intake.DATA / "local" / "agent" / "trial"
     assert ar.default_folder("real") == intake.DATA / "local" / "agent" / "real"

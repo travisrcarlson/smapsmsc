@@ -41,6 +41,8 @@ SNIPPET = 200                    # characters of page text around a place
 AROUND = 1200                    # characters of page text that read_around gives
 WORDS_MAX = 80                   # characters that find_on_page looks for
 NOTE_MAX = 300                   # characters of the agent's note
+DOUBLES_MAX = 10                 # listings that see_double shows; `more` counts the rest
+TITLE_MAX = 120                  # characters of another listing's title in a tool's result
 DAYS_SHOWN = 10                  # of a listing's days in the opening message
 VERDICTS = ["pass", "fix", "hold"]
 
@@ -84,8 +86,8 @@ TOOLS = [
      "description": "Return the venue's other listings on the map: title, next day and start time, at most 20.",
      "parameters": strict_object({})},
     {"type": "function", "name": "see_double", "strict": True,
-     "description": "Return the listings that the map's own rule calls the same event as this one, with their day, "
-                    "time and price and in what they differ from it.",
+     "description": "Return the listings that the map's own rule calls the same event as this one, at most 10, with "
+                    "their day, time and price and in what they differ from it; `more` counts any further ones.",
      "parameters": strict_object({})},
     {"type": "function", "name": "record", "strict": True,
      "description": "Record what the page says about one fact of this event, in the page's exact words. The quote "
@@ -136,6 +138,12 @@ def _window(text: str, at: int, size: int) -> tuple[int, str]:
 
 def _amount(value) -> str:
     return f"{float(value):.2f}"
+
+
+def _short(row: dict) -> dict:
+    """Another listing as a tool shows it: its title cut at TITLE_MAX characters."""
+    title = row.get("title")
+    return {**row, "title": title[:TITLE_MAX] if isinstance(title, str) else title}
 
 
 class Session:
@@ -203,10 +211,11 @@ class Session:
         return {"from": start, "to": start + len(piece), "of": len(text), "text": piece}
 
     def venue_listings(self):
-        return {"venue": self.case.listing.get("venue"), "listings": self.case.others[:OTHERS_MAX]}
+        return {"venue": self.case.listing.get("venue"), "listings": [_short(o) for o in self.case.others[:OTHERS_MAX]]}
 
     def see_double(self):
-        return {"doubles": self.case.doubles}
+        doubles = self.case.doubles
+        return {"doubles": [_short(d) for d in doubles[:DOUBLES_MAX]], "more": max(0, len(doubles) - DOUBLES_MAX)}
 
     def record(self, field, value, quote):
         kept, reason = vd.check_claim(field, value, quote, self.case.text)
@@ -366,19 +375,20 @@ def run_agent(case: Case, client, max_steps: int = MAX_STEPS) -> tuple[Session, 
             continue
         for n, call in enumerate(calls):
             data = as_dict(call)
+            name, call_id = str(data.get("name") or ""), str(data.get("call_id") or "")
             try:
                 args = json.loads(data.get("arguments") or "{}")
-            except json.JSONDecodeError:
+            except (json.JSONDecodeError, TypeError):
                 args = None
             if n < CALLS_A_TURN:
-                result = session.dispatch(data["name"], args)
+                result = session.dispatch(name, args)
                 stats["tool_calls"] += 1
             else:
                 refused = {"error": f"Only the first {CALLS_A_TURN} tool calls of a turn are run. Make this call again."}
-                session.tool_errors.append({"step": step, "tool": str(data["name"])[:40], "error": refused["error"]})
+                session.tool_errors.append({"step": step, "tool": name[:40], "error": refused["error"]})
                 result = json.dumps(refused)
-            input_items.append({"type": "function_call_output", "call_id": data["call_id"], "output": result})
-            trace.append({"event": "tool", "step": step, "name": data["name"], "arguments": args,
+            input_items.append({"type": "function_call_output", "call_id": call_id, "output": result})
+            trace.append({"event": "tool", "step": step, "name": name[:40], "arguments": args,
                           "result": json.loads(result)})
         if session.final is not None:
             break

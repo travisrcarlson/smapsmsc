@@ -80,8 +80,24 @@ def test_venue_listings_are_the_cases_others():
 
 def test_see_double_says_what_differs():
     seen = call(agent.Session(case(doubles=[DOUBLE])), "see_double")
-    assert seen == {"doubles": [DOUBLE]} and seen["doubles"][0]["differs"] == ["time"]
-    assert call(agent.Session(case()), "see_double") == {"doubles": []}
+    assert seen == {"doubles": [DOUBLE], "more": 0} and seen["doubles"][0]["differs"] == ["time"]
+    assert call(agent.Session(case()), "see_double") == {"doubles": [], "more": 0}
+
+
+def test_what_the_listing_tools_return_is_bounded():
+    many = [dict(DOUBLE, title=f"Kerstconcert {n}") for n in range(25)]
+    session = agent.Session(case(doubles=many, why="double_disagrees"))
+    seen = call(session, "see_double")
+    assert agent.DOUBLES_MAX == 10 and len(seen["doubles"]) == 10 and seen["more"] == 15
+    assert len(session.case.doubles) == 25                                    # the coded check still sees them all
+    long = [{"title": "T" * 500, "day": "2026-12-18", "time": "19:30"}]
+    listed = call(agent.Session(case(others=long * 30)), "venue_listings")
+    assert agent.TITLE_MAX == 120 and all(len(o["title"]) == 120 for o in listed["listings"])
+    assert len(json.dumps(listed)) < 4500
+    doubled = call(agent.Session(case(doubles=[dict(DOUBLE, title="T" * 500)] * 30)), "see_double")
+    assert all(len(d["title"]) == 120 for d in doubled["doubles"]) and len(json.dumps(doubled)) < 3000
+    assert call(agent.Session(case(others=[{"title": None, "day": "2026-12-18", "time": None}])), "venue_listings")["listings"] == \
+        [{"title": None, "day": "2026-12-18", "time": None}]
 
 
 # ---- the register
