@@ -1,8 +1,9 @@
-"""The two answer forms, and reading their saved answers.
+"""The three answer forms, and reading their saved answers.
 
 Each form is one file that opens in a browser and stands alone: no outside script, nothing sent anywhere. It keeps
 the answers in the browser as Travis goes, stamps every answer with the time, counts what is left, and saves a
-.json file. What it collects is his: the tag labels of the tag set, and the fresh check of the forty.
+.json file. What it collects is his: the tag labels of the tag set, the fresh check of the forty, and his judging of
+the desk's holds and fixes (T2).
 
 - The label form shows a listing's title, venue, days, start time, price text, link and saved page text. It does
   not show the map's own guesses (type, source category, kids, suits, part, learn), nor how a listing was drawn.
@@ -10,9 +11,13 @@ the answers in the browser as Travis goes, stamps every answer with the time, co
   time, place, title and price. Its rows are never printed, and its saved answers stay sealed until the checker
   is frozen (intake/guard.py); only their shape can be read before that.
 
+- The form for the desk's holds and fixes shows a listing, what the desk says of it and the saved page text. It holds
+  page text and the agent's notes, so it is made on the computer that ran the batch, under data/forms/ only, and is
+  never committed. The answers saved from it hold his choices and his own notes.
+
 The second forty (intake/final_set.py) get the same form under their own heading, with the day to check them by.
 
-    python -m intake.forms sample | labels | check [--out FILE] | shape <answers.json>
+    python -m intake.forms sample | labels | check [--out FILE] | flags | shape <answers.json>
 """
 import hashlib
 import json
@@ -21,12 +26,16 @@ from datetime import date, timedelta
 from pathlib import Path
 from urllib.parse import quote_plus, urlparse
 
+import numpy as np
 import pandas as pd
 
 import intake
+from intake.evidence import chosen_pages
 from intake.guard import FinalTestLocked, final_test_open, refuse_final
 from intake.read_direct import csv_rows, is_calendar
-from intake.snapshot import load_links, load_listings, load_venues
+from intake.match import visible
+from intake.model import share_of
+from intake.snapshot import load_links, load_listings, load_occurrences, load_venues
 from intake.store import PageStore, utc_stamp
 
 YES_NO = [["yes", "Yes"], ["no", "No"], ["cant_tell", "Can't tell"]]
@@ -36,7 +45,22 @@ LABEL_QUESTIONS = [("kid", "Kid friendly", YES_NO), ("date", "Date night", YES_N
                     [["watch", "Watch"], ["join", "Take part"], ["both", "Both"], ["cant_tell", "Can't tell"]])]
 RIGHT_WRONG = [["right", "Right"], ["wrong", "Wrong"], ["not_said", "The page does not say"]]
 CHECK_QUESTIONS = [("day", "Day"), ("time", "Start time"), ("place", "Place"), ("title", "Title"), ("price", "Price")]
-KINDS = ("tag_labels", "forty_check")
+SETTLED_NOT = ["not_settled", "The page does not settle it"]
+HOLD_QUESTIONS = [{"key": "hold_right", "label": "Is the listing right as the map has it?", "says_when": None,
+                   "options": [["yes", "Yes"], ["no", "No"], SETTLED_NOT]},
+                  {"key": "what", "label": "What is wrong? The main thing; put anything else in the note.", "says_when": None,
+                   "only_when": ["hold_right", "no"],
+                   "options": [["day", "Day"], ["time", "Start time"], ["place", "Place"], ["title", "Title"], ["price", "Price"],
+                               ["not_this_event", "The page is not about this event"]]}]
+FIX_QUESTIONS = [{"key": "fix_right", "label": "Is the new value right?", "says_when": None,
+                  "options": [["yes", "Yes"], ["map_right", "No, the map's value was right"],
+                              ["neither", "No, neither is right"], SETTLED_NOT]}]
+FLAGS_MAX = 30
+FIELD_WORDS = {"day": "day", "time": "start time", "price": "price"}
+REASON_WORDS = {"page_disagrees": "the page shows another place or title for this event",
+                "not_on_page": "the event is not on the page", "wrong_event": "the page is about another event",
+                "page_unclear": "the page does not settle whether the listing is right", "other": "another reason, in its note"}
+KINDS = ("tag_labels", "forty_check", "flag_check")
 TEMPLATE = Path(__file__).with_name("form_template.html")
 MANY_DAYS = 8
 
@@ -217,6 +241,94 @@ def make_sample_form(out: Path, n: int = 5) -> Path:
     return out
 
 
+def _yes(value) -> bool:
+    return value is True or value == "True"
+
+
+def pick_flags(results: pd.DataFrame, seed: int = 20261222, n: int = FLAGS_MAX) -> pd.DataFrame:
+    """The desk's answers for Travis to judge: every fix, then holds at random until there are n. A fallback is a hold;
+    a run that ended on an error of the API is no answer. Takes the rows of the batch `real`."""
+    refuse_final(results["listing_id"], "pick_flags")
+    rng, picked = np.random.default_rng(seed), []
+    for verdict in ("fix", "hold"):
+        rows = results[(results["verdict"] == verdict) & (results["error"].fillna("").astype(str) == "")]
+        rows = rows.iloc[sorted(range(len(rows)), key=lambda i: (len(str(rows.iloc[i]["listing_id"])), str(rows.iloc[i]["listing_id"])))]
+        room = n - sum(len(part) for part in picked)
+        chosen = rng.choice(len(rows), size=min(room, len(rows)), replace=False) if len(rows) else []
+        picked.append(rows.iloc[sorted(int(i) for i in chosen)] if len(rows) > room else rows)
+    return pd.concat(picked, ignore_index=True)
+
+
+def make_flag_form(flags: pd.DataFrame, register: pd.DataFrame, notes: dict, listings: pd.DataFrame, occurrences: pd.DataFrame,
+                   venues: pd.DataFrame, links: pd.DataFrame, store: PageStore, out: Path) -> Path:
+    """The form for judging the desk's holds and fixes: one card a flag, in the order of `flags`. It holds page text,
+    so it is written under data/forms/ only."""
+    refuse_final(flags["listing_id"], "make_flag_form")
+    if store.sealed:
+        raise FinalTestLocked("make_flag_form: the sealed store of the final test is not for the judging form")
+    if not Path(out).resolve().is_relative_to((intake.DATA / "forms").resolve()):
+        raise ValueError("make_flag_form: the form holds page text, so it is written under data/forms/ only")
+    by_id = {str(r["id"]): r for r in listings.to_dict("records")}
+    venue_of = {str(r["id"]): r for r in venues.to_dict("records")}
+    days: dict[str, list[str]] = {}
+    for r in occurrences.to_dict("records"):
+        days.setdefault(str(r["listing_id"]), []).append(_text(r["day"]))
+    page_of, cards = chosen_pages(links, store), []
+    for n, flag in enumerate(flags.to_dict("records"), 1):
+        listing_id = str(flag["listing_id"])
+        listing, field = by_id[listing_id], _text(flag.get("field"))
+        venue, url = venue_of.get(str(listing.get("venue_id")), {}), _text(page_of.get(listing_id, (None,))[0])
+        as_mapped = {"day": _days_as_the_map_has_them(listing, sorted(days.get(listing_id, []))),
+                     "time": ["Starts", _text(listing.get("start_time")) or "not given"], "price": ["Price", _price(listing)]}
+        if flag["verdict"] == "fix":
+            quotes = [f'"{r["quote"]}"' for r in register.to_dict("records") if str(r["listing_id"]) == listing_id
+                      and r["field"] == field and not _yes(r["agrees"])]
+            desk = [["Answer", f"Change the {FIELD_WORDS[field]}"], ["The map has", as_mapped[field][1]],
+                    ["New value", str(flag["value"])], ["Words on the page", "; ".join(quotes) or "none kept"]]
+        else:
+            reason = ("the check ended without an answer" if _yes(flag.get("fallback"))
+                      else REASON_WORDS.get(_text(flag.get("reason")), REASON_WORDS["other"]))
+            desk = [["Answer", "Hold: a person should look"], ["Reason", reason]]
+        if notes.get(listing_id):
+            desk.append(["Its note", str(notes[listing_id])])
+        cards.append({"id": listing_id, "n": n, "title": _text(listing.get("title")) or "",
+                      "rows": [["Place", _joined(venue.get("name"), venue.get("address"), venue.get("town"))], *as_mapped.values()],
+                      "desk": desk, "asks": [q["key"] for q in (FIX_QUESTIONS if flag["verdict"] == "fix" else HOLD_QUESTIONS)],
+                      "links": _web_links([("The listing's page", url)]),
+                      "text": visible(store.open(url)["text"]) if url and store.has(url) else None})
+    return _write_form(
+        "flag_check", "SMAPS check of the desk's holds and fixes",
+        ["Each card shows a listing as the map has it, and what the desk says of it. Open the listing's page and judge for "
+         "yourself; the desk can be wrong.",
+         "If the page is gone or has changed, answer from the saved page text, which is the page that the desk read, and tick the box."],
+        [*HOLD_QUESTIONS, *FIX_QUESTIONS], ["page_gone", "Page gone, answered from the saved text"], False, None, cards, Path(out))
+
+
+def _flags_command() -> int:
+    """Makes the judging form from the batch `real` on this computer. Prints the number of cards and the path."""
+    from intake import samples
+    runs = intake.DATA / "local" / "agent" / "real"
+    if not (runs / "results.csv").exists():
+        print("There are no runs to judge yet: run python -m intake.agent_run --real first.")
+        return 1
+    read = lambda name: pd.read_csv(runs / name, dtype=str, keep_default_na=False, encoding="utf-8-sig")
+    results, info = read("results.csv"), json.loads((runs / "run_info.json").read_text(encoding="utf-8"))
+    drawn = {str(i) for i, _ in samples.load_samples()["real"]}
+    finished = set(results.loc[results["error"] == "", "listing_id"])
+    if info.get("samples_sha256") != samples.SAMPLES_SHA256 or finished != drawn:
+        print(f"The batch is not finished ({len(finished & drawn)} of {len(drawn)} listings), so no form was made: run "
+              "python -m intake.agent_run --real again.")
+        return 1
+    flags, notes = pick_flags(results), {}
+    for listing_id in flags["listing_id"]:
+        saved = runs / f"{listing_id}_unchanged_result.json"
+        notes[str(listing_id)] = json.loads(saved.read_text(encoding="utf-8")).get("note") or ""
+    out = make_flag_form(flags, read("register.csv"), notes, load_listings(), load_occurrences(), load_venues(), load_links(),
+                         PageStore(intake.DATA / "pages"), intake.DATA / "forms" / "flag_check.html")
+    print(f"{len(flags)} cards\n{out}")
+    return 0
+
+
 # ---- reading saved answers
 
 def is_complete(kind: str, answer: dict | None) -> bool:
@@ -224,6 +336,9 @@ def is_complete(kind: str, answer: dict | None) -> bool:
     value = lambda key: ((answer or {}).get(key) or {}).get("value")
     if kind == "tag_labels":
         return all(value(key) for key, _, _ in LABEL_QUESTIONS)
+    if kind == "flag_check":             # a card asks about a fix or about a hold, never about both
+        return bool(value("fix_right")) or value("hold_right") in ("yes", "not_settled") or (
+            value("hold_right") == "no" and bool(value("what")))
     if value("page_gone") is True:
         return True
     return bool(value("page_used")) and all(
@@ -233,7 +348,7 @@ def is_complete(kind: str, answer: dict | None) -> bool:
 def _saved(path: Path) -> dict:
     saved = json.loads(Path(path).read_text(encoding="utf-8"))
     if saved.get("form") not in KINDS or not isinstance(saved.get("answers"), dict):
-        raise ValueError("this is not a file saved by one of the two forms")
+        raise ValueError("this is not a file saved by one of the forms")
     if set(saved["answers"]) - {str(i) for i in saved.get("cards", [])}:
         raise ValueError("the file holds answers for listings that are not on the form")
     return saved
@@ -242,6 +357,8 @@ def _saved(path: Path) -> dict:
 def _allowed(kind: str) -> dict[str, set]:
     if kind == "tag_labels":
         return {key: {value for value, _ in options} for key, _, options in LABEL_QUESTIONS}
+    if kind == "flag_check":
+        return {q["key"]: {value for value, _ in q["options"]} for q in (*HOLD_QUESTIONS, *FIX_QUESTIONS)}
     return {key: {value for value, _ in RIGHT_WRONG} for key, _ in CHECK_QUESTIONS}
 
 
@@ -276,6 +393,27 @@ def read_answers(path: Path, kind: str) -> pd.DataFrame:
     return table
 
 
+def t2_rows(answers: pd.DataFrame, flags: pd.DataFrame) -> dict:
+    """T2's rows, each as [count, of, share, the Wilson interval's two ends]. Takes his answers and the flags that were on
+    the form. A card that is not finished is counted as not judged."""
+    if sorted(answers["listing_id"].astype(str)) != sorted(flags["listing_id"].astype(str)):
+        raise ValueError("t2_rows: the answers are not the ones of these flags")
+    verdict_of = {str(i): v for i, v in zip(flags["listing_id"], flags["verdict"])}
+    done = [r for r in answers.to_dict("records") if r["complete"]]
+    holds, fixes = ([r for r in done if verdict_of[r["listing_id"]] == v] for v in ("hold", "fix"))
+    part = lambda rows, key, value: share_of(sum(r[key] == value for r in rows), len(rows))
+    wrong = [r["what"] for r in holds if r["hold_right"] == "no"]
+    return {"holds": {"judged": len(holds), "the listing was wrong": part(holds, "hold_right", "no"),
+                      "the listing was right": part(holds, "hold_right", "yes"),
+                      "the page does not settle it": part(holds, "hold_right", "not_settled"),
+                      "what was wrong": {what: wrong.count(what) for what in sorted(set(wrong))}},
+            "fixes": {"judged": len(fixes), "the new value is right": part(fixes, "fix_right", "yes"),
+                      "the map's value was right": part(fixes, "fix_right", "map_right"),
+                      "neither is right": part(fixes, "fix_right", "neither"),
+                      "the page does not settle it": part(fixes, "fix_right", "not_settled")},
+            "not judged": len(answers) - len(done)}
+
+
 def answers_shape(path: Path) -> dict:
     """How far a saved file is, in counts and times only: no answer, note or address is returned."""
     saved = _saved(path)
@@ -303,6 +441,8 @@ def main(argv=None) -> int:
         out = make_label_form(tag_set, load_listings(), load_venues(), load_links(), PageStore(intake.DATA / "pages"),
                               definitions, forms_dir / "tag_labels.html")
         print(f"{len(tag_set)} cards\n{out}")
+    elif args == ["flags"]:
+        return _flags_command()
     elif args[:1] == ["shape"] and len(args) == 2:
         print(json.dumps(answers_shape(Path(args[1])), indent=1))
     else:

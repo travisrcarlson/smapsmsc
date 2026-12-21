@@ -45,6 +45,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 dl { display: grid; grid-template-columns: max-content 1fr; gap: .1rem .9rem; margin: .4rem 0; }
 dt { color: var(--muted); }
 dd { margin: 0; overflow-wrap: anywhere; }
+.desk { margin: .7rem 0; padding: .5rem .8rem; border-radius: 6px; background: var(--tint); }
+.desk h3 { font-size: 1rem; margin: 0; }
 .links { margin: .3rem 0; display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; }
 a { color: var(--accent); overflow-wrap: anywhere; }
 .muted { color: var(--muted); }
@@ -123,8 +125,14 @@ function valueOf(answer, key) {
   return answer && answer[key] ? answer[key].value : undefined;
 }
 
+// The questions of a judged card that count: what is wrong is asked only when the listing is not right.
+function asked(questionKeys, answer) {
+  return questionKeys.filter(function (k) { return k !== "what" || valueOf(answer, "hold_right") === "no"; });
+}
+
 // The same rule as is_complete in intake/forms.py.
 function isComplete(kind, questionKeys, answer) {
+  if (kind === "flag_check") return asked(questionKeys, answer).every(function (k) { return Boolean(valueOf(answer, k)); });
   if (kind === "tag_labels") return questionKeys.every(function (k) { return Boolean(valueOf(answer, k)); });
   if (valueOf(answer, "page_gone") === true) return true;
   return Boolean(valueOf(answer, "page_used")) && questionKeys.every(function (k) {
@@ -135,6 +143,7 @@ function isComplete(kind, questionKeys, answer) {
 
 function leftToAnswer(kind, questionKeys, answer) {
   if (isComplete(kind, questionKeys, answer)) return 0;
+  if (kind === "flag_check") return asked(questionKeys, answer).filter(function (k) { return !valueOf(answer, k); }).length;
   let left = 0;
   questionKeys.forEach(function (k) {
     const v = valueOf(answer, k);
@@ -179,9 +188,15 @@ if (typeof document !== "undefined") (function () {
   const keys = data.questions.map(function (q) { return q.key; });
   const storeKey = "smaps:" + data.form + ":" + data.form_id;
   const byId = {};
+  const cardOf = {};
+  data.cards.forEach(function (c) { cardOf[c.id] = c; });
   let state = newState();
   let storageWorks = true;
   let unsaved = false;
+
+  function keysOf(card) { return card.asks || keys; }      // a judged card asks its own questions, the others all
+
+  function done(card) { return isComplete(data.form, keysOf(card), state.answers[card.id]); }
 
   function el(tag, props, children) {
     const node = document.createElement(tag);
@@ -231,20 +246,22 @@ if (typeof document !== "undefined") (function () {
   }
 
   function count() {
-    const done = data.cards.filter(function (c) { return isComplete(data.form, keys, state.answers[c.id]); }).length;
-    document.getElementById("count").textContent = done + " of " + data.cards.length + " done";
+    const finished = data.cards.filter(done).length;
+    document.getElementById("count").textContent = finished + " of " + data.cards.length + " done";
     const progress = document.getElementById("progress");
     progress.max = data.cards.length || 1;
-    progress.value = done;
+    progress.value = finished;
   }
 
   function refresh(id) {
     const card = byId[id];
     const mine = state.answers[id];
-    const left = leftToAnswer(data.form, keys, mine);
+    const left = leftToAnswer(data.form, keysOf(cardOf[id]), mine);
     card.section.className = left === 0 ? "card done" : "card";
     card.badge.textContent = left === 0 ? "done" : left + " to answer";
     data.questions.forEach(function (q) {
+      if (!card.radios[q.key]) return;
+      if (q.only_when) card.groups[q.key].hidden = valueOf(mine, q.only_when[0]) !== q.only_when[1];
       const chosen = valueOf(mine, q.key);
       card.radios[q.key].forEach(function (radio) {
         radio.checked = radio.value === chosen;
@@ -282,6 +299,15 @@ if (typeof document !== "undefined") (function () {
     });
     section.appendChild(list);
 
+    if (card.desk) {
+      const desk = el("dl");
+      card.desk.forEach(function (row) {
+        desk.appendChild(el("dt", {textContent: row[0]}));
+        desk.appendChild(el("dd", {textContent: row[1]}));
+      });
+      section.appendChild(el("div", {className: "desk"}, [el("h3", {textContent: "What the desk says"}), desk]));
+    }
+
     const links = el("p", {className: "links"});
     card.links.forEach(function (link) {
       if (!/^https?:\/\//i.test(link[1])) return;
@@ -296,17 +322,18 @@ if (typeof document !== "undefined") (function () {
       const folded = el("details", {}, [el("summary", {textContent: "Saved page text (" + card.text.length + " characters)"}), shown]);
       folded.addEventListener("toggle", function () { if (folded.open && !shown.textContent) shown.textContent = card.text; });
       section.appendChild(folded);
-    } else if (data.form === "tag_labels") {
+    } else if (data.form !== "forty_check") {
       section.appendChild(el("p", {className: "muted", textContent: "No saved page text for this listing."}));
     }
 
-    const mine = {section: section, badge: badge, heading: heading, radios: {}, says: {}, pageUsed: null};
+    const mine = {section: section, badge: badge, heading: heading, radios: {}, groups: {}, says: {}, pageUsed: null};
     if (data.ask_page_used) {
       const used = textField(card.id, "page_used", "Address of the page you used", "field", false);
       mine.pageUsed = used.input;
       section.appendChild(used.label);
     }
     data.questions.forEach(function (q) {
+      if (keysOf(card).indexOf(q.key) < 0) return;
       const options = el("div", {className: "options"});
       mine.radios[q.key] = q.options.map(function (option) {
         const radio = el("input", {type: "radio", name: card.id + ":" + q.key, value: option[0]});
@@ -315,6 +342,7 @@ if (typeof document !== "undefined") (function () {
         return radio;
       });
       const group = el("fieldset", {}, [el("legend", {textContent: q.label}), options]);
+      mine.groups[q.key] = group;
       if (q.says_when) {
         mine.says[q.key] = textField(card.id, q.key + "_says", "What the page says", "field says", false);
         group.appendChild(mine.says[q.key].label);
@@ -332,7 +360,7 @@ if (typeof document !== "undefined") (function () {
   }
 
   function nextUnanswered() {
-    const open = data.cards.filter(function (c) { return !isComplete(data.form, keys, state.answers[c.id]); });
+    const open = data.cards.filter(function (c) { return !done(c); });
     if (!open.length) { say("Every listing is done. Press Save answers.", false); return; }
     const below = open.filter(function (c) { return byId[c.id].section.getBoundingClientRect().top > 120; });
     const target = byId[(below[0] || open[0]).id];
@@ -357,8 +385,8 @@ if (typeof document !== "undefined") (function () {
     document.body.removeChild(link);
     setTimeout(function () { URL.revokeObjectURL(address); }, 10000);
     unsaved = false;
-    const done = data.cards.filter(function (c) { return isComplete(data.form, keys, state.answers[c.id]); }).length;
-    say("Saved as " + name + " at " + now.toLocaleTimeString() + ": " + done + " of " + data.cards.length + " done. Keep this file; it is the record.", false);
+    const finished = data.cards.filter(done).length;
+    say("Saved as " + name + " at " + now.toLocaleTimeString() + ": " + finished + " of " + data.cards.length + " done. Keep this file; it is the record.", false);
   }
 
   function loadFile(file) {

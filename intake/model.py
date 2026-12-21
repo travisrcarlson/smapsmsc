@@ -208,7 +208,11 @@ def wilson(k: int, n: int, z: float = 1.959964) -> tuple[float | None, float | N
 
 
 def _count(flags) -> list:
-    k, n = int(np.sum(flags)), int(len(flags))
+    return share_of(int(np.sum(flags)), int(len(flags)))
+
+
+def share_of(k: int, n: int) -> list:
+    """[count, of, share, the Wilson 95% interval's two ends], to four decimals; nothing for the last three when n is 0."""
     low, high = wilson(k, n)
     return [k, n, round(k / n, 4) if n else None, None if low is None else round(low, 4),
             None if high is None else round(high, 4)]

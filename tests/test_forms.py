@@ -469,3 +469,181 @@ def test_what_the_form_saves_is_what_python_reads(tmp_path):
     table = read_answers(path, "tag_labels").set_index("listing_id")
     assert table.loc["9003", "kid"] == "yes" and table.loc["9003", "note"] == "een zaal"
     assert answers_shape(path)["started"] == 1 and answers_shape(path)["untouched"] == 1
+
+
+# ---- the form for judging the desk's holds and fixes (T2)
+
+def desk_runs(holds=4, fixes=2, passes=1):
+    """Made-up rows of the batch `real`, as text."""
+    rows, answers = [], ["hold"] * holds + ["fix"] * fixes + ["pass"] * passes
+    for n, verdict in enumerate(answers):
+        fix = verdict == "fix"
+        rows.append({"listing_id": str(7000 + n), "kind": "unchanged", "verdict": verdict, "field": "time" if fix else "",
+                     "value": "20:00" if fix else "", "reason": "page_disagrees" if verdict == "hold" else "",
+                     "fallback": "False", "error": ""})
+    return pd.DataFrame(rows)
+
+
+def a_flag_form(tmp_path, monkeypatch, note="De pagina noemt een andere zaal. " + NASTY, **changes):
+    monkeypatch.setattr(forms.intake, "DATA", tmp_path)
+    flags = pd.DataFrame([{"listing_id": "9001", "verdict": "fix", "field": "time", "value": "19:30", "reason": "", "fallback": "False"},
+                          {"listing_id": "9002", "verdict": "hold", "field": "", "value": "", "reason": "page_disagrees", "fallback": "False"},
+                          {"listing_id": "9003", "verdict": "hold", "field": "", "value": "", "reason": "", "fallback": "True"}])
+    register = pd.DataFrame([{"listing_id": "9001", "field": "time", "value": "19:30", "quote": "Aanvang 19:30 uur", "agrees": "False"},
+                             {"listing_id": "9001", "field": "day", "value": "2026-12-20", "quote": "zondag 20 december", "agrees": "True"}])
+    occurrences = pd.DataFrame({"listing_id": ["9001"], "day": pd.to_datetime(["2026-12-20"])})
+    parts = dict(flags=flags, register=register, notes={"9001": "Begint eerder.", "9002": note}, listings=some_listings(),
+                 occurrences=occurrences, venues=some_venues(), links=some_links(), store=a_store(tmp_path / "pages"),
+                 out=tmp_path / "forms" / "flag_check.html")
+    parts.update(changes)
+    return forms.make_flag_form(**parts)
+
+
+def test_flags_are_every_fix_and_then_holds_up_to_thirty():
+    runs = desk_runs(holds=40, fixes=5, passes=9)
+    flags = forms.pick_flags(runs)
+    assert forms.FLAGS_MAX == 30 == len(flags) and list(flags["verdict"]) == ["fix"] * 5 + ["hold"] * 25
+    assert forms.pick_flags(runs.sample(frac=1, random_state=3)).equals(flags)                  # the same draw from any order
+    assert not forms.pick_flags(runs, seed=1).equals(flags)
+    assert len(forms.pick_flags(desk_runs(holds=4, fixes=2))) == 6                              # all there are
+    assert list(forms.pick_flags(desk_runs(holds=5, fixes=40))["verdict"]) == ["fix"] * 30
+    cut = desk_runs()
+    cut.loc[0, "error"] = "APIConnectionError"
+    assert "7000" not in set(forms.pick_flags(cut)["listing_id"])                                # a failed call is no answer
+
+
+def test_flag_form_shows_the_desks_answer_and_asks_by_verdict(tmp_path, monkeypatch):
+    data = payload_of(a_flag_form(tmp_path, monkeypatch))
+    fix, hold, fell_back = data["cards"]
+    assert data["form"] == "flag_check" and [c["n"] for c in data["cards"]] == [1, 2, 3]
+    assert ["Starts", "20:00"] in fix["rows"] and ["Day", "2026-12-20"] in fix["rows"]           # the map's own value
+    assert fix["desk"] == [["Answer", "Change the start time"], ["The map has", "20:00"], ["New value", "19:30"],
+                           ["Words on the page", '"Aanvang 19:30 uur"'], ["Its note", "Begint eerder."]]
+    assert hold["desk"][:2] == [["Answer", "Hold: a person should look"],
+                                ["Reason", "the page shows another place or title for this event"]]
+    assert hold["desk"][2][0] == "Its note" and hold["desk"][2][1].startswith("De pagina noemt")
+    assert fell_back["desk"] == [["Answer", "Hold: a person should look"], ["Reason", "the check ended without an answer"]]
+    assert fix["asks"] == ["fix_right"] and hold["asks"] == ["hold_right", "what"] == fell_back["asks"]
+    questions = {q["key"]: q for q in data["questions"]}
+    assert questions["hold_right"]["label"] == "Is the listing right as the map has it?"
+    assert questions["fix_right"]["label"] == "Is the new value right?"
+    assert [o[0] for o in questions["hold_right"]["options"]] == ["yes", "no", "not_settled"]
+    assert [o[0] for o in questions["fix_right"]["options"]] == ["yes", "map_right", "neither", "not_settled"]
+    assert [o[0] for o in questions["what"]["options"]] == ["day", "time", "place", "title", "price", "not_this_event"]
+    assert questions["what"]["only_when"] == ["hold_right", "no"]
+    assert data["tick"] == ["page_gone", "Page gone, answered from the saved text"]
+    assert "PAGEWORDS" in fix["text"] and fix["links"] == [["The listing's page", "https://zaal.nl/agenda/kerstconcert"]]
+
+
+def test_flag_form_refuses_final_ids(tmp_path, monkeypatch):
+    monkeypatch.setattr(guard, "FINAL_IDS", frozenset({"9002"}))
+    with pytest.raises(guard.FinalTestLocked, match="make_flag_form"):
+        a_flag_form(tmp_path, monkeypatch)
+    assert not (tmp_path / "forms" / "flag_check.html").exists()
+    monkeypatch.setattr(guard, "FINAL_IDS", frozenset())
+    with pytest.raises(guard.FinalTestLocked, match="sealed"):
+        a_flag_form(tmp_path, monkeypatch, store=PageStore(tmp_path / "final", sealed=True))
+
+
+def test_flag_form_is_written_under_data_forms_only(tmp_path, monkeypatch):
+    for out in (tmp_path / "flag_check.html", tmp_path / "forms" / ".." / "reports" / "flag_check.html"):
+        with pytest.raises(ValueError, match="data/forms"):
+            a_flag_form(tmp_path, monkeypatch, out=out)
+        assert not out.exists()
+    ignored = subprocess.run(["git", "check-ignore", "-q", "data/forms/flag_check.html"], cwd=ROOT)
+    inside = subprocess.run(["git", "rev-parse", "--is-inside-work-tree"], cwd=ROOT, capture_output=True)
+    assert inside.returncode != 0 or ignored.returncode == 0
+
+
+def test_a_note_cannot_close_the_script_tag(tmp_path, monkeypatch):
+    path = a_flag_form(tmp_path, monkeypatch)
+    html = path.read_text(encoding="utf-8")
+    assert html.count("</script>") == TEMPLATE.count("</script>") and "<img src=x" not in html
+    assert NASTY.split("\u2028")[0].strip() in payload_of(path)["cards"][1]["desk"][2][1]
+
+
+def some_flag_answers(path):
+    answers = {"9001": {"fix_right": {"value": "yes", "at": stamp(1)}, "note": {"value": "klopt", "at": stamp(2)}},
+               "9002": {"hold_right": {"value": "no", "at": stamp(3)}, "what": {"value": "place", "at": stamp(4)}},
+               "9003": {"hold_right": {"value": "no", "at": stamp(5)}},
+               "9004": {"hold_right": {"value": "yes", "at": stamp(6)}, "page_gone": {"value": True, "at": stamp(7)}},
+               "9005": {"hold_right": {"value": "not_settled", "at": stamp(8)}}, "9006": {"fix_right": {"value": "neither", "at": stamp(9)}}}
+    saved = {"form": "flag_check", "form_id": "0123456789abcdef", "made_at": stamp(0), "saved_at": stamp(30),
+             "tz_offset_minutes": -60, "cards": [*answers, "9007"], "answers": answers, "events": []}
+    path.write_text(json.dumps(saved), encoding="utf-8")
+    return path
+
+
+def test_flag_answers_round_trip(tmp_path):
+    path = some_flag_answers(tmp_path / "flags.json")
+    table = read_answers(path, "flag_check").set_index("listing_id")
+    assert table.loc["9001", ["fix_right", "note"]].tolist() == ["yes", "klopt"] and table.loc["9002", "what"] == "place"
+    assert table["complete"].tolist() == [True, True, False, True, True, True, False]            # a "no" needs what is wrong
+    assert bool(table.loc["9004", "page_gone"]) and answers_shape(path)["complete"] == 5
+    saved = json.loads(path.read_text(encoding="utf-8"))
+    saved["answers"]["9001"]["fix_right"]["value"] = "SECRETVALUE"
+    path.write_text(json.dumps(saved), encoding="utf-8")
+    with pytest.raises(ValueError, match="fix_right"):
+        read_answers(path, "flag_check")
+
+
+@pytest.mark.skipif(NODE is None, reason="Node is not installed")
+def test_flag_answers_hold_no_page_text(tmp_path, monkeypatch):
+    data = payload_of(a_flag_form(tmp_path, monkeypatch))
+    saved = run_logic(f"const data = {json.dumps(data)}, state = newState();"
+                      "record(state, '9001', 'fix_right', 'yes', '2026-12-22T10:00:00.000Z');"
+                      "record(state, '9002', 'hold_right', 'no', '2026-12-22T10:01:00.000Z');"
+                      "console.log(JSON.stringify([buildSave(data, state, 's', -60), data.cards.map(c =>"
+                      " isComplete('flag_check', c.asks, state.answers[c.id])), data.cards.map(c =>"
+                      " leftToAnswer('flag_check', c.asks, state.answers[c.id]))]));")
+    text = json.dumps(saved[0])
+    for word in ("PAGEWORDS", "Kerstconcert", "zaal", "Aanvang", "Begint", "De pagina"):
+        assert word not in text, word
+    assert saved[1] == [True, False, False] and saved[2] == [0, 1, 1]
+
+
+@pytest.mark.skipif(NODE is None, reason="Node is not installed")
+def test_the_form_and_python_agree_on_a_judged_card(tmp_path):
+    saved = json.loads(some_flag_answers(tmp_path / "f.json").read_text(encoding="utf-8"))
+    asks = {i: ["fix_right"] if "fix_right" in saved["answers"].get(i, {}) else ["hold_right", "what"] for i in saved["cards"]}
+    said = run_logic(f"const S = {json.dumps(saved)}, A = {json.dumps(asks)};"
+                     "console.log(JSON.stringify(S.cards.map(id => isComplete('flag_check', A[id], S.answers[id]))));")
+    assert said == [forms.is_complete("flag_check", saved["answers"].get(i)) for i in saved["cards"]]
+
+
+def test_t2_rows_add_up(tmp_path):
+    answers = read_answers(some_flag_answers(tmp_path / "flags.json"), "flag_check")
+    flags = pd.DataFrame([{"listing_id": i, "verdict": "fix" if i in ("9001", "9006") else "hold"} for i in answers["listing_id"]])
+    made = forms.t2_rows(answers, flags)
+    assert made["holds"]["judged"] == 3 and made["fixes"]["judged"] == 2 and made["not judged"] == 2
+    assert [made["holds"][k][:2] for k in ("the listing was wrong", "the listing was right", "the page does not settle it")] == [[1, 3]] * 3
+    assert made["holds"]["what was wrong"] == {"place": 1}
+    assert made["fixes"]["the new value is right"][:2] == [1, 2] and made["fixes"]["neither is right"][:2] == [1, 2]
+    assert made["fixes"]["the map's value was right"][:2] == [0, 2]
+    with pytest.raises(ValueError, match="not the ones"):
+        forms.t2_rows(answers, flags.iloc[:3])
+
+
+def test_the_flags_command_prints_counts_and_the_path_only(tmp_path, monkeypatch, capsys):
+    from intake import samples
+    monkeypatch.setattr(forms.intake, "DATA", tmp_path)
+    for name, made in (("load_listings", some_listings), ("load_venues", some_venues), ("load_links", some_links),
+                       ("load_occurrences", lambda: pd.DataFrame({"listing_id": ["9001"], "day": pd.to_datetime(["2026-12-20"])}))):
+        monkeypatch.setattr(forms, name, made)
+    a_store(tmp_path / "pages")
+    monkeypatch.setattr(samples, "load_samples", lambda: {"real": [["9001", "unchanged"], ["9002", "unchanged"]]})
+    runs = tmp_path / "local" / "agent" / "real"
+    assert forms.main(["flags"]) == 1 and "--real" in capsys.readouterr().out                    # nothing was run yet
+    runs.mkdir(parents=True)
+    rows = desk_runs(holds=2, fixes=0, passes=0).assign(listing_id=["9001", "9002"])
+    rows.to_csv(runs / "results.csv", index=False)
+    pd.DataFrame(columns=["listing_id", "field", "value", "quote", "agrees"]).to_csv(runs / "register.csv", index=False)
+    (runs / "run_info.json").write_text(json.dumps({"samples_sha256": samples.SAMPLES_SHA256}), encoding="utf-8")
+    for i in ("9001", "9002"):
+        (runs / f"{i}_unchanged_result.json").write_text(json.dumps({"note": f"SECRETNOTE {i}"}), encoding="utf-8")
+    assert forms.main(["flags"]) == 0
+    printed = capsys.readouterr().out
+    assert "2 cards" in printed and "flag_check.html" in printed and "SECRET" not in printed and "Kerstconcert" not in printed
+    assert "SECRETNOTE 9001" in (tmp_path / "forms" / "flag_check.html").read_text(encoding="utf-8")
+    rows.iloc[:1].to_csv(runs / "results.csv", index=False)
+    assert forms.main(["flags"]) == 1 and "1 of 2" in capsys.readouterr().out                    # a batch that was cut off

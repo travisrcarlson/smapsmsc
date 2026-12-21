@@ -28,7 +28,7 @@ from intake import samples
 from intake.agent import MAX_STEPS
 from intake.evidence import is_missing, read_evidence
 from intake.guard import refuse_final
-from intake.model import wilson
+from intake.model import share_of
 from intake.snapshot import snapshot_meta
 
 DECIDING = ("day", "hour", "venue")
@@ -58,12 +58,6 @@ def outcome(row: dict | None, kind: str) -> str:
             return "changed"
         return "mended" if _yes(row["restored"]) else "changed wrongly"
     raise ValueError("outcome: a run's verdict is pass, fix or hold")
-
-
-def share(k: int, n: int) -> list:
-    """[count, of, share, the Wilson 95% interval's two ends]."""
-    low, high = wilson(k, n)
-    return [k, n, round(k / n, 4) if n else None, None if low is None else round(low, 4), None if high is None else round(high, 4)]
 
 
 def together(groups: list[tuple]) -> dict:
@@ -96,7 +90,7 @@ def _outcomes(results: pd.DataFrame | None, kind: str) -> list[str]:
 def agent_stage(results: pd.DataFrame | None, kind: str) -> list:
     """How many of a kind's runs were caught (held or mended), as [count, of, share, low, high]."""
     done = [o for o in _outcomes(results, kind) if o != "not run"]
-    return share(sum(o in CAUGHT for o in done), len(done))
+    return share_of(sum(o in CAUGHT for o in done), len(done))
 
 
 def check_runs(runs: dict, drawn: dict) -> None:
@@ -198,12 +192,12 @@ def t1_agent_rows(t1_part2: dict, runs: dict, drawn: dict, evidence: pd.DataFram
     done = doubtful - ours["not run"]
     sent_after = round(ours["held"] / done * doubtful / listings, 4) if done else None
     mean = _mean_cost(real, "unchanged")
-    return {"the gate": {**{k: share(*gate[k]) for k in samples.T1_COPIES}, TOGETHER: share(*gate[TOGETHER])},
+    return {"the gate": {**{k: share_of(*gate[k]) for k in samples.T1_COPIES}, TOGETHER: share_of(*gate[TOGETHER])},
             "the agent's stage": {**stage, TOGETHER: three}, "the whole desk": desk,
             "outcomes of the sampled copies": tallies,
-            "passed by the agent": {k: share(tallies[k]["passed by the agent"], ran[k]) for k in tallies},
-            "changed wrongly": {k: share(tallies[k]["changed wrongly"], ran[k]) for k in tallies},
-            "fixes on copies that restore the true value": share(mended, mended + wrong),
+            "passed by the agent": {k: share_of(tallies[k]["passed by the agent"], ran[k]) for k in tallies},
+            "changed wrongly": {k: share_of(tallies[k]["changed wrongly"], ran[k]) for k in tallies},
+            "fixes on copies that restore the true value": share_of(mended, mended + wrong),
             "unchanged": {"listings": ours,
                           "sent to a person in every hundred, before the agent": round(100 * doubtful / listings, 1),
                           "sent to a person in every hundred, after the agent": None if sent_after is None else round(100 * sent_after, 1)},
@@ -250,8 +244,8 @@ def again_rows(first: pd.DataFrame, second: pd.DataFrame) -> dict:
 
     a, b = answers(first), answers(second)
     both = sorted(a.keys() & b.keys())
-    return {"listings run twice": len(both), "same verdict": share(sum(a[i][0] == b[i][0] for i in both), len(both)),
-            "same verdict, field and value": share(sum(a[i] == b[i] for i in both), len(both))}
+    return {"listings run twice": len(both), "same verdict": share_of(sum(a[i][0] == b[i][0] for i in both), len(both)),
+            "same verdict, field and value": share_of(sum(a[i] == b[i] for i in both), len(both))}
 
 
 # ---- the report
