@@ -1,6 +1,8 @@
 """The agent's runner: saved runs, the money cap, refusals, and what may be committed. No key and no call."""
+import io
 import json
 import subprocess
+import sys
 
 import pytest
 
@@ -236,6 +238,16 @@ def test_show_prints_no_text_that_a_tool_returned(tmp_path, capsys):
     printed = capsys.readouterr().out
     assert "Welkom" not in printed and "find_on_page" in printed and "end: fix time 20:00" in printed
     assert ar.main(["--show", "999", "--folder", str(tmp_path)]) == 1
+
+
+def test_show_prints_on_a_console_that_cannot_show_every_letter(tmp_path, monkeypatch):
+    price = [[("record", {"field": "price", "value": "12.50", "quote": f"Kaarten {EURO} 12,50"})], [submit("hold", reason="other")]]
+    batch(tmp_path, [case("101", price_min=10.0)], scripted(price))
+    narrow = io.TextIOWrapper(io.BytesIO(), encoding="ascii")
+    monkeypatch.setattr(sys, "stdout", narrow)
+    assert ar.main(["--show", "101", "--folder", str(tmp_path)]) == 0
+    narrow.flush()
+    assert b"Kaarten \\u20ac 12,50" in narrow.buffer.getvalue()
 
 
 # ---- the command

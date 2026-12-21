@@ -387,6 +387,9 @@ def main(argv=None) -> int:
     ap.add_argument("--show", metavar="ID", default=None, help="print the shape of the saved runs of a listing")
     ap.add_argument("--folder", type=Path, default=None, help="where the runs are saved (default: data/local/agent/<batch>/)")
     a = ap.parse_args(argv)
+    reconfigure = getattr(sys.stdout, "reconfigure", None)
+    if reconfigure is not None:          # a console that cannot show a letter prints its code point and goes on
+        reconfigure(errors="backslashreplace")
     name = "real" if a.real else "trial"
     folder = a.folder or default_folder(name)
     if a.show is not None:
