@@ -6,7 +6,7 @@ SMAPS is his map of social events. Every listing SMAPS gathers is meant to pass 
 
 ## Status
 
-Parts 1 and 2 of 6, and the second forty of the final test (part 2b). Part 1 is the ground the desk stands on:
+Parts 1 and 2 of 6, the second forty of the final test (part 2b), and the first half of part 3, the agent (part 3a). Part 1 is the ground the desk stands on:
 
 - a dated snapshot of the Hague region's listings (`data/snapshot/`), with loaders (`intake/snapshot.py`);
 - a guard that shuts the final-test listings out of every build step: the forty in place and, since 21 December 2026, the first forty, retired (`intake/guard.py`);
@@ -34,7 +34,16 @@ Part 2b is the second forty (built and drawn on 21 December 2026 on the branch `
 
 592 listings at 128 venues could be drawn, and forty were drawn at 30 venues, at most two a venue. `python -m intake.final_set status` makes the draw again from the sealed map and says whether the record still holds.
 
-There is no agent and no language model yet, and nothing here changes the live map.
+Part 3a is the agent for doubtful listings (built on 21 December 2026 on the branch `part-3a`). Of the 823 build listings, 64 have no page that was read and 204 were over when their page was read. Of the 555 that were still on, 501 pass the coded rules and the kept model, and 54 are doubtful. For a doubtful listing one agent looks at the listing's own saved page, writes down what the page says in the page's own words, and answers pass, fix or hold:
+
+- the cases: which listings go to the agent, and each of them put together with its saved page, the venue's other listings and its doubles (`intake/cases.py`). A planted copy's true value is kept apart for scoring and never reaches the agent;
+- the coded check, which has the last word (`intake/verdict.py`). A claim is kept only when its quote has 8 to 120 characters, stands on the saved page and shows its value. A fix is only for the day, the start time or the price, needs such a claim, and is refused on a page that other listings share. A pass on a listing that failed a rule needs a quote as well. A hold is always accepted;
+- the session with its six bounded tools and the register of claims, the loop on the Responses call of OpenAI's library, and a scripted stand-in model (`intake/agent.py`, `prompts/desk_agent.md`). The model never gets a page whole: it looks for words and reads pieces of at most 1,200 characters, each inside a field of a tool's JSON result. A run ends in a hold after twelve calls to the model, or when it has cost USD 0.025;
+- the runner (`intake/agent_run.py`). It keeps finished runs, stops a batch before the run that could pass its cap, and stops when the API refuses the request.
+
+Everything in part 3a was built and tested with the scripted stand-in: no key was used and no call to a language model had been made when this was written. The first runs with the model, `gpt-6-luna` at medium reasoning effort as in the capstone's sixth project, are a trial of six listings that Travis runs in his own terminal with his own key.
+
+There is no tagger yet, and nothing here changes the live map.
 
 ## Who did what
 
@@ -42,6 +51,7 @@ There is no agent and no language model yet, and nothing here changes the live m
 - **Claude, an AI model made by Anthropic,** wrote the code, the tests and the first drafts of the documents in this repository, at his direction.
 - `intake/fetch.py`, `intake/merge.py` and the one function in `intake/place.py` are copied from the SMAPS platform's gatherer and say so in their headers.
 - Nobody chose the second forty: the code drew them from a seed and rules that were written down the day before.
+- The agent's session, its loop, its stand-in model and its quote check are shaped as those of the capstone's sixth project (`travisrcarlson/agentic-ai-systems-project`), and say so in their headers.
 
 ## Run the tests
 
@@ -93,8 +103,18 @@ python -m intake.planted                     # planted.csv and planted_rules.csv
 python -m intake.model                       # data/model/<day>/ and reports/t1_part2.md: T1's first rows
 ```
 
+Part 3a, the agent. The first two steps need no key and send nothing; the third is the trial.
+
+```powershell
+python -m intake.agent_run --real --standin   # the tools tried on the doubtful listings' saved pages; counts only
+python -m intake.agent_run --trial --standin  # the same for the trial's six cases
+python -m intake.agent_run --trial            # six runs with the model; needs OPENAI_API_KEY; stops at USD 0.50
+python -m intake.agent_run --show ID          # a saved run's shape: tools, sizes and reasons, never page text
+```
+
 ## What is not in this repository
 
 - **Saved pages.** The readers keep each page's text, and its HTML beside it, on Travis's computer, in `data/pages/` and `data/pages_final/`, until the degree is graded. They are other people's pages and are never committed or republished. Email addresses and phone numbers are masked before a page is written, in the text and in the HTML. The mask is narrow on purpose, so that a date or a time is never taken for a number: a number without its area code, or an address spelled out in words, stays.
 - **The answer forms.** They hold saved page text, so they stay in `data/forms/` on his computer.
-- **Keys.** The calendar reader takes its key from the environment variable `FIRECRAWL_API_KEY`, set in his own terminal.
+- **The agent's runs.** A run's trace holds what the tools returned, which is page text, so runs are saved in `data/local/agent/`, which git ignores. Three files of a batch may be committed, and are written beside the runs: `results.csv` (one row a run), `register.csv` (one row a kept claim, its quote at most 120 characters) and `run_info.json`.
+- **Keys.** The calendar reader takes its key from the environment variable `FIRECRAWL_API_KEY`, set in his own terminal. A run of the agent with the model needs `OPENAI_API_KEY` there; OpenAI's library reads it, the code never does, and a key-like text in an error message is cut out before it is shown or saved.
