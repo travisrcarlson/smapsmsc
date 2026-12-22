@@ -228,6 +228,16 @@ def test_again_counts_the_same_answers():
     assert made["same verdict"][:2] == [3, 4] and made["same verdict, field and value"][:2] == [2, 4]
 
 
+def test_prices_filled_in_where_the_map_has_none_are_counted():
+    listings = pd.DataFrame([{"id": "1", "price_min": None, "price_max": None, "price_text": None},
+                             {"id": "2", "price_min": 12.5, "price_max": 12.5, "price_text": "12,50"},
+                             {"id": "3", "price_min": None, "price_max": None, "price_text": ""}])
+    results = table([run("1", "unchanged", "changed", field="price", value="10.00"), run("2", "unchanged", "changed", field="price", value="10.00"),
+                     run("3", "unchanged", "changed", field="price", value="0.00"), run("1", "price", "mended", field="price"),
+                     run("2", "unchanged", "changed", field="time"), run("3", "unchanged", "held")])
+    assert t1.filled_prices(results, listings) == [2, 4]
+
+
 # ---- the report and the command
 
 def saved(tmp_path, runs):
@@ -248,6 +258,7 @@ def test_the_report_says_whether_each_bar_is_met(tmp_path, capsys):
     report = (tmp_path / "out" / "t1_part4.md").read_text(encoding="utf-8")
     assert "**not met**" in report and "**met**" in report and "67%" in report and "not independent" in report
     assert "The agent made no fix on a sampled copy." in report
+    assert "| Unchanged listings changed | 0.0% | 0% (0 to " in report and "gave a price where the map has none" in report
     assert report.isascii() and "None" not in report and "nan" not in report
     assert "[To confirm" not in report and json.loads(printed)["rows run"] == {"real": [54, 54], "t1": [200, 200], "wayb": [100, 100], "again": [54, 54]}
 

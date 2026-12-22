@@ -29,7 +29,7 @@ from intake.agent import MAX_STEPS
 from intake.evidence import is_missing, read_evidence
 from intake.guard import refuse_final
 from intake.model import share_of
-from intake.snapshot import snapshot_meta
+from intake.snapshot import load_listings, snapshot_meta
 
 DECIDING = ("day", "hour", "venue")
 TOGETHER = "day, hour and venue"
@@ -248,6 +248,14 @@ def again_rows(first: pd.DataFrame, second: pd.DataFrame) -> dict:
             "same verdict, field and value": share_of(sum(a[i] == b[i] for i in both), len(both))}
 
 
+def filled_prices(results: pd.DataFrame | None, listings: pd.DataFrame) -> list:
+    """Of the changes to listings as they are: how many gave a price where the map has none, as [count, of]."""
+    empty = lambda value: is_missing(value) or value == ""
+    bare = {str(r["id"]) for r in listings.to_dict("records") if all(empty(r[c]) for c in ("price_min", "price_max", "price_text"))}
+    changed = [] if results is None else [r for r in results.to_dict("records") if r["kind"] == "unchanged" and outcome(r, "unchanged") == "changed"]
+    return [sum(r["field"] == "price" and str(r["listing_id"]) in bare for r in changed), len(changed)]
+
+
 # ---- the report
 
 def _cell(count: list) -> str:
@@ -304,12 +312,18 @@ def write_report(t1: dict, path: Path) -> None:
               "| | Way A | Way B |", "|---|---|---|"]
     lines += [f"| {kind[0].upper() + kind[1:]} errors caught | {_put(a['the whole desk'][kind])} | {_put(b['caught'][kind])} |" for kind in (*DECIDING, TOGETHER)]
     way_a_held = "not run" if after is None else f"{after}%"
+    of_all = sum(ours["listings"].values())
+    way_a_changed = "not run" if after is None else f"{100 * ours['listings']['changed'] / of_all:.1f}%"
     lines += [f"| Unchanged listings held | {way_a_held} | {_put(b['unchanged held'])} |",
+              f"| Unchanged listings changed | {way_a_changed} | {_put(b['unchanged changed'])} |",
               f"| Agent runs in every hundred listings | {a['cost']['runs in every hundred listings']} | {b['cost']['runs in every hundred listings']} |",
               f"| Counted cost of every hundred listings | {_usd(a['cost']['USD in every hundred listings'])} | {_usd(b['cost']['USD in every hundred listings'])} |", "",
               f"In every hundred listings the gate saves {b['cost']['runs that the gate saves']} runs, {_usd(b['cost']['USD that the gate saves'])} as "
               "counted. Way B is put together by weights from two samples, and title and price errors that the gate missed were not "
-              "sampled for it.", ""]
+              "sampled for it.", "",
+              "A change to an unchanged listing is not always a wrong one. Of the changes to listings as they are, "
+              + " and ".join("{} of {} in `{}`".format(*counted, name) for name, counted in t1["changes that filled in a price"].items())
+              + " gave a price where the map has none.", ""]
     again = t1["again"]
     lines += ["## The same listings twice", ""]
     lines += ["Not run."] if again is None else [
@@ -358,6 +372,7 @@ def main(argv=None) -> int:
             "inputs_sha": next((batch["info"].get("inputs_sha") for batch in runs.values()), None), "rows run": ran,
             "way A": t1_agent_rows(part2, runs, drawn, read_evidence(intake.DATA / "evidence" / day / "evidence.csv"), rules),
             "way B": way_b_rows(part2, runs, drawn),
+            "changes that filled in a price": {name: filled_prices(_results(runs, name), load_listings()) for name in ("real", "wayb")},
             "again": again_rows(runs["real"]["results"], runs["again"]["results"]) if {"real", "again"} <= runs.keys() else None}
     a.out.mkdir(parents=True, exist_ok=True)
     (a.out / "t1_part4.json").write_text(json.dumps(made, indent=1) + "\n", encoding="utf-8", newline="\n")
