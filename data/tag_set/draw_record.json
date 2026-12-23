@@ -1,0 +1,65 @@
+{
+ "seed": 20261216,
+ "n_random": 100,
+ "floor": 25,
+ "build": 823,
+ "read": 759,
+ "kept_out": 17,
+ "eligible": 742,
+ "order": [
+  "kid",
+  "learn",
+  "both",
+  "teens",
+  "groups",
+  "solo",
+  "date"
+ ],
+ "tags": {
+  "kid": {
+   "eligible_flagged": 34,
+   "topped_up": 19,
+   "in_set": 25
+  },
+  "learn": {
+   "eligible_flagged": 72,
+   "topped_up": 17,
+   "in_set": 25
+  },
+  "both": {
+   "eligible_flagged": 87,
+   "topped_up": 13,
+   "in_set": 25
+  },
+  "teens": {
+   "eligible_flagged": 117,
+   "topped_up": 0,
+   "in_set": 26
+  },
+  "groups": {
+   "eligible_flagged": 138,
+   "topped_up": 0,
+   "in_set": 30
+  },
+  "solo": {
+   "eligible_flagged": 215,
+   "topped_up": 0,
+   "in_set": 38
+  },
+  "date": {
+   "eligible_flagged": 239,
+   "topped_up": 0,
+   "in_set": 29
+  }
+ },
+ "drawn": {
+  "random": 100,
+  "top_up": 49,
+  "all": 149
+ },
+ "ids_sha256": "a1adff1ba413b94ee3d789820a4f7176d4cb958fb95ebf787b5b723b3ca9d21f",
+ "generator": "numpy.random.default_rng",
+ "numpy": "2.5.5",
+ "drawn_at": "2026-12-23T09:27:14Z",
+ "definitions": "approved by Travis on 2026-12-23"
+}
