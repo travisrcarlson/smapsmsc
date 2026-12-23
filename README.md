@@ -43,13 +43,15 @@ Part 3a is the agent for doubtful listings (built on 21 December 2026 on the bra
 
 Part 3a was built and tested with the scripted stand-in, without a key. The first runs with the model, `gpt-6-luna` at medium reasoning effort as in the capstone's sixth project, were a trial of six listings that Travis ran in his own terminal with his own key on 21 December 2026. After that trial the agent was changed in one fix pass: it is told how many turns it has, a fact whose quote is refused a second time comes back with the advice to leave it out, a refused price says which forms of a price count, and the prompt says what a pass needs. He then ran the trial once more. Both trials are in `data/agent/2026-12-21/`: `trial/` is the first, made with the code at `aa2ec93`, and `trial-2/` the second, made after the fix pass, at `701e766`. Each folder holds the rows (`results.csv`), the kept quotes of at most 120 characters (`register.csv`) and the run's summary (`run_info.json`). The agent's notes and the traces, which hold page text, stay on the computer that ran them. The two trials are the same six cases, three of them copies of one listing with one planted error each, and the agent was changed between them with these cases in view: they show how the agent behaves, and no rate is taken from them. In both, the planted day and hour errors were fixed back to the true values and the planted venue error was held; in the first one run ended at the limit of twelve calls, and in the second none did.
 
-Part 4a is the tests of the check (built on 21 December 2026 on the branch `part-4a`; its runs are not made yet). What is measured, on which rows and against which bars was fixed before any run:
+Part 4a is the tests of the check (built on 21 December 2026 on the branch `part-4a`; Travis ran its batches on 21 and 22 December and judged the desk's answers on 23 December). What is measured, on which rows and against which bars was fixed before any run:
 
 - the samples (`intake/samples.py`, `data/samples/part4a.json`): drawn once, by seed, with their checksum in the code. No listing that the agent was mended on is among the sampled copies;
 - four batches of the agent, 408 runs in all: every doubtful listing as it is (`real`), 200 planted copies that the gate of rules and model sends on (`t1`), 100 rows that the gate passes (`wayb`), and the doubtful listings once more (`again`);
 - T1 with the agent, and the agent on every listing beside it (`intake/t1.py`);
 - the form in which Travis judges up to 30 of the desk's holds and fixes (`intake/forms.py`, `flags`);
 - who is sent to a person, by the venue's size and by the kind of source (`intake/held_back.py`).
+
+The results are in `reports/t1_part4.md`, `reports/t2.md` and `reports/t6_check.md`, made from the runs in `data/agent/2026-12-21/` and from his answers in `data/labels/flag_check.json`. The desk catches 71% of the planted day, hour and venue errors, so the bar of 90% is not met; it sends 5.1% of the unchanged listings to a person, so the bar of 10% is met.
 
 There is no tagger yet, and nothing here changes the live map.
 

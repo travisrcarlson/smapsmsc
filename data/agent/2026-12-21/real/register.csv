@@ -1,0 +1,115 @@
+﻿listing_id,kind,n,field,value,quote,agrees,step
+6,unchanged,1,day,2026-12-19,zaterdag 19 december,True,3
+6,unchanged,2,time,19:30,zaterdag 19 december 19:30,True,3
+6,unchanged,3,place,"Nicolaaskerk, Dorpsstraat 24, Zoetermeer","Nicolaaskerk, Dorpsstraat 24, Zoetermeer",False,3
+6,unchanged,4,day,2026-12-20,zondag 20 december,True,5
+6,unchanged,5,time,15:00,zondag 20 december 15:00,False,5
+65,unchanged,1,day,2026-12-17,donderdag 17 december,True,5
+65,unchanged,2,time,19:00,donderdag 17 december 19:00,True,5
+65,unchanged,3,price,35.00,"Vanaf € 35,00",True,5
+95,unchanged,1,day,2026-12-17,17 dec - 24 jan 2027,True,3
+95,unchanged,2,time,11:00,11:00 - 17:00,True,3
+95,unchanged,3,price,22.00,"Normaal € 22,00",False,6
+96,unchanged,1,day,2026-12-17,donderdag 17 december,True,3
+96,unchanged,2,time,19:00,Do 17 dec 19:00,True,4
+104,unchanged,1,day,2026-12-17,donderdag 17 december,True,5
+104,unchanged,2,time,10:00,Do 17 dec 10:00 - 16:00,True,6
+104,unchanged,3,price,7.50,"Tweede Kamer 7,50 Alle dagen en tijden",True,7
+111,unchanged,1,day,2026-12-18,Vrij 18 dec 20:00,True,3
+111,unchanged,2,time,20:00,Vrij 18 dec 20:00,True,4
+124,unchanged,1,day,2027-12-17,17 dec - 31 dec 2027,False,4
+124,unchanged,2,time,09:30,09:30 - 17:00,True,5
+124,unchanged,3,price,14.95,"14,95 - 17,95",True,6
+177,unchanged,1,day,2026-12-19,zaterdag 19 december,True,4
+177,unchanged,2,time,11:00,11:00 - 14:00,True,5
+194,unchanged,1,day,2026-12-18,vrijdag 18 december,True,4
+194,unchanged,2,time,14:00,vrijdag 18 december 14:00,False,4
+194,unchanged,3,price,0.00,Gratis Tickets,True,5
+213,unchanged,1,day,2026-12-24,donderdag 24 december,True,2
+213,unchanged,2,time,17:45,donderdag 24 december 17:45,False,2
+213,unchanged,3,title,Home Alone (1990),Home Alone (1990),True,2
+213,unchanged,4,place,Flora Filmtheater,Flora Filmtheater,True,2
+213,unchanged,5,price,6.00,"Ooievaarspas € 6,00",True,4
+214,unchanged,1,day,2026-12-19,zaterdag 19 december,True,5
+214,unchanged,2,time,20:00,zaterdag 19 december 20:00 Het Nationale Theater - Koninklijke Schouwburg,False,5
+251,unchanged,1,day,2026-12-17,Thursday 17 December 2026,True,3
+251,unchanged,2,time,20:30,Start20:30,True,3
+251,unchanged,3,price,29.50,"Standaard €29,50",True,3
+252,unchanged,1,day,2026-12-17,Thursday 17 December 2026,True,3
+252,unchanged,2,time,20:00,Start20:00,True,3
+252,unchanged,3,price,23.50,"Standaard €23,50",True,3
+259,unchanged,1,day,2026-12-19,Saturday 19 December 2026,True,3
+259,unchanged,2,time,20:30,Start20:30,False,3
+259,unchanged,3,price,19.50,"Standaard €19,50",True,3
+285,unchanged,1,day,2027-11-11,Thursday 11 November 2027,False,3
+285,unchanged,2,time,20:30,Start20:30,True,3
+285,unchanged,3,price,21.50,"Standaard €21,50",True,3
+288,unchanged,1,day,2027-02-04,Thursday 4 February 2027,True,3
+288,unchanged,2,time,20:30,Start20:30,False,4
+288,unchanged,3,price,24.50,"Standaard €24,50",True,5
+291,unchanged,1,day,2027-02-10,Wednesday 10 February 2027,True,3
+291,unchanged,2,time,20:30,Start20:30,False,4
+291,unchanged,3,price,29.50,"Standaard €29,50",True,5
+326,unchanged,1,day,2027-03-26,Friday 26 March 2027,True,3
+326,unchanged,2,time,20:00,Start20:00,True,3
+326,unchanged,3,price,18.00,"Standaard €18,00",True,3
+328,unchanged,1,day,2027-03-30,Tuesday 30 March 2027,True,3
+328,unchanged,2,time,19:30,Start19:30,True,4
+328,unchanged,3,price,61.50,"Standaard €61,50",True,5
+328,unchanged,4,title,BEZ OBMEZHEN,BEZ OBMEZHEN,True,6
+328,unchanged,5,place,LocationGrolsch Zaal,LocationGrolsch Zaal,False,7
+355,unchanged,1,day,2027-10-16,Saturday 16 October 2027,True,3
+355,unchanged,2,time,18:00,Start18:00,True,3
+355,unchanged,3,price,44.00,"Standaard €44,00",True,3
+366,unchanged,1,day,2027-01-12,"Tuesday, January 12-Thursday, January 14, 2027",False,5
+366,unchanged,2,price,599.00,The ticket price for Early Bird Tickets (until 16th of October 2026) is €599,False,6
+413,unchanged,1,day,2026-12-28,maandag 28 december,False,3
+413,unchanged,2,time,20:00,maandag 28 december 20:00,False,4
+424,unchanged,1,day,2026-12-17,donderdag 17 december,True,3
+424,unchanged,2,time,19:30,19:30 - 00:00,True,3
+424,unchanged,3,price,23.50,"PAARD 23,50 Alle dagen",False,4
+425,unchanged,1,day,2026-12-17,Op donderdag 17 december 2026 brengt La Pegatina,True,3
+425,unchanged,2,time,20:00,donderdag 17 december 20:00 PAARD,True,4
+425,unchanged,3,price,29.50,"PAARD 29,50 Alle dagen en tijden",False,5
+612,unchanged,1,day,2026-12-22,dinsdag 22 december 2026 10:30 uur,True,3
+612,unchanged,2,time,10:30,dinsdag 22 december 2026 10:30 uur,True,3
+612,unchanged,3,price,2.50,"Normaal tarief € 2,50",True,3
+613,unchanged,1,day,2026-12-23,woensdag 23 december 2026,True,3
+613,unchanged,2,time,14:00,woensdag 23 december 2026 14:00 uur,True,3
+613,unchanged,3,price,16.00,"Normaal tarief € 16,00",True,3
+630,unchanged,1,day,2027-01-21,Datum: 21 januari 2027,False,5
+630,unchanged,2,time,19:30,Tijd: 19:30,True,5
+635,unchanged,1,day,2026-12-16,16 december 2026,True,3
+635,unchanged,2,time,15:00,15:00 - 16:00,True,3
+636,unchanged,1,day,2026-12-17,KB 17 december 2026 11:00 - 12:00,True,3
+636,unchanged,2,time,11:00,17 december 2026 11:00 - 12:00,True,4
+645,unchanged,1,day,2026-12-17,Datum donderdag 17 dec 2026,True,5
+645,unchanged,2,time,20:30,Tijd 20:30,True,5
+645,unchanged,3,price,20.50,Prijs €20.50,True,5
+656,unchanged,1,day,2026-12-17,donderdag 17 december 2026,False,3
+656,unchanged,2,time,09:30,09:30 tot 10:30 uur,True,3
+656,unchanged,3,price,1.00,Prijs: €1 per les,False,3
+676,unchanged,1,day,2026-12-14,Datum maandag 14 december,False,3
+676,unchanged,2,time,20:00,Tijd 20:00 uur,True,3
+680,unchanged,1,day,2026-12-16,Datum woensdag 16 december,True,6
+680,unchanged,2,time,11:00,Tijd 11:00 uur,True,7
+696,unchanged,1,day,2026-11-30,30 november 2026 - 18 december 2026,False,4
+698,unchanged,1,day,2026-12-15,15 december 2026 - 23 januari 2027,False,6
+699,unchanged,1,day,2026-11-30,Datum: 30 november 2026 - 6 februari 2027,False,4
+732,unchanged,1,day,2026-12-17,17 december 2026 14:30 tot 15:30,True,4
+732,unchanged,2,time,14:30,14:30 tot 15:30,True,4
+732,unchanged,3,price,12.50,Gewoon ticket €12.50 EUR,True,4
+740,unchanged,1,day,2026-09-28,28/09/2026 - 19/04/2027,False,4
+801,unchanged,1,day,2027-01-13,woensdag 13 januari 2027,False,5
+801,unchanged,2,time,09:30,9:30 uur,True,6
+801,unchanged,3,price,0.00,9:30 – 10:15 Ukkieconcert 1+ Free,False,7
+813,unchanged,1,day,2026-12-19,Wanneer: 19 december 2026,True,3
+813,unchanged,2,time,11:00,Hoe laat: 11:00,False,3
+825,unchanged,1,day,2026-12-17,17 december 2026 17:30 - 18:30,True,3
+825,unchanged,2,time,17:30,17 december 2026 17:30 - 18:30,True,3
+847,unchanged,1,price,17.50,"Maken met plastics (NL) € 17,50",False,5
+848,unchanged,1,price,17.50,"Programmeren van robots (NL) € 17,50",False,5
+849,unchanged,1,price,17.50,"Denken als robots (NL) € 17,50",False,4
+850,unchanged,1,price,17.50,"Experimenteren met kunst (NL) € 17,50",False,5
+854,unchanged,1,day,2026-12-19,19 dec 2026,True,5
+854,unchanged,2,time,11:00,"19 dec 2026, 11:00 – 15:00",False,5

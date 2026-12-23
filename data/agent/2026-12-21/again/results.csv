@@ -1,0 +1,55 @@
+﻿listing_id,kind,why,verdict,field,value,reason,supported,fallback,error,restored,claims,quote_failures,vetoes,tool_errors,instructions,model_calls,tool_calls,input_tokens,cached_tokens,cache_write_tokens,output_tokens,reasoning_tokens,cost_usd,seconds,model,inputs_sha
+6,unchanged,model,hold,,,page_disagrees,True,False,,,2,3,0,0,0,8,15,20661,16364,4273,1590,1113,0.003378,14.9,gpt-6-luna,a8468c486a6e
+37,unchanged,model,hold,,,not_on_page,False,False,,,0,0,0,0,0,6,13,12822,9635,3169,679,318,0.001942,7.8,gpt-6-luna,a8468c486a6e
+65,unchanged,double_disagrees,pass,,,,True,False,,,3,1,1,0,0,9,13,32696,27185,5484,2579,2197,0.005377,20.8,gpt-6-luna,a8468c486a6e
+95,unchanged,double_disagrees,hold,,,page_unclear,True,False,,,3,2,1,1,0,10,15,31034,26566,4438,2207,1738,0.004983,20.0,gpt-6-luna,a8468c486a6e
+96,unchanged,double_disagrees; model,hold,,,page_unclear,True,False,,,2,1,1,1,0,9,15,25597,21073,4497,2473,2028,0.004436,19.9,gpt-6-luna,a8468c486a6e
+104,unchanged,double_disagrees,hold,,,page_unclear,True,False,,,3,1,1,0,0,9,12,23403,19291,4085,2183,1787,0.004017,17.4,gpt-6-luna,a8468c486a6e
+111,unchanged,model,pass,,,,True,False,,,2,1,0,1,0,10,18,33314,28035,5249,1893,1444,0.005111,20.2,gpt-6-luna,a8468c486a6e
+124,unchanged,double_disagrees,fix,day,2027-12-17,,False,False,,,3,0,0,0,0,4,8,7896,5259,2625,525,273,0.001249,5.5,gpt-6-luna,a8468c486a6e
+177,unchanged,double_disagrees,pass,,,,True,False,,,2,0,0,0,0,4,7,7459,5016,2431,412,210,0.001138,4.6,gpt-6-luna,a8468c486a6e
+194,unchanged,model,hold,,,page_unclear,True,False,,,3,0,1,0,0,7,11,20691,16273,4397,1602,1218,0.003387,13.9,gpt-6-luna,a8468c486a6e
+213,unchanged,model,fix,time,17:45,,False,False,,,2,1,0,0,0,5,9,10761,7926,2820,655,396,0.001673,6.4,gpt-6-luna,a8468c486a6e
+214,unchanged,model,fix,time,20:00,,False,False,,,2,1,0,0,0,5,11,11916,8741,3160,586,283,0.001783,6.6,gpt-6-luna,a8468c486a6e
+251,unchanged,double_disagrees,pass,,,,True,False,,,3,0,0,0,0,5,8,10273,7278,2980,373,143,0.001471,5.2,gpt-6-luna,a8468c486a6e
+252,unchanged,double_disagrees,pass,,,,True,False,,,3,0,0,0,0,4,8,8952,6059,2881,291,66,0.001264,3.9,gpt-6-luna,a8468c486a6e
+259,unchanged,model,fix,time,20:30,,False,False,,,3,0,0,0,0,4,8,7529,4602,2915,330,118,0.001106,4.0,gpt-6-luna,a8468c486a6e
+285,unchanged,day_not_on_page; model,hold,,,page_unclear,False,False,,,3,0,0,0,0,4,8,7281,4437,2832,506,250,0.001163,5.1,gpt-6-luna,a8468c486a6e
+288,unchanged,model,fix,time,20:30,,False,False,,,3,0,0,0,0,5,8,10964,8378,2571,305,89,0.001523,5.0,gpt-6-luna,a8468c486a6e
+291,unchanged,model,fix,time,20:30,,False,False,,,3,0,0,0,0,4,9,9375,6209,3154,344,82,0.001344,3.8,gpt-6-luna,a8468c486a6e
+326,unchanged,model,pass,,,,True,False,,,3,0,0,0,0,4,10,9233,6233,2988,330,71,0.001319,4.0,gpt-6-luna,a8468c486a6e
+328,unchanged,model,pass,,,,True,False,,,3,0,0,0,0,4,9,9169,6166,2991,331,89,0.001312,5.6,gpt-6-luna,a8468c486a6e
+355,unchanged,model,pass,,,,True,False,,,3,0,0,0,0,4,9,8863,5943,2908,369,127,0.001292,4.0,gpt-6-luna,a8468c486a6e
+366,unchanged,no_start_day,hold,,,page_unclear,False,False,,,2,0,0,1,0,8,10,18992,15317,3651,1964,1632,0.003356,18.1,gpt-6-luna,a8468c486a6e
+399,unchanged,model,hold,,,not_on_page,False,False,,,0,0,0,0,0,8,14,15288,12138,3126,647,285,0.002234,9.4,gpt-6-luna,a8468c486a6e
+400,unchanged,model,hold,,,not_on_page,False,False,,,0,0,0,0,0,5,12,10197,6475,3707,620,303,0.001585,8.6,gpt-6-luna,a8468c486a6e
+413,unchanged,model,hold,,,page_disagrees,False,False,,,2,1,0,0,0,8,12,21040,17155,3861,882,510,0.003071,10.0,gpt-6-luna,a8468c486a6e
+424,unchanged,double_disagrees,fix,price,23.50,,True,False,,,3,0,0,0,0,6,8,14733,11800,2915,282,60,0.001983,4.7,gpt-6-luna,a8468c486a6e
+425,unchanged,double_disagrees,fix,price,29.50,,True,False,,,3,0,0,0,0,6,9,16481,12837,3626,652,406,0.002386,7.1,gpt-6-luna,a8468c486a6e
+612,unchanged,model,pass,,,,True,False,,,3,0,0,0,0,4,9,6829,4600,2217,353,96,0.00103,4.4,gpt-6-luna,a8468c486a6e
+613,unchanged,model,pass,,,,True,False,,,3,0,0,0,0,6,9,10940,8765,2157,244,0,0.001489,4.6,gpt-6-luna,a8468c486a6e
+630,unchanged,day_not_on_page; model,fix,day,2027-01-21,,False,False,,,2,0,0,0,0,5,7,8032,6015,2002,340,126,0.001174,4.7,gpt-6-luna,a8468c486a6e
+635,unchanged,model,pass,,,,True,False,,,2,0,0,0,0,5,5,8286,6309,1962,155,0,0.001113,3.5,gpt-6-luna,a8468c486a6e
+636,unchanged,model,pass,,,,True,False,,,4,0,0,1,0,7,12,15040,12033,2986,562,241,0.002161,7.1,gpt-6-luna,a8468c486a6e
+645,unchanged,model,pass,,,,True,False,,,3,0,0,0,0,11,11,22624,19949,2642,274,0,0.002965,7.4,gpt-6-luna,a8468c486a6e
+656,unchanged,day_not_on_page; model,hold,,,page_disagrees,False,False,,,3,0,0,0,0,7,8,13540,10837,2682,573,299,0.001979,7.2,gpt-6-luna,a8468c486a6e
+676,unchanged,day_not_on_page; model,fix,day,2026-12-14,,False,False,,,2,0,0,0,0,4,11,9650,6205,3433,573,283,0.001493,5.2,gpt-6-luna,a8468c486a6e
+680,unchanged,model,pass,,,,True,False,,,2,0,0,0,0,7,9,15646,12305,3320,1035,790,0.002473,10.0,gpt-6-luna,a8468c486a6e
+696,unchanged,model,hold,,,page_unclear,False,False,,,2,0,0,0,0,6,9,13729,10361,3350,1313,1023,0.002373,10.2,gpt-6-luna,a8468c486a6e
+698,unchanged,model,fix,day,2026-12-15,,False,False,,,1,0,0,0,0,8,9,15466,12056,3386,2317,2080,0.003092,18.4,gpt-6-luna,a8468c486a6e
+699,unchanged,model,fix,day,2027-02-06,,False,False,,,2,0,0,0,0,7,14,21620,16587,5012,2212,1865,0.003808,17.5,gpt-6-luna,a8468c486a6e
+714,unchanged,double_disagrees,hold,,,page_unclear,False,False,,,0,0,0,0,0,6,10,13358,10157,3183,1385,1097,0.002362,11.8,gpt-6-luna,a8468c486a6e
+732,unchanged,model,hold,,,page_unclear,True,False,,,3,0,1,0,0,7,12,19778,15806,3951,982,596,0.002963,9.7,gpt-6-luna,a8468c486a6e
+740,unchanged,model,hold,,,page_disagrees,False,False,,,1,0,0,0,0,5,6,8770,6168,2587,1023,800,0.001608,8.6,gpt-6-luna,a8468c486a6e
+797,unchanged,model,hold,,,wrong_event,False,False,,,0,0,0,0,0,6,9,12361,9285,3058,612,363,0.001851,6.7,gpt-6-luna,a8468c486a6e
+801,unchanged,model,hold,,,page_unclear,False,False,,,3,0,0,0,0,6,15,17538,12993,4527,1217,786,0.002801,10.6,gpt-6-luna,a8468c486a6e
+809,unchanged,day_not_on_page; model,hold,,,not_on_page,False,False,,,0,0,0,0,0,6,12,9737,7256,2463,442,148,0.001438,6.8,gpt-6-luna,a8468c486a6e
+811,unchanged,day_not_on_page; model,hold,,,not_on_page,False,False,,,0,0,0,0,0,6,11,10229,7832,2379,460,167,0.001509,6.1,gpt-6-luna,a8468c486a6e
+813,unchanged,model,hold,,,page_disagrees,False,False,,,2,0,0,0,0,6,7,9798,7745,2035,318,90,0.001384,5.0,gpt-6-luna,a8468c486a6e
+825,unchanged,model,pass,,,,True,False,,,2,0,0,0,0,5,9,11080,8392,2673,230,0,0.0015,4.9,gpt-6-luna,a8468c486a6e
+847,unchanged,day_not_on_page,hold,,,page_unclear,False,False,,,1,0,0,0,0,6,10,13069,9691,3360,851,579,0.002059,8.5,gpt-6-luna,a8468c486a6e
+848,unchanged,day_not_on_page,hold,,,page_unclear,False,False,,,1,0,0,0,0,6,13,14668,11235,3415,600,256,0.002133,8.3,gpt-6-luna,a8468c486a6e
+849,unchanged,day_not_on_page,hold,,,page_unclear,False,False,,,1,0,0,0,0,6,11,13131,9875,3238,932,631,0.002107,8.4,gpt-6-luna,a8468c486a6e
+850,unchanged,day_not_on_page,hold,,,page_unclear,False,False,,,1,0,0,0,0,7,12,16501,12665,3815,698,358,0.002412,7.8,gpt-6-luna,a8468c486a6e
+854,unchanged,model,hold,,,page_unclear,True,False,,,2,0,0,0,0,6,7,11595,9008,2569,974,725,0.001936,8.8,gpt-6-luna,a8468c486a6e
+855,unchanged,day_not_on_page; model,hold,,,wrong_event,False,False,,,0,0,0,0,0,4,10,8224,5166,3046,506,246,0.001281,4.5,gpt-6-luna,a8468c486a6e

@@ -1,0 +1,25 @@
+{
+ "batch": "wayb",
+ "samples_sha256": "dbaf4505c7c1a34a9a0db5655f7d207eb19bb2448d9a1b42126630ff8d4d2b8d",
+ "model": "gpt-6-luna",
+ "reasoning_effort": "medium",
+ "openai_library": "3.37.0",
+ "python": "3.13.0",
+ "commit": "c015bd78024b8ad164d80478b460e96c5653f51d",
+ "inputs_sha": "a8468c486a6e",
+ "runs": 100,
+ "runs_with_these_inputs": 100,
+ "errors": 0,
+ "fallbacks": 0,
+ "verdicts": {
+  "fix": 35,
+  "hold": 41,
+  "pass": 24
+ },
+ "cost_usd": 0.231083,
+ "spent_usd": 0.232509,
+ "cap_usd": 0.75,
+ "finished": "2026-12-22T09:09:19+00:00",
+ "results_sha256": "43eeee7f46aba9e799578a421a09f1d1c206864ec64ca42c7170999ed6ea48d3",
+ "register_sha256": "eff84e1b1bd9e6bbe51787059af559da3317a40d37c12ee708fa0514656996a2"
+}

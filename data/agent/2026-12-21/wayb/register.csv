@@ -1,0 +1,273 @@
+﻿listing_id,kind,n,field,value,quote,agrees,step
+42,unchanged,1,day,2026-12-17,donderdag 17 december,True,3
+42,unchanged,2,time,11:00,11:00 - 17:00,True,4
+42,unchanged,3,price,34.50,"Museum Sophiahof - van Indië tot nu 34,50",True,5
+43,unchanged,1,day,2026-12-17,donderdag 17 december,True,3
+43,unchanged,2,time,12:00,12:00 - 17:00,True,4
+43,unchanged,3,price,0.00,Galerie Maurits van de Laar Gratis,True,6
+43,unchanged,4,place,Galerie Maurits van de Laar,Galerie Maurits van de Laar aan de Toussaintkade 49,True,7
+44,unchanged,1,day,2026-12-17,Do 17 dec 7:00 - 21:30,True,5
+44,unchanged,2,time,07:00,donderdag 17 december 07:00 - 21:30,True,5
+44,unchanged,3,price,0.00,Atrium Den Haag Gratis,True,5
+50,hour,1,day,2026-12-17,donderdag 17 december,True,5
+50,hour,2,time,11:00,donderdag 17 december 11:00 - 17:00,False,5
+50,hour,3,price,9.50,"Volwassenen € 9,50",False,7
+62,unchanged,1,day,2026-12-18,vrijdag 18 december,True,4
+62,unchanged,2,time,20:30,20:30 Dudok,True,5
+62,unchanged,3,price,16.50,"16,50 - 136,00",True,6
+62,unchanged,4,day,2026-12-19,Zat 19 dec 20:30,True,7
+62,unchanged,5,day,2026-12-25,Vrij 25 dec 20:30,True,8
+62,unchanged,6,day,2026-12-26,Zat 26 dec 20:30,True,9
+74,unchanged,1,day,2026-12-17,donderdag 17 december,True,4
+74,unchanged,2,time,10:00,10:00 - 17:00,True,5
+74,unchanged,3,price,22.00,"Normaal € 22,00",False,9
+75,day,1,day,2026-12-17,donderdag 17 december,True,5
+75,day,2,time,12:00,12:00 - 17:00,True,5
+75,day,3,price,0.00,Pulchri Studio Gratis,True,6
+82,unchanged,1,day,2026-12-17,donderdag 17 december,True,3
+82,unchanged,2,time,10:00,10:00 - 17:00,True,3
+82,unchanged,3,price,0.00,KB nationale bibliotheek Gratis,True,4
+89,unchanged,1,day,2026-12-17,Do 17 dec 12:00 - 21:00,True,5
+89,unchanged,2,time,12:00,Do 17 dec 12:00 - 21:00,True,6
+89,unchanged,3,price,12.50,"Normaal € 12,50",False,10
+89,unchanged,4,price,0.00,< 16 jaar Gratis,True,11
+94,hour,1,day,2026-12-16,woensdag 16 december,True,3
+94,hour,2,time,09:00,09:00 - 22:30,False,3
+94,hour,3,price,10.50,"€ 10,50 - 43,50",True,3
+98,hour,1,day,2026-12-17,17 dec - 11 apr 2027,True,5
+98,hour,2,time,10:00,donderdag 17 december 10:00 - 17:00,False,6
+108,day,1,day,2026-12-17,donderdag 17 december,True,3
+108,day,2,time,10:00,10:00 - 17:00,True,3
+108,day,3,price,22.00,"Normaal € 22,00",False,8
+112,unchanged,1,day,2026-12-18,vrijdag 18 december,True,5
+112,unchanged,2,time,23:00,23:00 - 04:00,True,5
+112,unchanged,3,day,2026-12-19,Zat 19 dec 23:00 - 04:00,True,6
+112,unchanged,4,price,0.00,Plein Gratis,True,6
+113,unchanged,1,day,2026-12-17,17 dec - 30 sep 2027,True,6
+113,unchanged,2,time,10:30,donderdag 17 december 10:30 - 17:00,True,7
+113,unchanged,3,price,14.00,"Iedereen vanaf 2 jaar € 14,00",False,11
+121,hour,1,day,2027-12-17,17 dec - 31 dec 2027,False,6
+121,hour,2,time,11:00,donderdag 17 december 11:00,False,6
+121,hour,3,price,0.00,Informatiecentrum Binnenhof Renovatie Gratis,True,6
+122,unchanged,1,day,2027-12-17,Blauw van jou 17 dec - 31 dec 2027,False,4
+122,unchanged,2,time,10:00,donderdag 17 december 10:00 - 17:00,True,5
+126,unchanged,1,day,2027-12-17,17 dec - 31 dec 2027,False,3
+126,unchanged,2,time,10:00,10:00 - 17:00,True,3
+126,unchanged,3,price,17.50,"0,00 - 17,50",False,3
+136,hour,1,day,2026-12-18,vrijdag 18 december,True,4
+136,hour,2,time,09:00,09:00 - 17:00,False,4
+136,hour,3,price,0.00,09:00 - 17:00 Gratis,True,5
+174,unchanged,1,day,2026-12-19,zaterdag 19 december,True,3
+174,unchanged,2,time,10:00,zaterdag 19 december 10:00,True,3
+174,unchanged,3,price,7.50,"7,50 - 15,00",True,3
+181,unchanged,1,day,2026-12-19,zaterdag 19 december,True,4
+181,unchanged,2,day,2026-12-26,Zat 26 dec 11:00,True,5
+181,unchanged,3,time,11:00,zaterdag 19 december 11:00,True,6
+181,unchanged,4,price,19.50,"19,50 - 29,50",True,7
+185,unchanged,1,day,2026-12-19,zaterdag 19 december,True,4
+185,unchanged,2,time,10:30,zaterdag 19 december 10:30,True,5
+190,venue,1,day,2027-01-30,zaterdag 30 januari 2027,True,3
+190,venue,2,time,19:00,"19:00 Theater Branoul 23,00",True,3
+190,venue,3,price,23.00,"Normaal € 23,00",True,3
+256,venue,1,day,2026-12-18,Friday 18 December 2026,True,3
+256,venue,2,time,20:00,Start20:00,True,3
+256,venue,3,price,26.50,"Standaard €26,50",True,3
+266,venue,1,day,2026-12-27,Sunday 27 December 2026,True,3
+266,venue,2,time,19:30,Start19:30,True,3
+266,venue,3,price,29.50,"Standaard €29,50",True,3
+293,unchanged,1,day,2027-02-10,Wednesday 10 February 2027,True,4
+293,unchanged,2,time,20:00,Start20:00,True,5
+293,unchanged,3,price,27.50,"Standaard €27,50",True,6
+293,unchanged,4,title,JOSHUA RADIN,JOSHUA RADIN + Burr Island,True,7
+296,venue,1,day,2027-02-19,Friday 19 February 2027,True,4
+296,venue,2,time,19:30,Start19:30,True,4
+296,venue,3,price,34.50,"Standaard €34,50",True,4
+298,unchanged,1,day,2027-02-21,Sunday 21 February 2027,True,4
+298,unchanged,2,time,19:30,Start19:30,True,4
+298,unchanged,3,place,Amare,LocationAmare,False,4
+299,venue,1,day,2027-02-23,Tuesday 23 February 2027,True,3
+299,venue,2,time,20:00,Start20:00,True,4
+299,venue,3,price,45.50,"Standaard €45,50",True,5
+300,unchanged,1,day,2027-02-23,Tuesday 23 February 2027,True,3
+300,unchanged,2,time,20:00,Start20:00,True,4
+300,unchanged,3,price,21.50,"Standaard €21,50",True,5
+301,unchanged,1,day,2027-02-24,Wednesday 24 February 2027,True,3
+301,unchanged,2,time,20:30,Start20:30,True,3
+301,unchanged,3,price,21.50,"Standaard €21,50",True,3
+303,unchanged,1,day,2027-02-26,Friday 26 February 2027,True,6
+303,unchanged,2,time,20:00,Start20:00,True,7
+303,day,1,day,2027-02-26,Friday 26 February 2027,False,3
+303,day,2,time,20:00,Doors open20:00 Start20:00,True,4
+305,venue,1,day,2027-02-28,Sunday 28 February 2027,True,3
+305,venue,2,time,20:00,Start20:00,True,3
+305,venue,3,price,29.50,"Standaard €29,50",True,3
+305,venue,4,title,MARK EITZEL,MARK EITZEL,True,3
+305,venue,5,place,PAARD,Mark Eitzel is coming to PAARD next year!,False,3
+312,unchanged,1,day,2027-03-06,Saturday 6 March 2027,True,4
+312,unchanged,2,time,19:30,Start19:30,True,4
+312,unchanged,3,price,58.50,"Standaard €58,50",True,4
+313,venue,1,day,2027-03-06,Saturday 6 March 2027,True,3
+313,venue,2,time,23:30,Start23:30,True,3
+313,venue,3,place,Grolsch Zaal,LocationGrolsch Zaal,False,4
+314,venue,1,day,2027-03-11,Thursday 11 March 2027,True,3
+314,venue,2,time,20:30,Start20:30,True,4
+314,venue,3,price,26.00,"Standaard €26,00",True,5
+321,unchanged,1,day,2027-03-19,Friday 19 March 2027,True,3
+321,unchanged,2,time,19:30,Start19:30,True,3
+321,unchanged,3,price,29.50,"Standaard €29,50",True,3
+322,unchanged,1,day,2027-03-23,Tuesday 23 March 2027,True,3
+322,unchanged,2,time,20:00,Start20:00,True,3
+322,unchanged,3,price,49.50,"Standaard €49,50",True,3
+327,unchanged,1,day,2027-03-27,Saturday 27 March 2027,True,3
+327,unchanged,2,time,21:00,Start21:00,True,3
+327,unchanged,3,price,7.50,"Standaard €7,50",True,3
+341,venue,1,day,2027-04-18,Sunday 18 April 2027,True,3
+341,venue,2,time,19:30,Start19:30,True,3
+341,venue,3,price,34.50,"Standaard €34,50",True,3
+341,venue,4,place,Kleine Zaal,LocationKleine Zaal,False,3
+342,venue,1,day,2027-04-20,Tuesday 20 April 2027,True,3
+342,venue,2,time,20:00,Start20:00,True,3
+342,venue,3,price,25.50,"Standaard €25,50",True,3
+349,unchanged,1,day,2027-06-06,Sunday 6 June 2027,True,4
+349,unchanged,2,time,20:00,Start20:00,True,5
+349,unchanged,3,place,Amare,PLEASE NOTE: This concert takes place at Amare.,False,6
+363,unchanged,1,day,2027-01-16,"Saturday, January 16, 2027",True,6
+363,unchanged,2,time,20:00,Time: 20:00 – 01:00,True,7
+363,venue,1,day,2027-01-16,"Date: Saturday, 16 January 2027",True,7
+363,venue,2,time,20:00,Time: 20:00 – 01:00,True,7
+371,unchanged,1,day,2026-12-31,"Thursday, December 31 • 9:30 PM - 2 AM",True,6
+371,unchanged,2,time,21:30,"Thursday, December 31 • 9:30 PM - 2 AM",True,6
+371,venue,1,day,2026-12-31,"Thursday, December 31 • 9:30 PM - 2 AM",True,4
+371,venue,2,time,21:30,"Thursday, December 31 • 9:30 PM - 2 AM",True,4
+416,hour,1,day,2026-12-23,Wo 23 dec 22:00,False,3
+416,hour,2,time,22:00,woensdag 23 december 22:00,False,3
+416,hour,3,price,0.00,Grote Markt Gratis Alle dagen en tijden,False,4
+420,unchanged,1,day,2026-12-17,donderdag 17 december,True,3
+420,unchanged,2,time,12:00,donderdag 17 december 12:00,True,4
+420,unchanged,3,price,0.00,Rijksmuseum Meermanno Gratis,False,4
+431,day,1,day,2026-12-17,donderdag 17 december,False,4
+431,day,2,time,19:30,donderdag 17 december 19:30,True,5
+431,day,3,price,7.50,"7,50 - 15,00",False,6
+434,unchanged,1,day,2026-12-17,donderdag 17 december,True,4
+434,unchanged,2,time,12:30,donderdag 17 december 12:30,True,5
+434,day,1,day,2026-12-17,donderdag 17 december,False,5
+434,day,2,time,12:30,donderdag 17 december 12:30,True,6
+447,unchanged,1,day,2026-12-18,vrijdag 18 december 16:00 - 18:00,True,3
+447,unchanged,2,time,16:00,vrijdag 18 december 16:00 - 18:00,True,4
+447,unchanged,3,price,0.00,Station Den Haag Centraal Gratis,False,5
+447,hour,1,day,2026-12-18,vrijdag 18 december,True,4
+447,hour,2,time,16:00,16:00 - 18:00,False,4
+447,hour,3,price,0.00,Station Den Haag Centraal Gratis Alle dagen,False,6
+452,unchanged,1,day,2026-12-18,vrijdag 18 december,True,3
+452,unchanged,2,time,22:00,22:00 - 01:30,True,3
+452,unchanged,3,price,0.00,De Zwarte Ruiter Gratis,False,4
+464,unchanged,1,day,2026-12-19,zaterdag 19 december,True,5
+464,unchanged,2,time,19:00,zaterdag 19 december 19:00,True,7
+466,unchanged,1,day,2026-12-19,Op zaterdag 19 december 2026 staat State Power in PAARD.,True,3
+466,unchanged,2,time,19:30,Zat 19 dec 19:30,True,4
+466,unchanged,3,price,19.50,"PAARD 19,50",False,5
+473,unchanged,1,day,2026-12-19,zaterdag 19 december,True,3
+473,unchanged,2,price,15.99,"15,99 - 17,50",False,3
+473,unchanged,3,time,20:00,zaterdag 19 december 20:00,True,4
+476,unchanged,1,day,2026-12-19,debuutavond op 19 december 2026,True,5
+476,unchanged,2,time,21:00,21:00 - 02:00,True,6
+479,unchanged,1,day,2026-12-19,zaterdag 19 december,True,3
+479,unchanged,2,time,23:00,23:00 - 04:00,True,3
+479,unchanged,3,price,6.50,"6,50 - 12,50",False,4
+484,unchanged,1,day,2026-12-19,Zat 19 dec 19:45 Save to Apple calendar,True,3
+484,unchanged,2,time,19:45,Zat 19 dec 19:45 Save to Apple calendar,True,3
+487,unchanged,1,day,2026-12-19,zaterdag 19 december,True,4
+487,unchanged,2,time,13:00,13:00 - 17:00,True,4
+487,unchanged,3,price,0.00,Winkelcentrum Leyweg Gratis,False,5
+488,unchanged,1,day,2026-12-19,zaterdag 19 december 20:15,True,5
+488,unchanged,2,time,20:15,zaterdag 19 december 20:15,True,6
+488,unchanged,3,price,35.00,"Normaal € 35,00",False,7
+498,unchanged,1,day,2026-12-19,zaterdag 19 december,True,5
+498,unchanged,2,time,19:00,19:00 - 21:45,True,6
+498,unchanged,3,price,29.50,"Museon - Omniversum 29,50",False,8
+522,unchanged,1,day,2026-12-20,zondag 20 december,True,3
+522,unchanged,2,time,14:00,14:00 - 15:30,True,3
+522,unchanged,3,price,21.50,"Centrum Den Haag 21,50 Alle dagen en tijden",False,4
+530,hour,1,day,2026-12-21,maandag 21 december,True,4
+530,hour,2,time,10:00,10:00 - 16:00,False,5
+530,hour,3,price,5.00,"betalen € 5,00 per dag",False,9
+532,unchanged,1,day,2026-12-21,maandag 21 december,True,3
+532,unchanged,2,time,15:00,maandag 21 december 15:00,True,4
+532,unchanged,3,price,12.00,"Normaal € 12,00",False,8
+541,unchanged,1,day,2026-12-22,dinsdag 22 december,True,5
+541,unchanged,2,time,14:00,14:00 - 15:00,True,6
+541,unchanged,3,price,10.50,"10,50 - 16,00",False,7
+543,unchanged,1,day,2026-12-22,dinsdag 22 december,True,4
+543,unchanged,2,time,20:00,dinsdag 22 december 20:00 AFAS Circustheater,True,5
+543,unchanged,3,price,52.50,"52,50 - 58,50",False,6
+546,unchanged,1,day,2026-12-22,dinsdag 22 december,True,3
+546,unchanged,2,time,17:15,dinsdag 22 december 17:15,True,3
+546,unchanged,3,price,12.00,"Normaal € 12,00",False,5
+557,day,1,day,2026-12-23,woensdag 23 december,False,3
+557,day,2,time,20:00,woensdag 23 december 20:00,True,4
+557,day,3,price,54.50,"Rijswijkse Schouwburg 54,50",False,4
+562,unchanged,1,day,2026-12-23,woensdag 23 december,True,3
+562,unchanged,2,time,13:00,woensdag 23 december 13:00,True,3
+562,unchanged,3,price,0.00,Tijdens deze gratis VR Experience,False,3
+562,day,1,day,2026-12-23,woensdag 23 december,False,4
+562,day,2,time,13:00,Wo 23 dec 13:00,True,5
+562,day,3,price,0.00,Informatiecentrum Binnenhof Renovatie Gratis,False,6
+570,unchanged,1,day,2026-12-24,donderdag 24 december,True,3
+570,unchanged,2,time,23:30,23:30 - 04:00,True,4
+570,unchanged,3,price,0.00,PAARD Gratis,False,5
+576,unchanged,1,day,2026-12-24,donderdag 24 december,True,4
+576,unchanged,2,time,21:30,21:30 - 01:00,True,4
+576,unchanged,3,price,0.00,Grote Markt Gratis,False,4
+618,unchanged,1,day,2026-12-19,19 december 2026,True,4
+618,unchanged,2,time,20:00,"19 december 2026, 20:00 — 01:00 uur",True,4
+627,unchanged,1,day,2027-01-31,t/m zondag 31 januari 2027,False,5
+633,unchanged,1,day,2026-12-07,7 december 2026 - 15 januari 2027,False,3
+633,unchanged,2,time,09:00,09:00 - 17:00,True,4
+633,unchanged,3,day,2027-01-15,7 december 2026 - 15 januari 2027,False,6
+647,unchanged,1,day,2026-12-20,zondag 20 dec 2026,True,3
+647,unchanged,2,time,14:30,Tijd 14:30,True,3
+647,unchanged,3,price,23.50,Prijs €23.50,True,3
+650,day,1,day,2026-12-21,maandag 21 december 2026,True,3
+650,day,2,time,10:15,10:15 tot 12:00 uur,True,3
+650,day,3,place,"SenW, Dobbelaan 4, Leidschendam","SenW, Dobbelaan 4, Leidschendam",False,3
+650,venue,1,day,2026-12-21,maandag 21 december 2026,True,4
+650,venue,2,time,10:15,10:15 tot 12:00 uur,True,4
+660,unchanged,1,day,2026-12-17,do 17 december 2026,True,6
+660,unchanged,2,time,13:00,13:00 tot 16:00 uur,True,6
+660,unchanged,3,price,0.00,Deelname is gratis,False,6
+660,unchanged,4,place,WDC de Plint,"WDC de Plint, Prins Frederiklaan 7, Leidschendam",False,6
+662,day,1,day,2026-12-17,donderdag 17 december 2026,True,3
+662,day,2,time,14:00,14:00 tot 16:00 uur,True,3
+662,day,3,place,"Bibliotheek, Fluitpolderplein 5, Leidschendam","Bibliotheek, Fluitpolderplein 5, Leidschendam",False,3
+663,venue,1,day,2026-12-18,vrijdag 18 december 2026,True,3
+663,venue,2,time,10:30,10:30 tot 11:15 uur,True,3
+663,venue,3,price,2.50,"Kosten: €2,50 per les",False,3
+667,unchanged,1,day,2026-12-13,13 december 2026,False,3
+667,unchanged,2,time,13:00,Bollywood dansles 13.00 uur Wijklokaal,True,3
+682,unchanged,1,day,2026-12-16,Datum woensdag 16 december,True,4
+682,unchanged,2,time,18:00,Tijd 18:00 uur,True,4
+692,venue,1,day,2026-12-19,zaterdag 19 december 2026 20:30 - 23:00,True,3
+692,venue,2,time,20:30,"Inloop vanaf 20:00, aanvang 20:30",True,3
+692,venue,3,price,10.00,"Kosten: € 10,- per persoon",False,3
+692,venue,4,day,2026-12-20,zondag 20 december 2026 15:00 - 17:30,True,3
+692,venue,5,time,15:00,zondag 20 december 2026 15:00 - 17:30,False,3
+692,venue,6,place,De Tuinderij,"De Tuinderij 4,6 o.b.v. 1550+ reviews",False,4
+707,unchanged,1,day,2026-12-18,Vr 18 Dec 19:30,True,5
+707,unchanged,2,time,19:30,Vr 18 Dec 19:30,True,5
+707,unchanged,3,price,18.00,"Normaal: €18,00",False,6
+707,hour,1,day,2026-12-18,Vr 18 Dec 19:30,True,7
+707,hour,2,time,19:30,Vr 18 Dec 19:30,False,8
+707,hour,3,price,18.00,"Normaal: €18,00",False,9
+784,venue,1,day,2026-12-19,zaterdag 19 december 2026,True,3
+784,venue,2,time,10:00,10:00 12:30,True,3
+784,venue,3,price,0.00,Spullen laten maken: helemaal gratis!,False,3
+826,venue,1,day,2026-12-17,17 december 2026 18:30 - 19:30,True,4
+826,venue,2,time,18:30,17 december 2026 18:30 - 19:30,True,4
+826,venue,3,price,0.00,gratis en voor iedereen in de buurt toegankelijk,False,4
+828,day,1,day,2026-12-18,18 december 2026 15:00 - 16:00,False,4
+828,day,2,time,15:00,18 december 2026 15:00 - 16:00,True,4
+843,unchanged,1,day,2026-12-21,Beide vestigingen | ma 21 dec t/m vr 1 jan,True,3
+843,unchanged,2,time,10:30,10.30 - 16.00 uur,True,3
+853,unchanged,1,day,2027-02-10,10 feb 2027,True,4
+853,unchanged,2,time,19:30,19:30 – 22:00,False,4
+853,unchanged,3,place,"Papsouwselaan 222, Papsouwselaan 222, 2624 EG Delft, Nederland","Papsouwselaan 222, Papsouwselaan 222, 2624 EG Delft, Nederland",False,4

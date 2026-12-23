@@ -1,0 +1,681 @@
+{
+ "form": "flag_check",
+ "form_id": "1f23458fbbee2f9d",
+ "made_at": "2026-12-22T09:07:01Z",
+ "saved_at": "2026-12-23T09:21:08.048Z",
+ "tz_offset_minutes": 0,
+ "cards": [
+  "124",
+  "214",
+  "259",
+  "288",
+  "291",
+  "366",
+  "424",
+  "425",
+  "630",
+  "676",
+  "699",
+  "6",
+  "65",
+  "96",
+  "194",
+  "285",
+  "400",
+  "413",
+  "696",
+  "698",
+  "732",
+  "797",
+  "801",
+  "809",
+  "811",
+  "813",
+  "848",
+  "849",
+  "854",
+  "855"
+ ],
+ "answers": {
+  "6": {
+   "hold_right": {
+    "value": "not_settled",
+    "at": "2026-12-23T09:07:07.210Z"
+   },
+   "note": {
+    "value": "This link brings me to the agenda page for the city",
+    "at": "2026-12-23T09:07:58.147Z"
+   }
+  },
+  "65": {
+   "hold_right": {
+    "value": "not_settled",
+    "at": "2026-12-23T09:08:09.481Z"
+   },
+   "note": {
+    "value": "This is an ongoing event for the circus theater",
+    "at": "2026-12-23T09:08:33.097Z"
+   }
+  },
+  "96": {
+   "hold_right": {
+    "value": "not_settled",
+    "at": "2026-12-23T09:08:35.159Z"
+   },
+   "note": {
+    "value": "This is an ongoing event for the Circus Theater",
+    "at": "2026-12-23T09:08:44.846Z"
+   }
+  },
+  "124": {
+   "fix_right": {
+    "value": "not_settled",
+    "at": "2026-12-23T09:00:10.321Z"
+   },
+   "note": {
+    "value": "This is an ongoing show for a period of time before they change shows at the Omniverse",
+    "at": "2026-12-23T09:00:33.822Z"
+   }
+  },
+  "194": {
+   "hold_right": {
+    "value": "not_settled",
+    "at": "2026-12-23T09:08:52.506Z"
+   },
+   "note": {
+    "value": "This is an ongoing event for the city",
+    "at": "2026-12-23T09:09:11.159Z"
+   }
+  },
+  "214": {
+   "fix_right": {
+    "value": "not_settled",
+    "at": "2026-12-23T09:00:50.102Z"
+   },
+   "note": {
+    "value": "This page just shows the root page of the listing",
+    "at": "2026-12-23T09:01:08.329Z"
+   }
+  },
+  "259": {
+   "fix_right": {
+    "value": "yes",
+    "at": "2026-12-23T09:01:32.396Z"
+   }
+  },
+  "285": {
+   "hold_right": {
+    "value": "yes",
+    "at": "2026-12-23T09:09:52.008Z"
+   }
+  },
+  "288": {
+   "fix_right": {
+    "value": "yes",
+    "at": "2026-12-23T09:02:06.250Z"
+   },
+   "note": {
+    "value": "Yes but it missed the doors open at 19:30",
+    "at": "2026-12-23T09:02:22.532Z"
+   }
+  },
+  "291": {
+   "fix_right": {
+    "value": "yes",
+    "at": "2026-12-23T09:02:28.870Z"
+   },
+   "note": {
+    "value": "Yes but it missed that the door is open at 19:30",
+    "at": "2026-12-23T09:02:51.225Z"
+   }
+  },
+  "366": {
+   "fix_right": {
+    "value": "yes",
+    "at": "2026-12-23T09:03:02.290Z"
+   }
+  },
+  "400": {
+   "hold_right": {
+    "value": "not_settled",
+    "at": "2026-12-23T09:10:13.114Z"
+   },
+   "note": {
+    "value": "This just brings me to the city's agenda page",
+    "at": "2026-12-23T09:10:33.577Z"
+   }
+  },
+  "413": {
+   "hold_right": {
+    "value": "yes",
+    "at": "2026-12-23T09:11:06.660Z"
+   }
+  },
+  "424": {
+   "fix_right": {
+    "value": "not_settled",
+    "at": "2026-12-23T09:04:28.818Z"
+   },
+   "note": {
+    "value": "This page just sends me to the city agenda page",
+    "at": "2026-12-23T09:04:40.792Z"
+   }
+  },
+  "425": {
+   "fix_right": {
+    "value": "not_settled",
+    "at": "2026-12-23T09:04:54.967Z"
+   },
+   "note": {
+    "value": "This page sends me to the city agenda page",
+    "at": "2026-12-23T09:05:05.095Z"
+   }
+  },
+  "630": {
+   "fix_right": {
+    "value": "yes",
+    "at": "2026-12-23T09:05:26.287Z"
+   }
+  },
+  "676": {
+   "fix_right": {
+    "value": "yes",
+    "at": "2026-12-23T09:05:54.655Z"
+   }
+  },
+  "696": {
+   "hold_right": {
+    "value": "not_settled",
+    "at": "2026-12-23T09:11:27.473Z"
+   },
+   "note": {
+    "value": "This page is just the agenda link",
+    "at": "2026-12-23T09:11:35.440Z"
+   }
+  },
+  "698": {
+   "hold_right": {
+    "value": "yes",
+    "at": "2026-12-23T09:12:01.451Z"
+   },
+   "note": {
+    "value": "Yes I think that it should be assumed to be correct: if the museum is open, the exhibit would be open",
+    "at": "2026-12-23T09:12:27.833Z"
+   }
+  },
+  "699": {
+   "fix_right": {
+    "value": "map_right",
+    "at": "2026-12-23T09:06:47.397Z"
+   },
+   "note": {
+    "value": "This is an ongoing event",
+    "at": "2026-12-23T09:06:59.699Z"
+   }
+  },
+  "732": {
+   "hold_right": {
+    "value": "yes",
+    "at": "2026-12-23T09:12:48.804Z"
+   }
+  },
+  "797": {
+   "hold_right": {
+    "value": "no",
+    "at": "2026-12-23T09:14:01.083Z"
+   },
+   "what": {
+    "value": "day",
+    "at": "2026-12-23T09:14:11.945Z"
+   },
+   "note": {
+    "value": "If you click through the ticketing link, it shows the date but it's on a date window",
+    "at": "2026-12-23T09:14:31.148Z"
+   }
+  },
+  "801": {
+   "hold_right": {
+    "value": "yes",
+    "at": "2026-12-23T09:15:07.700Z"
+   },
+   "note": {
+    "value": "It has all those days in January plus many more additionally it has two start times: there's a 9:30 and a 10:30",
+    "at": "2026-12-23T09:15:34.798Z"
+   }
+  },
+  "809": {
+   "hold_right": {
+    "value": "yes",
+    "at": "2026-12-23T09:15:56.281Z"
+   },
+   "note": {
+    "value": "I could not find the \"Tell Your Story\" event",
+    "at": "2026-12-23T09:16:09.607Z"
+   }
+  },
+  "811": {
+   "hold_right": {
+    "value": "no",
+    "at": "2026-12-23T09:16:35.330Z"
+   },
+   "what": {
+    "value": "day",
+    "at": "2026-12-23T09:16:42.230Z"
+   },
+   "note": {
+    "value": "It shows both the date and the start time",
+    "at": "2026-12-23T09:16:58.130Z"
+   }
+  },
+  "813": {
+   "hold_right": {
+    "value": "yes",
+    "at": "2026-12-23T09:17:11.563Z"
+   },
+   "note": {
+    "value": "Sometimes these things need to be cross-checked. Maybe Declan and Johannes are in  Bondsgebouw because   Bondsgebouw is building I think",
+    "at": "2026-12-23T09:18:13.753Z"
+   }
+  },
+  "848": {
+   "hold_right": {
+    "value": "no",
+    "at": "2026-12-23T09:18:58.251Z"
+   },
+   "what": {
+    "value": "time",
+    "at": "2026-12-23T09:19:00.496Z"
+   },
+   "note": {
+    "value": "You need to select a time or a ticket type, then a time and place. After that we'll give you the information on the event, including the start time and date",
+    "at": "2026-12-23T09:19:32.195Z"
+   }
+  },
+  "849": {
+   "note": {
+    "value": "You need to select a time or a ticket type, then a time and place. After that we'll give you the information on the event, including the start time and date",
+    "at": "2026-12-23T09:19:45.163Z"
+   },
+   "hold_right": {
+    "value": "no",
+    "at": "2026-12-23T09:19:45.262Z"
+   },
+   "what": {
+    "value": "time",
+    "at": "2026-12-23T09:19:49.206Z"
+   }
+  },
+  "854": {
+   "hold_right": {
+    "value": "yes",
+    "at": "2026-12-23T09:20:10.595Z"
+   },
+   "note": {
+    "value": "Wage Cafe is within the Energy House, I believe. Often you'll have a building name and then you can have different structures inside. This is perhaps something that needs to be stored in the backend: buildings inside buildings or events and locations inside buildings",
+    "at": "2026-12-23T09:20:49.725Z"
+   }
+  },
+  "855": {
+   "hold_right": {
+    "value": "yes",
+    "at": "2026-12-23T09:21:05.687Z"
+   }
+  }
+ },
+ "events": [
+  {
+   "id": "124",
+   "q": "fix_right",
+   "value": "not_settled",
+   "at": "2026-12-23T09:00:10.321Z"
+  },
+  {
+   "id": "124",
+   "q": "note",
+   "value": "This is an ongoing show for a period of time before they change shows at the Omniverse",
+   "at": "2026-12-23T09:00:33.822Z"
+  },
+  {
+   "id": "214",
+   "q": "fix_right",
+   "value": "not_settled",
+   "at": "2026-12-23T09:00:50.102Z"
+  },
+  {
+   "id": "214",
+   "q": "note",
+   "value": "This page just shows the root page of the listing",
+   "at": "2026-12-23T09:01:08.329Z"
+  },
+  {
+   "id": "259",
+   "q": "fix_right",
+   "value": "yes",
+   "at": "2026-12-23T09:01:32.396Z"
+  },
+  {
+   "id": "288",
+   "q": "fix_right",
+   "value": "yes",
+   "at": "2026-12-23T09:02:06.250Z"
+  },
+  {
+   "id": "288",
+   "q": "note",
+   "value": "Yes but it missed the doors open at 19:30",
+   "at": "2026-12-23T09:02:22.532Z"
+  },
+  {
+   "id": "291",
+   "q": "fix_right",
+   "value": "yes",
+   "at": "2026-12-23T09:02:28.870Z"
+  },
+  {
+   "id": "291",
+   "q": "note",
+   "value": "Yes but it missed that the door is open at 19:30",
+   "at": "2026-12-23T09:02:51.225Z"
+  },
+  {
+   "id": "366",
+   "q": "fix_right",
+   "value": "yes",
+   "at": "2026-12-23T09:03:02.290Z"
+  },
+  {
+   "id": "424",
+   "q": "fix_right",
+   "value": "not_settled",
+   "at": "2026-12-23T09:04:28.818Z"
+  },
+  {
+   "id": "424",
+   "q": "note",
+   "value": "This page just sends me to the city agenda page",
+   "at": "2026-12-23T09:04:40.792Z"
+  },
+  {
+   "id": "425",
+   "q": "fix_right",
+   "value": "not_settled",
+   "at": "2026-12-23T09:04:54.967Z"
+  },
+  {
+   "id": "425",
+   "q": "note",
+   "value": "This page sends me to the city agenda page",
+   "at": "2026-12-23T09:05:05.095Z"
+  },
+  {
+   "id": "630",
+   "q": "fix_right",
+   "value": "yes",
+   "at": "2026-12-23T09:05:26.287Z"
+  },
+  {
+   "id": "676",
+   "q": "fix_right",
+   "value": "yes",
+   "at": "2026-12-23T09:05:54.655Z"
+  },
+  {
+   "id": "699",
+   "q": "fix_right",
+   "value": "map_right",
+   "at": "2026-12-23T09:06:47.397Z"
+  },
+  {
+   "id": "699",
+   "q": "note",
+   "value": "This is an ongoing event",
+   "at": "2026-12-23T09:06:59.699Z"
+  },
+  {
+   "id": "6",
+   "q": "hold_right",
+   "value": "not_settled",
+   "at": "2026-12-23T09:07:07.210Z"
+  },
+  {
+   "id": "6",
+   "q": "note",
+   "value": "This link brings me to the agenda page for the city",
+   "at": "2026-12-23T09:07:58.147Z"
+  },
+  {
+   "id": "65",
+   "q": "hold_right",
+   "value": "not_settled",
+   "at": "2026-12-23T09:08:09.481Z"
+  },
+  {
+   "id": "65",
+   "q": "note",
+   "value": "This is an ongoing event for the circus theater",
+   "at": "2026-12-23T09:08:33.097Z"
+  },
+  {
+   "id": "96",
+   "q": "hold_right",
+   "value": "not_settled",
+   "at": "2026-12-23T09:08:35.159Z"
+  },
+  {
+   "id": "96",
+   "q": "note",
+   "value": "This is an ongoing event for the Circus Theater",
+   "at": "2026-12-23T09:08:44.846Z"
+  },
+  {
+   "id": "194",
+   "q": "hold_right",
+   "value": "not_settled",
+   "at": "2026-12-23T09:08:52.506Z"
+  },
+  {
+   "id": "194",
+   "q": "note",
+   "value": "This is an ongoing event for the city",
+   "at": "2026-12-23T09:09:11.159Z"
+  },
+  {
+   "id": "285",
+   "q": "hold_right",
+   "value": "yes",
+   "at": "2026-12-23T09:09:52.008Z"
+  },
+  {
+   "id": "400",
+   "q": "hold_right",
+   "value": "not_settled",
+   "at": "2026-12-23T09:10:13.114Z"
+  },
+  {
+   "id": "400",
+   "q": "note",
+   "value": "This just brings me to the city's agenda page",
+   "at": "2026-12-23T09:10:33.577Z"
+  },
+  {
+   "id": "413",
+   "q": "hold_right",
+   "value": "yes",
+   "at": "2026-12-23T09:11:06.660Z"
+  },
+  {
+   "id": "696",
+   "q": "hold_right",
+   "value": "not_settled",
+   "at": "2026-12-23T09:11:27.473Z"
+  },
+  {
+   "id": "696",
+   "q": "note",
+   "value": "This page is just the agenda link",
+   "at": "2026-12-23T09:11:35.440Z"
+  },
+  {
+   "id": "698",
+   "q": "hold_right",
+   "value": "yes",
+   "at": "2026-12-23T09:12:01.451Z"
+  },
+  {
+   "id": "698",
+   "q": "note",
+   "value": "Yes I think that it should be assumed to be correct: if the museum is open, the exhibit would be open",
+   "at": "2026-12-23T09:12:27.833Z"
+  },
+  {
+   "id": "732",
+   "q": "hold_right",
+   "value": "yes",
+   "at": "2026-12-23T09:12:48.804Z"
+  },
+  {
+   "id": "797",
+   "q": "hold_right",
+   "value": "no",
+   "at": "2026-12-23T09:14:01.083Z"
+  },
+  {
+   "id": "797",
+   "q": "what",
+   "value": "day",
+   "at": "2026-12-23T09:14:11.945Z"
+  },
+  {
+   "id": "797",
+   "q": "note",
+   "value": "If you click through the ticketing link, it shows the date but it's on a date window",
+   "at": "2026-12-23T09:14:31.148Z"
+  },
+  {
+   "id": "801",
+   "q": "hold_right",
+   "value": "yes",
+   "at": "2026-12-23T09:15:07.700Z"
+  },
+  {
+   "id": "801",
+   "q": "note",
+   "value": "It has all those days in January plus many more additionally it has two start times: there's a 9:30 and a 10:30",
+   "at": "2026-12-23T09:15:34.798Z"
+  },
+  {
+   "id": "809",
+   "q": "hold_right",
+   "value": "yes",
+   "at": "2026-12-23T09:15:56.281Z"
+  },
+  {
+   "id": "809",
+   "q": "note",
+   "value": "I could not find the \"Tell Your Story\" event",
+   "at": "2026-12-23T09:16:09.607Z"
+  },
+  {
+   "id": "811",
+   "q": "hold_right",
+   "value": "no",
+   "at": "2026-12-23T09:16:35.330Z"
+  },
+  {
+   "id": "811",
+   "q": "what",
+   "value": "day",
+   "at": "2026-12-23T09:16:37.154Z"
+  },
+  {
+   "id": "811",
+   "q": "what",
+   "value": "time",
+   "at": "2026-12-23T09:16:40.526Z"
+  },
+  {
+   "id": "811",
+   "q": "what",
+   "value": "day",
+   "at": "2026-12-23T09:16:42.230Z"
+  },
+  {
+   "id": "811",
+   "q": "note",
+   "value": "It shows both the date and the start time",
+   "at": "2026-12-23T09:16:58.130Z"
+  },
+  {
+   "id": "813",
+   "q": "hold_right",
+   "value": "yes",
+   "at": "2026-12-23T09:17:11.563Z"
+  },
+  {
+   "id": "813",
+   "q": "note",
+   "value": "Sometimes these things need to be cross-checked. Maybe Declan and Johannes are in Bondensval because Bondensval is building I think",
+   "at": "2026-12-23T09:17:34.002Z"
+  },
+  {
+   "id": "813",
+   "q": "note",
+   "value": "Sometimes these things need to be cross-checked. Maybe Declan and Johannes are in  Bondsgebouw because   Bondsgebouw is building I think",
+   "at": "2026-12-23T09:18:13.753Z"
+  },
+  {
+   "id": "848",
+   "q": "hold_right",
+   "value": "no",
+   "at": "2026-12-23T09:18:58.251Z"
+  },
+  {
+   "id": "848",
+   "q": "what",
+   "value": "time",
+   "at": "2026-12-23T09:19:00.496Z"
+  },
+  {
+   "id": "848",
+   "q": "note",
+   "value": "You need to select a time or a ticket type, then a time and place. After that we'll give you the information on the event, including the start time and date",
+   "at": "2026-12-23T09:19:32.195Z"
+  },
+  {
+   "id": "849",
+   "q": "note",
+   "value": "You need to select a time or a ticket type, then a time and place. After that we'll give you the information on the event, including the start time and date",
+   "at": "2026-12-23T09:19:45.163Z"
+  },
+  {
+   "id": "849",
+   "q": "hold_right",
+   "value": "no",
+   "at": "2026-12-23T09:19:45.262Z"
+  },
+  {
+   "id": "849",
+   "q": "what",
+   "value": "time",
+   "at": "2026-12-23T09:19:49.206Z"
+  },
+  {
+   "id": "854",
+   "q": "hold_right",
+   "value": "yes",
+   "at": "2026-12-23T09:20:10.595Z"
+  },
+  {
+   "id": "854",
+   "q": "note",
+   "value": "Wage Cafe is within the Energy House, I believe. Often you'll have a building name and then you can have different structures inside. This is perhaps something that needs to be stored in the backend: buildings inside buildings or events and locations inside buildings",
+   "at": "2026-12-23T09:20:49.725Z"
+  },
+  {
+   "id": "855",
+   "q": "hold_right",
+   "value": "yes",
+   "at": "2026-12-23T09:21:05.687Z"
+  }
+ ]
+}
